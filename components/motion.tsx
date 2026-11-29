@@ -340,9 +340,9 @@ const MOVE_FROM = 6; // rows with fewer logos stay still; repeating two logos ac
 
 /* cards stay white so the logos keep their own colours in dark mode too */
 const LogoCard = ({ c, hidden }: { c: Sector['clients'][number]; hidden?: boolean }) => (
-  <span className="flex h-24 w-48 items-center justify-center rounded-xl border border-bronze/50 bg-white p-4">
+  <span className="group flex h-24 w-48 items-center justify-center rounded-xl border border-bronze/50 bg-white p-4">
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img src={c.logo} alt={hidden ? '' : c.name} loading="lazy" className="max-h-16 w-auto max-w-full object-contain" />
+    <img src={c.logo} alt={hidden ? '' : c.name} loading="lazy" className="max-h-16 w-auto max-w-full object-contain opacity-70 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0" />
   </span>
 );
 
