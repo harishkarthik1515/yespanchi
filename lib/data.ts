@@ -14,8 +14,8 @@ export type Product = {
   description: string;
   icon: IconName;
   builtFor: string[];
-  /** External product: links out to its own site instead of an in-site detail page (e.g. QSecura PQ-SSL at qsecura.com). */
-  externalUrl?: string;
+  /** Product's own website, linked from its detail page (e.g. qsecura.com). */
+  website?: string;
   logo?: string;
   coreTechnologies?: string[];
   overview?: string[];
@@ -37,7 +37,7 @@ export const products: Product[] = [
     tag: 'Enterprise AI & Governance',
     short: 'Enterprise intelligence, governed and trusted',
     description:
-      'YP-PRAKAAR is YesPanchi platform for enterprise AI and governance, bringing AI agents, models and decisions under one trusted, auditable layer.',
+      'YP-PRAKAAR is YesPanchi’s product for enterprise AI and governance, bringing AI agents, models and decisions under one trusted, auditable layer.',
     icon: 'ai',
     builtFor: ['Enterprise IT & platform engineering teams', 'Security & governance teams', 'Multi-agent AI operations'],
     coreTechnologies: [
@@ -107,7 +107,7 @@ export const products: Product[] = [
     tag: 'AI Governance',
     short: 'Protection that never switches off',
     description:
-      'YP-RAKSHA is YesPanchi cybersecurity platform for continuous protection, helping teams detect risk early, respond quickly and stay compliant.',
+      'YP-RAKSHA is YesPanchi’s cybersecurity product for continuous protection, helping teams detect risk early, respond quickly and stay compliant.',
     icon: 'shield',
     builtFor: ['Banks & financial institutions', 'Government & public sector', 'Enterprise security & compliance teams'],
     coreTechnologies: [
@@ -162,8 +162,49 @@ export const products: Product[] = [
       'QSecura PQ-SSL protects your connections with post-quantum cryptography built on NIST standards, so data sent today stays private tomorrow.',
     icon: 'shield',
     logo: '/qsecura-shield.png',
-    externalUrl: 'https://qsecura.com',
-    builtFor: ['Websites & web applications', 'Mobile platforms', 'Enterprises preparing for quantum-era threats']
+    website: 'https://qsecura.com',
+    builtFor: ['Websites & web applications', 'Mobile platforms', 'Enterprises preparing for quantum-era threats'],
+    // SAMPLE: detail copy below is drafted from the product summary; confirm with the QSecura team before launch.
+    coreTechnologies: ['NIST post-quantum cryptography (ML-KEM, ML-DSA)', 'Hybrid classical + post-quantum TLS', 'Quantum-safe certificates', 'Web, API and mobile app support'],
+    overview: [
+      'QSecura PQ-SSL brings post-quantum cryptography to the connections your customers use every day: websites, web apps, APIs and mobile apps.',
+      'It pairs today’s trusted encryption with NIST-standard post-quantum algorithms, so traffic stays protected against current attackers and against the quantum computers of tomorrow.'
+    ],
+    challenge: {
+      title: 'The challenge',
+      lead: 'Data stolen today can be decrypted tomorrow.',
+      body: 'Attackers are already recording encrypted traffic to break later with quantum computers ("harvest now, decrypt later"). Anything with a long shelf life, such as financial, health, identity or government data, is at risk now, not in ten years.'
+    },
+    pillars: [
+      { title: 'Quantum-safe key exchange', text: 'Session keys are agreed with NIST post-quantum algorithms, so recorded traffic cannot be decrypted later.' },
+      { title: 'Hybrid by design', text: 'Classical and post-quantum cryptography run together, keeping compatibility with today’s browsers and devices.' },
+      { title: 'Quantum-safe certificates', text: 'Certificates and signatures built to resist quantum attacks, for websites and APIs.' },
+      { title: 'Simple deployment', text: 'Rolls out across websites, web apps and mobile platforms without rebuilding your applications.' }
+    ],
+    keyFeatures: [
+      { title: 'NIST-standard algorithms', text: 'Built on the post-quantum standards published by NIST.' },
+      { title: 'Websites and web apps', text: 'Quantum-safe HTTPS for public sites and customer portals.' },
+      { title: 'Mobile platforms', text: 'Protects the traffic between mobile apps and your back end.' },
+      { title: 'APIs and integrations', text: 'Secures service-to-service and partner API connections.' },
+      { title: 'Crypto agility', text: 'Swap algorithms as standards evolve without re-engineering.' },
+      { title: 'Expert support', text: 'Guidance from the YesPanchi post-quantum team through rollout.' }
+    ],
+    businessValue: [
+      { title: 'Protect long-lived data', text: 'Keep customer and business data confidential for years, not just today.' },
+      { title: 'Get ahead of regulation', text: 'Prepare for post-quantum requirements from regulators and auditors early.' },
+      { title: 'Keep customer trust', text: 'Show customers their data is protected with next-generation security.' },
+      { title: 'Low-friction rollout', text: 'Adopt quantum-safe security without disrupting existing systems.' }
+    ],
+    useCases: [
+      { industry: 'Banking & Payments', text: 'Quantum-safe connections for internet banking, UPI and payment gateways.' },
+      { industry: 'Government & Public Sector', text: 'Protect citizen portals and the long-lived records behind them.' },
+      { industry: 'Healthcare', text: 'Keep patient data private across portals and mobile apps.' },
+      { industry: 'E-commerce', text: 'Secure checkout and customer accounts against future decryption.' },
+      { industry: 'Enterprise IT', text: 'Protect internal apps, APIs and partner integrations.' },
+      { industry: 'Telecom & SaaS', text: 'Quantum-safe transport for high-volume customer traffic.' }
+    ],
+    techStack: 'NIST post-quantum cryptography (ML-KEM, ML-DSA) · Hybrid TLS · Quantum-safe certificates · Web, API and mobile support',
+    ctaLine: 'Start protecting today’s data from tomorrow’s quantum threats with QSecura PQ-SSL.'
   }
 ];
 
@@ -221,7 +262,7 @@ export const clients: { name: string; sector: string; logo: string }[] = [
 /* Stats band used further down the home page and on the About page */
 export const stats = [
   { value: '2021', label: 'Founded at IIT Madras Research Park', note: 'Chennai, India' },
-  { value: '3', label: 'Proprietary platforms', note: 'YP-PRAKAAR, YP-RAKSHA, QSecura PQ-SSL' },
+  { value: '3', label: 'Proprietary products', note: 'YP-PRAKAAR, YP-RAKSHA, QSecura PQ-SSL' },
   { value: '14+', label: 'Clients across government & enterprise', note: 'Logos in the clientele strip on the home page' },
   { value: '12', label: 'Industries served', note: 'Government, enterprise & startups' }
 ];
@@ -277,7 +318,7 @@ export const faqs = [
 
 /* ---------------- Navigation ---------------- */
 export const nav = {
-  products: products.map((p) => ({ name: p.name, sub: p.short, href: p.externalUrl ?? `/products/${p.slug}`, icon: p.icon, external: !!p.externalUrl })),
+  products: products.map((p) => ({ name: p.name, sub: p.short, href: `/products/${p.slug}`, icon: p.icon, external: false })),
   events: [
     { name: 'Events & Conferences', sub: 'Upcoming & past sessions', href: '/events', icon: 'cal' as IconName },
     { name: 'MoUs & Collaborations', sub: 'Institutional & research tie-ups', href: '/events/mous', icon: 'hands' as IconName },

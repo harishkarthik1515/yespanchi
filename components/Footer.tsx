@@ -50,7 +50,7 @@ export default function Footer() {
               title="Company"
               links={[['About Us', '/about'], ['Events', '/events'], ['MoUs', '/events/mous'], ['Gallery', '/events/gallery'], ['Insights', '/insights'], ['Careers', '/careers'], ['Contact', '/contact']]}
             />
-            <FooterCol title="Products" links={products.map((p) => [p.name, p.externalUrl ?? `/products/${p.slug}`] as [string, string])} />
+            <FooterCol title="Products" links={products.map((p) => [p.name, `/products/${p.slug}`] as [string, string])} />
             <address className="flex flex-col gap-3 not-italic">
               <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-dim">Reach us</span>
               <span className="max-w-[220px] text-muted">{SITE.address}</span>

@@ -43,7 +43,7 @@ export default async function InsightsPage() {
   return (
     <>
       <PageHero
-        image="/media/insights.jpg"
+        image="/media/I1-insights.jpg"
         crumbs={[{ name: 'Insights', href: '/insights' }]}
         eyebrow="Insights from the YesPanchi team"
         title="Insights from the YesPanchi team"

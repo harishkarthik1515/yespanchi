@@ -261,7 +261,7 @@ export function ScrollTabs({
       <div className="sticky z-30 border-b border-line bg-ink/95 backdrop-blur-xl transition-colors duration-700" style={{ top: stickyTop }}>
         <div
           role="tablist"
-          aria-label="Platforms"
+          aria-label="Products"
           className="mx-auto flex w-full max-w-wide gap-2 overflow-x-auto px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {items.map((t, i) => (

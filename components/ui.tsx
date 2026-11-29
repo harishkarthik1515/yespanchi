@@ -11,9 +11,9 @@ export function Container({ children, className = '' }: { children: ReactNode; c
 
 export function Eyebrow({ children }: { children: ReactNode; light?: boolean }) {
   return (
-    <p className="flex items-center gap-3 text-[13px] font-semibold uppercase tracking-[0.22em] text-accent">
-      <span aria-hidden="true" className="h-0.5 w-8 bg-bronze" />
+    <p className="flex w-fit flex-col gap-2 text-[13px] font-semibold uppercase tracking-[0.22em] text-accent">
       {children}
+      <span aria-hidden="true" className="h-[3px] w-full bg-accent" />
     </p>
   );
 }

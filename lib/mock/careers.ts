@@ -17,14 +17,14 @@ export type Role = {
 export const roles: Role[] = [
   {
     slug: 'post-quantum-cryptography-engineer', title: 'Post-Quantum Cryptography Engineer (C++/Rust)', team: 'QSecura', location: 'Chennai', type: 'Full-time', experience: '3–6 years', level: 'Experienced',
-    about: 'Build the cryptographic core of QSecura PQ-SSL, our quantum-safe security platform.',
+    about: 'Build the cryptographic core of QSecura PQ-SSL, our quantum-safe security product.',
     doing: ['Implement and harden ML-KEM and ML-DSA code paths in C++ and Rust', 'Design key lifecycle, signing and verification services for payment gateways', 'Benchmark, test and review cryptographic code for side-channel safety'],
     lookingFor: ['Strong systems programming in C++ or Rust', 'Working knowledge of public-key cryptography and TLS', 'A habit of writing tests before trusting code'],
     niceToHave: ['Exposure to lattice-based cryptography or NIST PQC standards', 'Experience with payment or banking integrations']
   },
   {
     slug: 'ai-platform-engineer', title: 'AI Platform Engineer', team: 'YP-PRAKAAR', location: 'Chennai / Bengaluru', type: 'Full-time', experience: '2–5 years', level: 'Experienced',
-    about: 'Work on YP-PRAKAAR, the enterprise AI governance platform that brings AI agents, models and decisions under one auditable layer.',
+    about: 'Work on YP-PRAKAAR, the enterprise AI governance product that brings AI agents, models and decisions under one auditable layer.',
     doing: ['Build gateway, routing and failover features across LLM providers', 'Add observability with OpenTelemetry and partner integrations', 'Ship agent-recovery workflows and policy controls'],
     lookingFor: ['Backend engineering experience with distributed services', 'Familiarity with LLM APIs and agent frameworks', 'Comfort owning a feature from design to production'],
     niceToHave: ['Experience with Model Context Protocol (MCP)', 'Background in platform or SRE teams']

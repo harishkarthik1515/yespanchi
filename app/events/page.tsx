@@ -19,8 +19,8 @@ const SECTIONS = [
   { id: 'speak', label: 'Invite us' }
 ];
 
-const eyebrow = 'flex flex-col gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-cream';
-const bar = <span aria-hidden="true" className="h-[3px] w-5 bg-accent" />;
+const eyebrow = 'flex w-fit flex-col gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-cream';
+const bar = <span aria-hidden="true" className="h-[3px] w-full bg-accent" />;
 const h2 = 'text-[clamp(2rem,3.2vw,3rem)] font-light leading-tight';
 
 export default async function EventsPage() {

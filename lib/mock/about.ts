@@ -23,7 +23,7 @@ export const leadership: Leader[] = [
     role: 'Chief Technology Officer',
     photo: '/leadership/selvaraj-veerachamy.jpg',
     linkedin: '', // [CONFIRM]
-    bio: 'Selvaraj Veerachamy leads technology at YesPanchi Tech Services, guiding the engineering behind our cybersecurity, AI governance and post-quantum platforms.', // [CONFIRM] full bio
+    bio: 'Selvaraj Veerachamy leads technology at YesPanchi Tech Services, guiding the engineering behind our cybersecurity, AI governance and post-quantum products.', // [CONFIRM] full bio
     highlights: []
   },
   {

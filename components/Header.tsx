@@ -22,9 +22,9 @@ const MENUS: Menu[] = [
   {
     // Desktop renders this menu via PANELS/CardPanel; the cols feed the mobile drawer.
     key: 'what',
-    label: 'Platforms',
+    label: 'Products',
     cols: [
-      { title: 'Platforms', href: '/products', links: [...products.map((p) => [p.name, p.externalUrl ?? `/products/${p.slug}`] as [string, string]), ['All products', '/products']] }
+      { title: 'Products', href: '/products', links: [...products.map((p) => [p.name, `/products/${p.slug}`] as [string, string]), ['All products', '/products']] }
     ],
     spots: []
   },
@@ -69,7 +69,6 @@ export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const { saved } = useSaved();
   const triggers = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -80,7 +79,6 @@ export default function Header() {
     let last = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
-      setScrolled(y > 24);
       // hide while scrolling down, reveal on scroll up; in-page sticky bars read --hdr-offset
       const hide = y > 400 && y > last;
       if (Math.abs(y - last) > 6) setHidden(hide);
@@ -106,7 +104,7 @@ export default function Header() {
   };
 
   const isActive = (href: string) => pathname.startsWith(href.split('#')[0]);
-  const solid = scrolled || open || mobileOpen;
+  const solid = open || mobileOpen;
   const tucked = hidden && !open && !mobileOpen;
 
   useEffect(() => {
@@ -305,31 +303,39 @@ export default function Header() {
   );
 }
 
-const PLATFORM_IMAGES: Record<string, string> = {
-  'yp-raksha': '/media/tablet-shield.jpg',
-  'yp-prakaar': '/media/hero-ai.jpg',
-  'qsecura-pq-ssl': '/media/hero-quantum.jpg'
+const PRODUCT_IMAGES: Record<string, string> = {
+  'yp-raksha': '/media/M1-yp-raksha.webp',
+  'yp-prakaar': '/media/M1-yp-prakaar.webp',
+  'qsecura-pq-ssl': '/media/M1-qsecura.webp'
 };
 
-type Card = { href: string; image: string; icon: IconName; tag: string; title: string; short: string; text: string; cta: string; external?: boolean };
+// Crops each logo image (1680×945) down to its shield inside a 48px tile: [background width, x offset, y offset].
+const SHIELD_CROP: Record<string, [number, number, number]> = {
+  'yp-prakaar': [218, -19, -37],
+  'yp-raksha': [197, -19, -32],
+  'qsecura-pq-ssl': [168, -20, -23]
+};
+
+type Card = { href: string; image: string; icon: IconName; tag: string; title: string; short: string; text: string; cta: string; external?: boolean; raw?: boolean; shield?: [number, number, number] };
 type Panel = { eyebrow: string; title: string; text: string; all: [string, string]; cards: Card[] };
 
 const PANELS: Record<string, Panel> = {
   what: {
-    eyebrow: 'Our platforms',
-    title: 'Platforms built for digital trust',
-    text: 'Three platforms, one mission: secure, governed and future-ready technology.',
+    eyebrow: 'Our products',
+    title: 'Products built for digital trust',
+    text: 'Three products, one mission: secure, governed and future-ready technology.',
     all: ['All products', '/products'],
     cards: products.map((p) => ({
-      href: p.externalUrl ?? `/products/${p.slug}`,
-      external: !!p.externalUrl,
-      image: PLATFORM_IMAGES[p.slug] ?? '/media/viz-cube.jpg',
+      href: `/products/${p.slug}`,
+      image: PRODUCT_IMAGES[p.slug] ?? '/media/viz-cube.jpg',
+      raw: !!PRODUCT_IMAGES[p.slug],
+      shield: SHIELD_CROP[p.slug], // logos are already small webp; the optimizer kept aborting the QSecura one
       icon: p.icon,
       tag: p.tag,
       title: p.name,
       short: p.short,
       text: p.description,
-      cta: p.externalUrl ? 'Visit qsecura.com' : 'Explore platform'
+      cta: 'Explore product'
     }))
   },
   events: {
@@ -345,7 +351,7 @@ const PANELS: Record<string, Panel> = {
   }
 };
 
-/* Mega panel: intro column plus one image card per item (Platforms, Events). */
+/* Mega panel: intro column plus one image card per item (Products, Events). */
 function CardPanel({ p }: { p: Panel }) {
   return (
     <div className="grid gap-8 px-12 pb-10 pt-12 lg:grid-cols-[260px_1fr]">
@@ -367,11 +373,21 @@ function CardPanel({ p }: { p: Panel }) {
               className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface transition-[border-color,box-shadow] duration-300 hover:border-accent/60 hover:shadow-xl"
             >
               <span className="relative block aspect-[16/9] overflow-hidden bg-[#0F1F38]">
-                <Image src={c.image} alt="" fill loading="eager" sizes="300px" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                <Image src={c.image} alt="" fill loading="eager" sizes="300px" unoptimized={c.raw} className="object-cover transition-transform duration-700 group-hover:scale-105" />
                 <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#0F1F38]/80 via-[#0F1F38]/20 to-transparent" />
-                <span className="absolute left-4 top-4 flex h-10 w-10 items-center justify-center rounded-lg bg-white/90 text-[#0F1F38] backdrop-blur">
-                  <Icon name={c.icon} size={20} />
-                </span>
+                {c.shield ? (
+                  <span aria-hidden="true" className="absolute left-4 top-4 flex h-9 w-9 items-center justify-center rounded-lg bg-[#1c120c] ring-1 ring-white/15">
+                    {/* crop values are for a 48px tile; scaled to the 26px shield */}
+                    <span
+                      className="h-[26px] w-[26px] bg-no-repeat"
+                      style={{ backgroundImage: `url(${c.image})`, backgroundSize: `${c.shield[0] * 26 / 48}px auto`, backgroundPosition: `${c.shield[1] * 26 / 48}px ${c.shield[2] * 26 / 48}px` }}
+                    />
+                  </span>
+                ) : (
+                  <span className="absolute left-4 top-4 flex h-10 w-10 items-center justify-center rounded-lg bg-white/90 text-[#0F1F38] backdrop-blur">
+                    <Icon name={c.icon} size={20} />
+                  </span>
+                )}
                 <span className="absolute bottom-3 left-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/90">{c.tag}</span>
               </span>
               <span className="flex flex-1 flex-col gap-2 p-5">

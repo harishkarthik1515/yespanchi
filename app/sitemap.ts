@@ -19,6 +19,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...insightTypes.map((t) => u(`/insights/${t.slug}`, 0.5)),
     ...insights.map((i) => u(`/insights/${i.type}/${i.slug}`, 0.5)),
     u('/privacy', 0.2, 'yearly'), u('/terms', 0.2, 'yearly'),
-    ...products.filter((p) => !p.externalUrl).map((p) => u(`/products/${p.slug}`, 0.8))
+    ...products.map((p) => u(`/products/${p.slug}`, 0.8))
   ];
 }

@@ -144,9 +144,9 @@ export function Hero() {
         <ul className="mx-auto grid w-full max-w-wide gap-10 px-6 py-12 md:grid-cols-3 md:px-16">
           {highlights.map((h) => (
             <li key={h.label} className="flex flex-col gap-4">
-              <p className="flex flex-col gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-cream">
+              <p className="flex w-fit flex-col gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-cream">
                 {h.label}
-                <span aria-hidden="true" className="h-[3px] w-6 bg-accent" />
+                <span aria-hidden="true" className="h-[3px] w-full bg-accent" />
               </p>
               <h2 className="text-[1.6rem] font-light leading-snug text-cream">{h.title}</h2>
               <Link

@@ -18,7 +18,9 @@ const SECTIONS = [
   { id: 'faq', label: 'FAQ' }
 ];
 
-const STORY_IMAGES = ['/media/team-meeting.jpg', '/media/hero-defence.jpg', '/media/story-textile.jpg'];
+const STORY_IMAGES = ['/media/H2-banking.webp', '/media/H2-government.webp', '/media/H2-manufacturing.webp'];
+const IDEA_IMAGES = ['/media/H3-pqc.webp', '/media/H3-ai.webp', '/media/H3-security.webp'];
+const AWARD_IMAGES = ['/media/H1-ficci.webp', '/media/H1-visionary-woman-leader.webp', '/media/H1-best-speaker.webp', '/media/H1-professional-of-the-year.webp'];
 
 function Watermark({ children, tone = 'ink' }: { children: string; tone?: 'ink' | 'surface' }) {
   return (
@@ -28,8 +30,8 @@ function Watermark({ children, tone = 'ink' }: { children: string; tone?: 'ink' 
   );
 }
 
-const label = 'flex flex-col gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-cream';
-const bar = <span aria-hidden="true" className="h-[3px] w-5 bg-accent" />;
+const label = 'flex w-fit flex-col gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-cream';
+const bar = <span aria-hidden="true" className="h-[3px] w-full bg-accent" />;
 
 export default async function HomePage() {
   const [insightItems, clientSectors] = await Promise.all([getInsights(), getClientSectors()]);
@@ -59,7 +61,7 @@ export default async function HomePage() {
               <h2 id="who-h" className="max-w-[24ch] text-[clamp(1.6rem,2.2vw,2rem)] font-normal leading-snug">Where security-first innovation meets digital trust</h2>
               <p className="max-w-[52ch] text-muted">
                 YesPanchi Group of Companies, a Chennai-based technology and innovation-driven organization focused on
-                cybersecurity, digital forensics, AI, fintech, governance platforms, and emerging quantum-safe solutions.
+                cybersecurity, digital forensics, AI, fintech, governance products, and emerging quantum-safe solutions.
               </p>
               <ul className="mt-6 flex flex-wrap divide-x divide-line2 text-[15px]">
                 {[['Our story', '/about#mission'], ['Awards and recognition', '/about#awards'], ['Leadership', '/about#team']].map(([t, h]) => (
@@ -73,7 +75,7 @@ export default async function HomePage() {
 
         {/* Industry recognition */}
         <section aria-label="Industry recognition" className="py-24">
-          <div className="mx-auto w-full max-w-wide px-6"><Recognition items={awards.slice(0, 4)} /></div>
+          <div className="mx-auto w-full max-w-wide px-6"><Recognition items={awards.slice(0, 4).map((a, n) => ({ ...a, image: AWARD_IMAGES[n] }))} /></div>
         </section>
 
         {/* Customer stories */}
@@ -98,10 +100,10 @@ export default async function HomePage() {
               <Link href="/insights" className="text-sm font-semibold text-cream hover:text-accent">View all insights ›</Link>
             </div>
             <ul className="grid gap-8 md:grid-cols-3">
-              {ideas.map((i) => (
+              {ideas.map((i, n) => (
                 <li key={i.slug} className="group flex flex-col gap-4">
                   <Link href={`/insights/${i.type}/${i.slug}`} className="relative block aspect-[16/10] overflow-hidden">
-                    <Image src={i.image} alt="" fill sizes="(min-width:768px) 33vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <Image src={IDEA_IMAGES[n] ?? i.image} alt="" fill sizes="(min-width:768px) 33vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                   </Link>
                   <p className={label}>{typeOf(i.type).title}{bar}</p>
                   <h3 className="text-xl font-normal leading-snug">{i.title}</h3>

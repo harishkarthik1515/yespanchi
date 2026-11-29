@@ -78,7 +78,7 @@ export function BrandFilm() {
 }
 
 /* Industry recognition: one wide panel open, the rest as numbered strips. */
-export function Recognition({ items }: { items: { title: string; by: string; year: string }[] }) {
+export function Recognition({ items }: { items: { title: string; by: string; year: string; image?: string }[] }) {
   const [i, setI] = useState(0);
   const shades = ['#1F4E79', '#1a4369', '#143657', '#0e2a45'];
   const go = (d: number) => setI((i + d + items.length) % items.length);
@@ -95,14 +95,23 @@ export function Recognition({ items }: { items: { title: string; by: string; yea
       </div>
       <ul className="flex min-h-[380px] flex-col md:flex-row">
         {items.map((a, n) => (
-          <li key={a.title} style={{ background: shades[n % shades.length] }} className={`theme-dark relative transition-[flex-grow] duration-500 ${n === i ? 'grow-[8]' : 'grow'} basis-0`}>
-            <button type="button" onClick={() => setI(n)} aria-expanded={n === i} aria-label={`${String(n + 1).padStart(2, '0')}: ${a.title}`} className="flex h-full w-full flex-col items-start p-5 text-left">
+          <li key={a.title} style={{ background: shades[n % shades.length] }} className={`theme-dark relative overflow-hidden transition-[flex-grow] duration-500 ${n === i ? 'grow-[8]' : 'grow'} basis-0`}>
+            {n === i && a.image && (
+              <>
+                <Image src={a.image} alt="" fill sizes="(min-width:768px) 55vw, 100vw" className="animate-[heroIn_.6s_ease-out] object-cover" />
+                <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/10 to-black/70" />
+              </>
+            )}
+            <button type="button" onClick={() => setI(n)} aria-expanded={n === i} aria-label={`${String(n + 1).padStart(2, '0')}: ${a.title}`} className="relative flex h-full w-full flex-col items-start gap-4 p-5 text-left">
               <span className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-white/15 text-sm font-semibold text-white">{String(n + 1).padStart(2, '0')}</span>
-              {n === i && (
-                <span className="mt-6 flex flex-1 animate-[heroIn_.6s_ease-out] flex-col justify-between gap-8 px-2 md:px-12">
+              {n === i ? (
+                <span className="mt-2 flex flex-1 animate-[heroIn_.6s_ease-out] flex-col justify-between gap-8 px-2 md:px-12">
                   <span className="max-w-[18ch] text-[clamp(1.75rem,2.6vw,2.5rem)] font-medium leading-tight text-white">{a.title}</span>
-                  <span className="text-lg text-white/80">{a.by} · {a.year}</span>
+                  <span className="text-lg text-white/90">{a.by} · {a.year}</span>
                 </span>
+              ) : (
+                // collapsed strips keep their title, read bottom-to-top on desktop
+                <span className="text-base font-medium leading-snug text-white/90 md:mt-auto md:rotate-180 md:self-center md:whitespace-nowrap md:[writing-mode:vertical-rl]">{a.title}</span>
               )}
             </button>
           </li>
@@ -149,7 +158,7 @@ export function Stories({ items }: { items: Story[] }) {
             </div>
           ) : (
             <div key={i} className="flex max-w-xl animate-[heroIn_.6s_ease-out] flex-col gap-6">
-              <p className="flex flex-col gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-white">{s.sector}<span aria-hidden="true" className="h-[3px] w-5 bg-[#7DB8E8]" /></p>
+              <p className="flex w-fit flex-col gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-white">{s.sector}<span aria-hidden="true" className="h-[3px] w-full bg-[#7DB8E8]" /></p>
               <h3 className="text-[clamp(1.9rem,3vw,2.75rem)] font-light leading-tight text-white">{s.title}</h3>
               <div className="flex flex-wrap gap-4">
                 <button type="button" onClick={() => setHl(true)} className="min-h-[48px] border border-white px-5 font-semibold text-white transition-colors hover:bg-white hover:text-black">Highlights</button>

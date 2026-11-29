@@ -28,12 +28,10 @@ function Left({ p, n }: { p: Product; n: number }) {
       <h3 className="text-d3">{p.name}</h3>
       <p className="text-muted">{p.description}</p>
       <Link
-        href={p.externalUrl ?? `/products/${p.slug}`}
-        target={p.externalUrl ? '_blank' : undefined}
-        rel={p.externalUrl ? 'noopener noreferrer' : undefined}
+        href={`/products/${p.slug}`}
         className="group mt-auto inline-flex min-h-[48px] w-fit items-center gap-2.5 rounded-full bg-accent px-6 font-semibold text-accent-contrast hover:text-accent-contrast hover:brightness-110"
       >
-        {p.externalUrl ? 'Visit site' : `Explore ${p.name}`}
+        {`Explore ${p.name}`}
         <Icon name="arrow" size={18} className="transition-transform duration-300 group-hover:translate-x-1" />
       </Link>
     </div>

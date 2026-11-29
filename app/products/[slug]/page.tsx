@@ -9,11 +9,11 @@ import { IconTile } from '@/components/Icon';
 type Props = { params: { slug: string } };
 
 export function generateStaticParams() {
-  return products.filter((p) => !p.externalUrl).map((p) => ({ slug: p.slug }));
+  return products.map((p) => ({ slug: p.slug }));
 }
 
 export function generateMetadata({ params }: Props): Metadata {
-  const p = products.find((x) => x.slug === params.slug && !x.externalUrl);
+  const p = products.find((x) => x.slug === params.slug);
   if (!p) return {};
   return {
     title: `${p.name} | ${p.tag}`,
@@ -27,21 +27,26 @@ type FullProduct = Product & Required<Pick<Product, 'coreTechnologies' | 'overvi
 
 export default function ProductPage({ params }: Props) {
   const found = products.find((x) => x.slug === params.slug);
-  if (!found || found.externalUrl) notFound();
+  if (!found) notFound();
   const p = found as FullProduct;
   const related = products.filter((x) => x.slug !== p.slug).slice(0, 2);
   const demo = `/contact?topic=product&item=${encodeURIComponent(p.name)}`;
 
   return (
     <>
-      <PageHero image={p.slug === 'yp-raksha' ? '/media/hero-ai.jpg' : '/media/hero-quantum.jpg'} crumbs={[{ name: 'Products', href: '/products' }, { name: p.name, href: `/products/${p.slug}` }]} eyebrow={p.tag} title={p.name} lead={p.description}>
+      <PageHero image={({ 'yp-raksha': '/media/hero-ai.jpg', 'qsecura-pq-ssl': '/media/H3-pqc.webp' } as Record<string, string>)[p.slug] ?? '/media/hero-quantum.jpg'} crumbs={[{ name: 'Products', href: '/products' }, { name: p.name, href: `/products/${p.slug}` }]} eyebrow={p.tag} title={p.name} lead={p.description}>
         <ul className="flex flex-wrap gap-2 text-sm" aria-label="Core technologies">
           {p.coreTechnologies.slice(0, 3).map((t) => (
             <li key={t} className="rounded-full border border-line2 px-3 py-1 text-muted">{t}</li>
           ))}
         </ul>
         <div className="mt-2 flex flex-wrap gap-3">
-          <Button href={demo}>Request a Consultation</Button>
+          {!p.website && <Button href={demo}>Request a Consultation</Button>}
+          {p.website && (
+            <a href={p.website} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[48px] items-center gap-2 border border-cream px-5 font-semibold text-cream transition-colors hover:border-accent hover:text-accent">
+              Visit {new URL(p.website).hostname} <span aria-hidden="true">↗</span>
+            </a>
+          )}
         </div>
       </PageHero>
 

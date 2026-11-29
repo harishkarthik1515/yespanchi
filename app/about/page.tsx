@@ -25,8 +25,8 @@ const subnav = [
   { id: 'awards', label: 'Recognition' }
 ];
 
-const eyebrow = 'flex flex-col gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-cream';
-const bar = <span aria-hidden="true" className="h-[3px] w-5 bg-accent" />;
+const eyebrow = 'flex w-fit flex-col gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-cream';
+const bar = <span aria-hidden="true" className="h-[3px] w-full bg-accent" />;
 const h2 = 'text-[clamp(2rem,3.2vw,3rem)] font-light leading-tight';
 
 // Client asked to drop these four from the About "What we do" list (still shown in the nav's Expertise column).
@@ -43,7 +43,7 @@ export default async function AboutPage() {
         eyebrow="Revolution in Cyber Control"
         title="Architecting the future of AI Governance,"
         accent="quantum security & digital trust."
-        lead="YesPanchi Group of Companies, a Chennai-based technology and innovation-driven organization focused on cybersecurity, digital forensics, AI, fintech, governance platforms, and emerging quantum-safe solutions. It works closely with BFSI & Fintech industry, and government ecosystems to build future-ready platforms, Centers of Excellence, and digital transformation initiatives across sectors."
+        lead="YesPanchi Group of Companies, a Chennai-based technology and innovation-driven organization focused on cybersecurity, digital forensics, AI, fintech, governance products, and emerging quantum-safe solutions. It works closely with BFSI & Fintech industry, and government ecosystems to build future-ready platforms, Centers of Excellence, and digital transformation initiatives across sectors."
       >
         <dl className="mt-6 grid max-w-3xl grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-4">
           {stats.map((s) => (
@@ -83,7 +83,7 @@ export default async function AboutPage() {
               </div>
               {[
                 { t: 'Our vision', d: 'To become a global leader in intelligent, secure, and trusted digital technologies by empowering enterprise organizations with cutting-edge AI, robust cybersecurity, post-quantum innovation, and transparent corporate governance.' },
-                { t: 'Our mission', d: 'To build intelligent, secure, and future-ready digital ecosystems by developing world-class technology platforms that enable enterprises to innovate confidently through secure AI, quantum-safe infrastructure, intelligent automation, and responsible digital transformation.' }
+                { t: 'Our mission', d: 'To build intelligent, secure, and future-ready digital ecosystems by developing world-class technology products that enable enterprises to innovate confidently through secure AI, quantum-safe infrastructure, intelligent automation, and responsible digital transformation.' }
               ].map((c) => (
                 <div key={c.t} className="flex flex-col gap-4">
                   <h3 className="text-2xl font-normal text-accent">{c.t}</h3>
@@ -101,7 +101,7 @@ export default async function AboutPage() {
               <p className={eyebrow}>What we do{bar}</p>
               <h2 id="expertise-h" className={h2}>Our core <span className="text-accent">expertise</span></h2>
               <p className="text-muted">Integrated capabilities across enterprise AI, AI security, quantum-ready cryptography, cybersecurity and FinTech.</p>
-              <Link href="/products" className="text-sm font-semibold text-cream hover:text-accent">Explore our platforms ›</Link>
+              <Link href="/products" className="text-sm font-semibold text-cream hover:text-accent">Explore our products ›</Link>
             </div>
             <ol className="grid gap-x-12 sm:grid-cols-2">
               {coreExpertise.filter((c) => !HIDDEN_EXPERTISE.includes(c.title)).map((c, i) => (
@@ -135,7 +135,7 @@ export default async function AboutPage() {
         <section id="industries" aria-labelledby="industries-h" className="theme-dark bg-[#0F1F38] py-24">
           <Container className="grid gap-12 lg:grid-cols-[300px_1fr]">
             <div className="flex flex-col gap-5">
-              <p className="flex flex-col gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-white">Industry expertise<span aria-hidden="true" className="h-[3px] w-5 bg-[#7DB8E8]" /></p>
+              <p className="flex w-fit flex-col gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-white">Industry expertise<span aria-hidden="true" className="h-[3px] w-full bg-[#7DB8E8]" /></p>
               <h2 id="industries-h" className={`${h2} text-white`}>Industries we <span className="text-[#7DB8E8]">empower</span></h2>
               <p className="text-white/70">Secure, intelligent technology for regulated industries, critical infrastructure and enterprises in transformation.</p>
             </div>

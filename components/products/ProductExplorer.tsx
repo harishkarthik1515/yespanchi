@@ -39,9 +39,7 @@ export function ProductExplorer() {
         {list.map((p) => (
           <li key={p.slug}>
             <Link
-              href={p.externalUrl ?? `/products/${p.slug}`}
-              target={p.externalUrl ? '_blank' : undefined}
-              rel={p.externalUrl ? 'noopener noreferrer' : undefined}
+              href={`/products/${p.slug}`}
               className="group relative flex h-full flex-col gap-4 overflow-hidden rounded-2xl border border-line bg-surface p-7 !text-cream transition-all hover:-translate-y-0.5 hover:border-accent/60 hover:"
             >
               <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-accent/10 blur-3xl transition-opacity group-hover:opacity-100 md:opacity-0" />
@@ -53,7 +51,7 @@ export function ProductExplorer() {
               <p className="relative text-muted">{p.description}</p>
               <div className="relative mt-auto flex items-center justify-between gap-3 border-t border-line pt-4 text-sm">
                 <span className="text-muted">{p.short}</span>
-                <span className="font-semibold text-accent group-hover:underline">{p.externalUrl ? 'Visit site ↗' : 'Explore →'}</span>
+                <span className="font-semibold text-accent group-hover:underline">Explore →</span>
               </div>
             </Link>
           </li>
