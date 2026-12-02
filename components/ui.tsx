@@ -85,13 +85,14 @@ export function Breadcrumbs({ items }: { items: { name: string; href: string }[]
 }
 
 export function PageHero({
-  eyebrow, title, accent, lead, crumbs, children, image
-}: { eyebrow: string; title: string; accent?: string; lead?: string; crumbs: { name: string; href: string }[]; children?: ReactNode; image?: string }) {
+  eyebrow, title, accent, lead, crumbs, children, image, dim, position
+}: { eyebrow: string; title: string; accent?: string; lead?: string; crumbs: { name: string; href: string }[]; children?: ReactNode; image?: string; /** extra dark wash for bright photos */ dim?: boolean; /** object-position of the photo, e.g. 'center 30%' */ position?: string }) {
   if (image) {
     // Full-bleed photo banner, dark in both themes; pulled up under the floating header.
     return (
       <section className="theme-dark relative isolate -mt-[76px] flex min-h-[min(640px,82svh)] items-end overflow-hidden bg-ink">
-        <Image src={image} alt="" fill priority sizes="100vw" className="-z-10 object-cover" />
+        <Image src={image} alt="" fill priority sizes="100vw" className="-z-10 object-cover" style={position ? { objectPosition: position } : undefined} />
+        {dim && <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/55" />}
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-black/85 via-black/55 to-black/10" />
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-b from-transparent to-black/60" />
         <Container className="relative flex w-full flex-col gap-6 pb-16 pt-40 md:pb-20">

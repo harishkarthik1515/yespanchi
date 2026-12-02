@@ -39,11 +39,12 @@ export default async function AboutPage() {
     <>
       <PageHero
         image="/media/about.jpg"
+        dim
         crumbs={[{ name: 'About Us', href: '/about' }]}
         eyebrow="Revolution in Cyber Control"
         title="Architecting the future of AI Governance,"
         accent="quantum security & digital trust."
-        lead="YesPanchi Group of Companies, a Chennai-based technology and innovation-driven organization focused on cybersecurity, digital forensics, AI, fintech, governance products, and emerging quantum-safe solutions. It works closely with BFSI & Fintech industry, and government ecosystems to build future-ready platforms, Centers of Excellence, and digital transformation initiatives across sectors."
+        lead="YesPanchi Group of Companies, an India-based technology and innovation-driven organization focused on cybersecurity, digital forensics, AI, fintech, governance products, and emerging quantum-safe solutions. It works closely with BFSI & Fintech industry, and government ecosystems to build future-ready platforms, Centers of Excellence, and digital transformation initiatives across sectors."
       >
         <dl className="mt-6 grid max-w-3xl grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-4">
           {stats.map((s) => (
@@ -127,7 +128,7 @@ export default async function AboutPage() {
               </div>
               <Link href="/careers" className="text-sm font-semibold text-cream hover:text-accent">We’re hiring, see open roles ›</Link>
             </div>
-            <LeaderCards leaders={leadership} />
+            <LeaderCards leaders={leadership.filter((l) => l.role === 'Managing Director' || l.role === 'Director')} />
           </Container>
         </section>
 

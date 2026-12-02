@@ -8,7 +8,6 @@ import { products } from '@/lib/data';
 import { insightItems, insightTypes } from '@/lib/mock/insights';
 import { Icon, type IconName } from './Icon';
 import { useCommandPalette } from './CommandPalette';
-import { useSaved } from './insights/experiences';
 
 /* ------------------------------------------------------------------
  * Header: floating rounded bar with click-to-open mega panels:
@@ -16,23 +15,27 @@ import { useSaved } from './insights/experiences';
  * ------------------------------------------------------------------ */
 type Col = { title: string; href: string; links: [string, string][]; desc?: string; icon?: IconName; image?: string };
 type Spot = { eyebrow: string; title: string; text: string; href: string; image: string };
-type Menu = { key: string; label: string; href?: string; cols: Col[]; spots: Spot[] };
+/** href = plain link; page = landing page a dropdown's label opens (its chevron opens the dropdown) */
+type Menu = { key: string; label: string; href?: string; page?: string; cols: Col[]; spots: Spot[] };
 
 const MENUS: Menu[] = [
+  { key: 'home', label: 'Home', href: '/', cols: [], spots: [] },
   {
     // Desktop renders this menu via PANELS/CardPanel; the cols feed the mobile drawer.
     key: 'what',
     label: 'Products',
+    page: '/products',
     cols: [
       { title: 'Products', href: '/products', links: [...products.map((p) => [p.name, `/products/${p.slug}`] as [string, string]), ['All products', '/products']] }
     ],
     spots: []
   },
   // plain link, no dropdown
-  { key: 'who', label: 'Who we are', href: '/about', cols: [], spots: [] },
+  { key: 'who', label: 'About', href: '/about', cols: [], spots: [] },
   {
     key: 'insights',
     label: 'Insights',
+    page: '/insights',
     cols: insightTypes.map((t) => ({
       title: t.title,
       href: `/insights/${t.slug}`,
@@ -52,9 +55,10 @@ const MENUS: Menu[] = [
   {
     key: 'events',
     label: 'Events',
+    page: '/events',
     cols: [
       { title: 'Events & conferences', href: '/events', links: [], icon: 'cal', image: '/gallery/isaca-conference-2025.jpg', desc: 'Upcoming sessions, webinars and the conferences where we speak.' },
-      { title: 'MoUs & collaborations', href: '/events/mous', links: [], icon: 'hands', image: '/gallery/yespanchi-and-cyberfit-join-hands-to-provide-secure-data-erasure-services.jpg', desc: 'Partnerships that move technology forward.' },
+      { title: 'MoUs & collaborations', href: '/events/mous', links: [], icon: 'hands', image: '/mous/iitm-cdot-samgnya-banner.jpg', desc: 'Partnerships that move technology forward.' },
       { title: 'Photo gallery', href: '/events/gallery', links: [], icon: 'photo', image: '/gallery/isaca-conference-2025-2.jpg', desc: 'Events, signings, awards and the people behind YesPanchi.' }
     ],
     spots: []
@@ -70,7 +74,6 @@ export default function Header() {
   const [open, setOpen] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const { saved } = useSaved();
   const triggers = useRef<Record<string, HTMLButtonElement | null>>({});
   const palette = useCommandPalette();
   const menu = MENUS.find((m) => m.key === open);
@@ -95,15 +98,20 @@ export default function Header() {
   }, [pathname]);
 
   useEffect(() => {
-    document.body.style.overflow = mobileOpen ? 'hidden' : '';
-  }, [mobileOpen]);
+    if (!open && !mobileOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setMobileOpen(false); close(); } };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  });
 
   const close = () => {
     if (open) triggers.current[open]?.focus();
     setOpen(null);
   };
 
-  const isActive = (href: string) => pathname.startsWith(href.split('#')[0]);
+  const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href.split('#')[0]));
+  // any link click inside a menu closes it, even when it points at the current page
+  const closeOnLink = (e: React.MouseEvent) => { if ((e.target as HTMLElement).closest('a')) { setOpen(null); setMobileOpen(false); } };
   const solid = open || mobileOpen;
   const tucked = hidden && !open && !mobileOpen;
 
@@ -112,14 +120,14 @@ export default function Header() {
   }, [tucked]);
 
   return (
-    <header className={`sticky top-0 z-50 px-3 pt-3 transition-transform duration-300 sm:px-4 ${tucked ? '-translate-y-[120%]' : ''}`} onKeyDown={(e) => e.key === 'Escape' && close()}>
-      {open && <div aria-hidden="true" onClick={close} className="fixed inset-0 -z-10 bg-black/40 backdrop-blur-[3px]" />}
+    <header className={`sticky top-0 z-50 px-3 pt-3 transition-transform duration-300 sm:px-4 ${tucked ? '-translate-y-[120%]' : ''}`}>
+      {(open || mobileOpen) && <div aria-hidden="true" onClick={() => { setMobileOpen(false); close(); }} className="fixed inset-0 -z-10 bg-black/40 backdrop-blur-[3px]" />}
 
       <div className="relative mx-auto max-w-wide">
         <nav
           aria-label="Primary"
           className={`flex h-16 items-center gap-6 rounded-xl border px-4 transition-[background-color,border-color,box-shadow] duration-300 sm:px-6 ${
-            solid ? 'border-line bg-ink shadow-lg' : 'theme-dark border-white/10 bg-[#0b1424]/55 backdrop-blur-xl'
+            solid ? 'border-line bg-ink shadow-lg' : 'border-line bg-ink/90 shadow-sm backdrop-blur-xl'
           }`}
         >
           <Link href="/" aria-label="YesPanchi, Group of Companies, home" className="flex shrink-0 items-center">
@@ -138,19 +146,27 @@ export default function Header() {
                     {m.label}
                   </Link>
                 ) : (
-                <button
-                  ref={(el) => { triggers.current[m.key] = el; }}
-                  type="button"
-                  aria-expanded={open === m.key}
-                  aria-controls={`menu-${m.key}`}
-                  onClick={() => setOpen(open === m.key ? null : m.key)}
-                  className={`flex min-h-[40px] items-center gap-2 rounded-md px-3 transition-colors ${
-                    open === m.key ? 'bg-raised text-cream' : 'text-cream hover:bg-raised/60'
-                  }`}
-                >
-                  {m.label}
-                  <span aria-hidden="true" className={`text-[9px] transition-transform duration-200 ${open === m.key ? 'rotate-180 text-accent' : ''}`}>▼</span>
-                </button>
+                <div className={`flex items-center rounded-md transition-colors ${open === m.key ? 'bg-raised' : ''}`}>
+                  <Link
+                    href={m.page!}
+                    aria-current={isActive(m.page!) ? 'page' : undefined}
+                    onClick={() => setOpen(null)}
+                    className={`flex min-h-[40px] items-center rounded-md pl-3 pr-1 transition-colors hover:text-accent ${isActive(m.page!) ? 'text-accent' : 'text-cream'}`}
+                  >
+                    {m.label}
+                  </Link>
+                  <button
+                    ref={(el) => { triggers.current[m.key] = el; }}
+                    type="button"
+                    aria-label={`${m.label} menu`}
+                    aria-expanded={open === m.key}
+                    aria-controls={`menu-${m.key}`}
+                    onClick={() => setOpen(open === m.key ? null : m.key)}
+                    className="flex min-h-[40px] items-center rounded-md pl-1 pr-3 text-cream transition-colors hover:text-accent"
+                  >
+                    <Icon name="chevron" size={14} className={`transition-transform duration-200 ${open === m.key ? 'rotate-180 text-accent' : ''}`} />
+                  </button>
+                </div>
                 )}
               </li>
             ))}
@@ -168,8 +184,8 @@ export default function Header() {
           </ul>
 
           <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
-            <Link href="/contact" className="hidden px-2 text-[13px] font-medium text-muted transition-colors hover:text-accent lg:block">
-              Contact us
+            <Link href="/contact" aria-current={isActive('/contact') ? 'page' : undefined} className={`hidden px-3 text-[15px] font-medium transition-colors hover:text-accent lg:block ${isActive('/contact') ? 'text-accent' : 'text-cream'}`}>
+              Contact
             </Link>
             <span aria-hidden="true" className="hidden h-4 w-px bg-line2 lg:block" />
             <button
@@ -184,18 +200,10 @@ export default function Header() {
               <Icon name="moon" size={18} className="dark:hidden" />
               <Icon name="sun" size={18} className="hidden dark:block" />
             </button>
-            <Link
-              href="/insights#desk"
-              aria-label={`Reading Desk, ${saved.length} saved`}
-              className="hidden h-11 items-center gap-2 rounded-full border border-line2 px-3.5 text-cream transition-colors hover:border-accent hover:text-accent sm:flex"
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z" /></svg>
-              <span className="min-w-[1.25rem] rounded-full bg-raised px-1.5 text-center text-xs font-semibold">{saved.length}</span>
-            </Link>
             <button
               type="button"
               onClick={palette.open}
-              aria-label="Search the site (Ctrl K)"
+              aria-label="Search the site"
               className="flex h-11 w-11 items-center justify-center rounded-full border border-line2 text-cream transition-colors hover:border-accent hover:text-accent"
             >
               <Icon name="search" size={18} />
@@ -217,6 +225,7 @@ export default function Header() {
             id={`menu-${menu.key}`}
             role="region"
             aria-label={menu.label}
+            onClick={closeOnLink}
             className="absolute left-1/2 top-[calc(100%+6px)] hidden max-h-[calc(100dvh-100px)] w-full -translate-x-1/2 animate-fadeDown overflow-y-auto rounded-xl border border-line bg-ink shadow-2xl xl:block"
           >
             <button
@@ -261,41 +270,36 @@ export default function Header() {
 
         {/* Mobile drawer */}
         {mobileOpen && (
-          <div className="absolute inset-x-0 top-[calc(100%+6px)] h-[calc(100dvh-100px)] overflow-y-auto rounded-xl border border-line bg-ink px-6 pb-10 pt-2 shadow-2xl xl:hidden">
+          <div onClick={closeOnLink} className="absolute right-0 top-[calc(100%+6px)] max-h-[calc(100dvh-100px)] w-[min(340px,100%)] overflow-y-auto rounded-xl border border-line bg-ink px-5 py-2 shadow-2xl xl:hidden">
             <ul className="flex flex-col">
               {MENUS.map((m) => (
                 <li key={m.key} className="border-b border-line">
                   {m.href ? (
-                    <Link href={m.href} className={`block py-4 text-xl font-medium ${isActive(m.href) ? 'text-accent' : ''}`}>{m.label}</Link>
+                    <Link href={m.href} aria-current={isActive(m.href) ? 'page' : undefined} className={`block py-3 text-base font-medium ${isActive(m.href) ? 'text-accent' : ''}`}>{m.label}</Link>
                   ) : (
                   <details className="group">
-                    <summary className="flex cursor-pointer list-none items-center justify-between py-4 text-xl font-medium [&::-webkit-details-marker]:hidden">
-                      {m.label}
+                    <summary className="flex cursor-pointer list-none items-center justify-between py-3 text-base font-medium [&::-webkit-details-marker]:hidden">
+                      <Link href={m.page!} className={isActive(m.page!) ? 'text-accent' : ''}>{m.label}</Link>
                       <Icon name="chevron" size={18} className="transition-transform group-open:rotate-180" />
                     </summary>
-                    {m.cols.map((c) => (
-                      <div key={c.title} className={c.links.length ? "mb-5" : "mb-3"}>
-                        <Link href={c.href} className="text-sm font-semibold uppercase tracking-[0.14em] text-accent">{c.title}</Link>
-                        {c.links.length > 0 && <ul className="mt-2 grid grid-cols-2 gap-x-4">
-                          {c.links.map(([name, href]) => (
-                            <li key={name}><Link href={href} className="block py-1.5 text-muted">{name}</Link></li>
-                          ))}
-                        </ul>}
-                      </div>
-                    ))}
+                    <ul className="mb-3 flex flex-col gap-2">
+                      {/* a column with links (Products) shows only its links as buttons; the parent label already names it */}
+                      {m.cols.flatMap((c) => (c.links.length ? c.links : [[c.title, c.href] as [string, string]])).map(([name, href]) => (
+                        <li key={href}>
+                          <Link href={href} aria-current={pathname === href ? 'page' : undefined} className={`flex min-h-[44px] items-center rounded-lg border px-4 text-[15px] font-medium transition-colors hover:border-accent hover:text-accent ${pathname === href ? 'border-accent text-accent' : 'border-line2 text-cream'}`}>{name}</Link>
+                        </li>
+                      ))}
+                    </ul>
                   </details>
                   )}
                 </li>
               ))}
-              {[...LINKS, { name: 'Contact us', href: '/contact' }].map((l) => (
-                <li key={l.href} className="border-b border-line">
-                  <Link href={l.href} className={`block py-4 text-xl font-medium ${isActive(l.href) ? 'text-accent' : ''}`}>{l.name}</Link>
+              {[...LINKS, { name: 'Contact', href: '/contact' }].map((l) => (
+                <li key={l.href} className="border-b border-line last:border-0">
+                  <Link href={l.href} aria-current={isActive(l.href) ? 'page' : undefined} className={`block py-3 text-base font-medium ${isActive(l.href) ? 'text-accent' : ''}`}>{l.name}</Link>
                 </li>
               ))}
             </ul>
-            <Link href="/contact" className="mt-6 flex min-h-[52px] items-center justify-center rounded-full bg-accent font-semibold text-accent-contrast hover:text-accent-contrast">
-              Contact us
-            </Link>
           </div>
         )}
       </div>
@@ -345,7 +349,7 @@ const PANELS: Record<string, Panel> = {
     all: ['All events', '/events'],
     cards: [
       { href: '/events', image: '/gallery/isaca-conference-2025.jpg', icon: 'cal', tag: 'Events', title: 'Events & conferences', short: 'Talks, conferences and appearances', text: 'Conferences, campus talks, banking forums, webinars and TV appearances by our team.', cta: 'Explore events' },
-      { href: '/events/mous', image: '/gallery/yespanchi-and-cyberfit-join-hands-to-provide-secure-data-erasure-services.jpg', icon: 'hands', tag: 'Partnerships', title: 'MoUs & collaborations', short: 'Partnerships that move technology forward', text: 'Agreements with institutions and industry partners to build, research and skill together.', cta: 'View MoUs' },
+      { href: '/events/mous', image: '/mous/iitm-cdot-samgnya-banner.jpg', icon: 'hands', tag: 'Partnerships', title: 'MoUs & collaborations', short: 'Partnerships that move technology forward', text: 'Agreements with institutions and industry partners to build, research and skill together.', cta: 'View MoUs' },
       { href: '/events/gallery', image: '/gallery/isaca-conference-2025-2.jpg', icon: 'photo', tag: 'Gallery', title: 'Photo gallery', short: 'Moments from our journey', text: 'Events, signings, awards and the people behind YesPanchi.', cta: 'Open gallery' }
     ]
   }

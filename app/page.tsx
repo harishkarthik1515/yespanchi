@@ -11,7 +11,7 @@ import { ClientSectors } from '@/components/motion';
 import { BrandFilm, PillNav, Recognition, Stories, Voices } from '@/components/home/kyndryl';
 
 const SECTIONS = [
-  { id: 'who-we-are', label: 'Who we are' },
+  { id: 'who-we-are', label: 'About' },
   { id: 'customer-stories', label: 'Customer stories' },
   { id: 'insights', label: 'Trends and insights' },
   { id: 'our-expertise', label: 'Our expertise' },
@@ -37,6 +37,8 @@ export default async function HomePage() {
   const [insightItems, clientSectors] = await Promise.all([getInsights(), getClientSectors()]);
   // Home picks are the entries ticked "Show on the home page" in the console (latest first), topped up with the newest.
   const ideas = [...insightItems.filter((i) => i.featured), ...insightItems.filter((i) => !i.featured && i.type !== 'newsletters')].slice(0, 3);
+  // shortcut: features the newest blog post until a specific post is chosen for this slide
+  const blog = insightItems.filter((i) => i.type === 'blogs').sort((a, b) => b.date.localeCompare(a.date))[0];
   const voices = [
     { slug: 'pqc-migration-checklist-2027', role: 'Lead, Post-quantum lab', image: '/media/consultant.jpg' },
     { slug: 'vapt-reports-boards-read', role: 'Head of offensive security', image: '/media/team-office.jpg' },
@@ -48,19 +50,19 @@ export default async function HomePage() {
 
   return (
     <>
-      <Hero />
+      <Hero blog={blog && { title: blog.title, href: `/insights/blogs/${blog.slug}` }} />
 
       <div className="relative">
         <PillNav items={SECTIONS} />
 
-        {/* Who we are */}
+        {/* About */}
         <section id="who-we-are" aria-labelledby="who-h" className="scroll-mt-32 pt-28">
           <div className="mx-auto grid max-w-[1920px] items-center gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
             <div className="flex flex-col gap-6 px-6 md:pl-16 lg:pl-[max(4rem,calc((100vw-1480px)/2+1.5rem))]">
-              <p className={label}>Who we are{bar}</p>
+              <p className={label}>About{bar}</p>
               <h2 id="who-h" className="max-w-[24ch] text-[clamp(1.6rem,2.2vw,2rem)] font-normal leading-snug">Where security-first innovation meets digital trust</h2>
               <p className="max-w-[52ch] text-muted">
-                YesPanchi Group of Companies, a Chennai-based technology and innovation-driven organization focused on
+                YesPanchi Group of Companies, an India-based technology and innovation-driven organization focused on
                 cybersecurity, digital forensics, AI, fintech, governance products, and emerging quantum-safe solutions.
               </p>
               <ul className="mt-6 flex flex-wrap divide-x divide-line2 text-[15px]">

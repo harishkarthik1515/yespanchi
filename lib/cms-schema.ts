@@ -21,7 +21,7 @@ export const defaultSettings: SiteSettings = {
   announcementOn: true,
   announcementText: 'QSecura PQ-SSL is live. Quantum-safe security for websites, web apps and mobile platforms.',
   announcementLabel: 'Explore QSecura PQ-SSL',
-  announcementLink: 'https://qsecura.com'
+  announcementLink: '/products/qsecura-pq-ssl'
 };
 
 /* ---------- Form definitions ---------- */

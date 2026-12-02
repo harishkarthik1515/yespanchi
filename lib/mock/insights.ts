@@ -173,12 +173,3 @@ export const architecture = [
 ];
 export const architectureLinks = [['users', 'edge'], ['edge', 'gateway'], ['edge', 'inventory'], ['gateway', 'services'], ['inventory', 'hsm'], ['services', 'hsm']] as const;
 
-/* Technology Radar: where we stand on each technology. */
-export const radar = [
-  { name: 'Hybrid PQ-TLS', ring: 'Adopt', quad: 0 }, { name: 'ML-KEM', ring: 'Adopt', quad: 0 }, { name: 'ML-DSA signing', ring: 'Trial', quad: 0 }, { name: 'QKD networks', ring: 'Hold', quad: 0 },
-  { name: 'Private LLMs', ring: 'Adopt', quad: 1 }, { name: 'RAG with guardrails', ring: 'Adopt', quad: 1 }, { name: 'Agentic workflows', ring: 'Trial', quad: 1 }, { name: 'Autonomous agents in prod', ring: 'Assess', quad: 1 },
-  { name: 'Zero Trust access', ring: 'Adopt', quad: 2 }, { name: 'Continuous VAPT', ring: 'Trial', quad: 2 }, { name: 'Passkeys', ring: 'Trial', quad: 2 }, { name: 'SMS OTP only', ring: 'Hold', quad: 2 },
-  { name: 'DPDP consent logs', ring: 'Adopt', quad: 3 }, { name: 'Compliance as code', ring: 'Trial', quad: 3 }, { name: 'AI model registry', ring: 'Assess', quad: 3 }, { name: 'Annual-only audits', ring: 'Hold', quad: 3 }
-] as const;
-export const radarQuads = ['Cryptography', 'Enterprise AI', 'Security operations', 'Governance & compliance'];
-export const radarRings = ['Adopt', 'Trial', 'Assess', 'Hold'] as const;

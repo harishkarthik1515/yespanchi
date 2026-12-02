@@ -38,7 +38,9 @@ export default async function EventsPage() {
   return (
     <>
       <PageHero
+        // shortcut: still the old photo; swap in events-banner.png (auditorium session) once it is shared
         image="/gallery/isaca-conference-2025.jpg"
+        dim
         crumbs={[{ name: 'Events', href: '/events' }]}
         eyebrow="Events & appearances"
         title="Sharing what we know,"

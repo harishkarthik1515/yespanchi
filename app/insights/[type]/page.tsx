@@ -138,7 +138,6 @@ export default async function InsightTypePage({ params }: Props) {
           <ul className="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
             {items.map((i) => <li key={i.slug}><InsightCard item={i} /></li>)}
           </ul>
-          <p className="text-sm text-dim">Items are sample placeholders, nothing is published here yet.</p>
           <div className="flex flex-wrap gap-3">
             <Button href={`/contact?topic=other&item=${encodeURIComponent(t.title)}`}>Request a copy</Button>
             <Button href="/insights" variant="outline">All insights</Button>

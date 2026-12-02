@@ -16,7 +16,7 @@ const INDEX: Item[] = [
   { title: 'Photo gallery', group: 'Pages', href: '/events/gallery', icon: 'photo' },
   { title: 'Insights', group: 'Pages', href: '/insights', icon: 'doc', keywords: 'white papers reports blogs case studies release notes' },
   { title: 'Careers', group: 'Pages', href: '/careers', icon: 'graduation', keywords: 'jobs roles hiring internship' },
-  { title: 'Contact us', group: 'Pages', href: '/contact', icon: 'mail' },
+  { title: 'Contact', group: 'Pages', href: '/contact', icon: 'mail' },
   { title: 'Book a free security assessment', group: 'Actions', href: '/contact?topic=assessment', icon: 'shield', keywords: 'audit consult' },
   { title: 'Request a product demo', group: 'Actions', href: '/contact?topic=product', icon: 'board' },
   ...products.map((p) => ({ title: p.name, group: 'Products', href: `/products/${p.slug}`, icon: p.icon, keywords: `${p.tag} ${p.description}` })),
@@ -123,10 +123,6 @@ function Palette({ onClose }: { onClose: () => void }) {
             );
           })}
         </ul>
-        <div className="flex items-center justify-between border-t border-line px-5 py-2.5 font-mono text-[11px] text-dim">
-          <span>↑↓ navigate · ↵ open</span>
-          <span>⌘K / Ctrl K</span>
-        </div>
       </div>
     </div>
   );

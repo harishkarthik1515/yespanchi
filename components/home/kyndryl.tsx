@@ -60,7 +60,8 @@ export function BrandFilm() {
   return (
     <div className="theme-dark relative isolate flex aspect-[16/9] w-full items-center justify-center overflow-hidden bg-[#1F4E79]">
       {playing ? (
-        <video ref={ref} src="/media/hero-defence.mp4" poster="/media/hero-defence.jpg" autoPlay controls playsInline className="absolute inset-0 h-full w-full object-cover" />
+        // shortcut: the export has a green band in its last rows, so 2% overflows the clipped box; re-export the video cleanly to drop this
+        <video ref={ref} src="/media/brand-film.mp4" autoPlay controls playsInline className="absolute inset-x-0 top-0 h-[102%] w-full object-cover object-top" />
       ) : (
         <>
           <p className="text-[clamp(2.5rem,5.5vw,5rem)] font-light tracking-[-0.02em] text-white">We are YesPanchi</p>
@@ -93,16 +94,16 @@ export function Recognition({ items }: { items: { title: string; by: string; yea
           <button type="button" onClick={() => go(1)} aria-label="Next award" className="flex h-11 w-11 items-center justify-center rounded-full text-xl text-cream hover:bg-raised">›</button>
         </div>
       </div>
-      <ul className="flex min-h-[380px] flex-col md:flex-row">
+      <ul className="flex flex-col md:min-h-[380px] md:flex-row">
         {items.map((a, n) => (
-          <li key={a.title} style={{ background: shades[n % shades.length] }} className={`theme-dark relative overflow-hidden transition-[flex-grow] duration-500 ${n === i ? 'grow-[8]' : 'grow'} basis-0`}>
+          <li key={a.title} style={{ background: shades[n % shades.length] }} className={`theme-dark relative overflow-hidden transition-[flex-grow] duration-500 md:basis-0 ${n === i ? 'min-h-[340px] md:min-h-0 md:grow-[8]' : 'md:grow'}`}>
             {n === i && a.image && (
               <>
                 <Image src={a.image} alt="" fill sizes="(min-width:768px) 55vw, 100vw" className="animate-[heroIn_.6s_ease-out] object-cover" />
                 <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/10 to-black/70" />
               </>
             )}
-            <button type="button" onClick={() => setI(n)} aria-expanded={n === i} aria-label={`${String(n + 1).padStart(2, '0')}: ${a.title}`} className="relative flex h-full w-full flex-col items-start gap-4 p-5 text-left">
+            <button type="button" onClick={() => setI(n)} aria-expanded={n === i} aria-label={`${String(n + 1).padStart(2, '0')}: ${a.title}`} className={`relative flex h-full w-full gap-4 p-5 text-left md:flex-col md:items-start ${n === i ? 'flex-col items-start' : 'items-center'}`}>
               <span className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-white/15 text-sm font-semibold text-white">{String(n + 1).padStart(2, '0')}</span>
               {n === i ? (
                 <span className="mt-2 flex flex-1 animate-[heroIn_.6s_ease-out] flex-col justify-between gap-8 px-2 md:px-12">

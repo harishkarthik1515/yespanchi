@@ -8,7 +8,7 @@ export default function NotFound() {
       <p className="max-w-lg text-lg text-muted">Let’s get you back on track.</p>
       <div className="flex flex-wrap gap-3">
         <Button href="/">Go to home</Button>
-        <Button href="/contact" variant="outline">Contact us</Button>
+        <Button href="/contact" variant="outline">Contact</Button>
       </div>
     </Container>
   );

@@ -72,7 +72,7 @@ export function SiteEffects() {
         type="button"
         aria-label="Back to top"
         onClick={() => window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })}
-        className={`fixed bottom-6 left-6 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-line2 bg-surface/90 text-accent backdrop-blur transition-all duration-300 hover:border-accent ${
+        className={`fixed bottom-24 left-6 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-line2 bg-surface/90 text-accent backdrop-blur transition-all duration-300 hover:border-accent ${
           showTop ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
         }`}
       >
@@ -81,36 +81,5 @@ export function SiteEffects() {
         </svg>
       </button>
     </>
-  );
-}
-
-/* ------------------------------------------------------------------
- * Cookie consent (DPDP-friendly), remembered per browser.
- * ------------------------------------------------------------------ */
-export function CookieConsent() {
-  const [show, setShow] = useState(false);
-  useEffect(() => {
-    try { if (!localStorage.getItem('yp-consent')) setShow(true); } catch { /* storage blocked */ }
-  }, []);
-  const choose = (v: 'all' | 'essential') => {
-    try { localStorage.setItem('yp-consent', v); } catch { /* ignore */ }
-    setShow(false);
-  };
-  if (!show) return null;
-  return (
-    <div
-      role="dialog"
-      aria-label="Cookie preferences"
-      className="fixed bottom-24 right-4 z-[65] w-[min(420px,calc(100vw-32px))] rounded-2xl border border-line2 bg-surface/95 p-5 shadow-2xl backdrop-blur-xl"
-    >
-      <p className="text-sm text-muted">
-        We use cookies to improve your experience. See our{' '}
-        <a href="/privacy" className="text-accent underline">privacy policy</a>.
-      </p>
-      <div className="mt-4 flex gap-2">
-        <button onClick={() => choose('all')} className="min-h-[44px] flex-1 rounded-full bg-accent px-4 text-sm font-semibold text-accent-contrast">Accept</button>
-        <button onClick={() => choose('essential')} className="min-h-[44px] flex-1 rounded-full border border-line2 px-4 text-sm font-medium">Manage</button>
-      </div>
-    </div>
   );
 }

@@ -7,7 +7,7 @@ import { Container, PageHero, formatDate } from '@/components/ui';
 import { Icon } from '@/components/Icon';
 import { Newsletter } from '@/components/interactive';
 import { PillNav } from '@/components/home/kyndryl';
-import { AskInsights, InsightCard, Library, ReadingDesk, SaveButton, TechRadar } from '@/components/insights/experiences';
+import { AskInsights, InsightCard, Library, KnowledgeCenter, SaveButton } from '@/components/insights/experiences';
 
 export const metadata: Metadata = {
   title: { absolute: 'Insights and White Papers | YesPanchi' },
@@ -20,9 +20,8 @@ const SECTIONS = [
   { id: 'collections', label: 'Collections' },
   { id: 'month', label: 'Insight of the Month' },
   { id: 'library', label: 'Explore by topic' },
-  { id: 'radar', label: 'Technology Radar' },
   { id: 'timeline', label: 'Research timeline' },
-  { id: 'desk', label: 'Ask & Reading Desk' }
+  { id: 'knowledge-center', label: 'Ask & Knowledge Center' }
 ];
 
 const eyebrow = 'text-[13px] font-semibold uppercase tracking-[0.2em] text-accent';
@@ -144,18 +143,6 @@ export default async function InsightsPage() {
         </Container>
       </section>
 
-      {/* Technology Radar */}
-      <section id="radar" aria-labelledby="radar-h" className={`${band} theme-light`}>
-        <Container className="flex flex-col gap-10">
-          <div className="flex max-w-3xl flex-col gap-3">
-            <p className={eyebrow}>Technology Radar</p>
-            <h2 id="radar-h" className="text-d2 font-light">Where we stand on the technologies that matter</h2>
-            <p className="text-lead text-muted">Our view from client engagements: what to adopt now, trial, assess, or hold. Updated every quarter.</p>
-          </div>
-          <TechRadar />
-        </Container>
-      </section>
-
       {/* Research timeline */}
       <section id="timeline" aria-labelledby="timeline-h" className={band}>
         <Container className="flex flex-col gap-10">
@@ -187,11 +174,11 @@ export default async function InsightsPage() {
         </Container>
       </section>
 
-      {/* Ask Insights + Reading Desk + newsletter */}
-      <section id="desk" aria-label="Ask Insights and Reading Desk" className={`${band} theme-light`}>
+      {/* Ask Insights + Knowledge Center + newsletter */}
+      <section id="knowledge-center" aria-label="Ask Insights and Knowledge Center" className={`${band} theme-light`}>
         <Container className="grid gap-6 lg:grid-cols-3">
           <AskInsights items={insightItems} />
-          <ReadingDesk items={insightItems} />
+          <KnowledgeCenter items={insightItems} />
           <div className="flex flex-col gap-4 rounded-xl border border-line bg-surface p-7">
             <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-accent"><Icon name="mail" size={16} /> Subscribe</p>
             <h3 className="text-2xl font-medium">Security Briefings, monthly</h3>
@@ -201,7 +188,6 @@ export default async function InsightsPage() {
         </Container>
       </section>
 
-      <p className="py-6 text-center text-sm text-dim">All publications shown are sample placeholders until the first pieces are published.</p>
     </>
   );
 }

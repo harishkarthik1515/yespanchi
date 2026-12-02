@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 const quick = [
-  { icon: 'cal' as const, title: 'Book a 30-min call', text: 'Pick a slot that suits you', href: '/contact?topic=assessment#form' },
+  { icon: 'cal' as const, title: 'Book a call', text: 'Pick a slot that suits you', href: '/contact?topic=assessment#form' },
   { icon: 'phone' as const, title: 'WhatsApp us', text: 'Fastest during office hours', href: `https://wa.me/${SITE.whatsapp}`, external: true },
   { icon: 'mail' as const, title: SITE.email, text: 'For anything, anytime', href: `mailto:${SITE.email}` }
 ];
@@ -116,7 +116,7 @@ export default function ContactPage() {
               <li className="flex gap-3"><Icon name="rail" size={16} className="mt-0.5 flex-none text-accent" />Taramani MRTS station, 6 min walk</li>
               <li className="flex gap-3"><Icon name="pin" size={16} className="mt-0.5 flex-none text-accent" />Visitor parking at Gate 2; collect a pass at reception</li>            </ul>
             <a
-              href="https://www.google.com/maps/dir/?api=1&destination=IIT+Madras+Research+Park,+Taramani,+Chennai"
+              href="https://www.google.com/maps/dir/?api=1&destination=X6RV%2B57R+Tharamani+Chennai"
               target="_blank"
               rel="noopener noreferrer"
               className="mt-auto inline-flex min-h-[48px] items-center gap-2 self-start rounded-full bg-accent px-6 font-semibold text-accent-contrast hover:bg-accent hover:text-accent-contrast"
@@ -126,10 +126,14 @@ export default function ContactPage() {
           </div>
           <div className="relative min-h-[360px] overflow-hidden rounded-2xl border border-line">
             <iframe
-              title="Map: YesPanchi at IIT Madras Research Park, Chennai"
-              src="https://maps.google.com/maps?q=IIT+Madras+Research+Park,+Kanagam+Road,+Taramani,+Chennai+600113&z=16&output=embed"
+              title="Map: YesPanchi at IITMRP Block C, Tharamani, Chennai"
+              // shortcut: query embed until the official Google Maps embed code for Block C is shared; swap its src in here
+              src="https://maps.google.com/maps?q=X6RV%2B57R+Tharamani,+Chennai&z=17&output=embed"
+              width={600}
+              height={450}
+              allowFullScreen
               loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
+              referrerPolicy="strict-origin-when-cross-origin"
               className="absolute inset-0 h-full w-full border-0 grayscale-[30%]"
             />
           </div>
@@ -140,7 +144,7 @@ export default function ContactPage() {
       <section aria-labelledby="contact-faq" className="py-20">
         <Container className="flex flex-wrap gap-12">
           <div className="flex-[1_1_320px]">
-            <SectionHeading id="contact-faq" eyebrow="Before you write" title="Quick" accent="answers." />
+            <SectionHeading id="contact-faq" eyebrow="Before you write" title="Contact Us" accent="FAQs." />
           </div>
           <Faq items={contactFaqs} />
         </Container>

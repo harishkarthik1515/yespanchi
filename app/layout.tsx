@@ -7,7 +7,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { JsonLd } from '@/components/ui';
 import { CommandPaletteProvider } from '@/components/CommandPalette';
-import { CookieConsent, SiteEffects } from '@/components/effects';
+import { SiteEffects } from '@/components/effects';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import { SITE } from '@/lib/site';
 import { getSettings } from '@/lib/cms';
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
   description: SITE.description,
   applicationName: SITE.name,
-  keywords: ['cybersecurity Chennai', 'VAPT', 'ISO 27001 audit', 'PCI DSS audit', 'post-quantum cryptography', 'PQ-SSL', 'cyber forensics', 'enterprise AI', 'IITM Research Park'],
+  keywords: ['cybersecurity India', 'VAPT', 'ISO 27001 audit', 'PCI DSS audit', 'post-quantum cryptography', 'PQ-SSL', 'cyber forensics', 'enterprise AI', 'IITM Research Park'],
   authors: [{ name: SITE.legalName }],
   alternates: { canonical: '/' },
   openGraph: {
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     title: 'YesPanchi | Quantum-Safe Security and AI Governance',
     description: SITE.description
   },
-  twitter: { card: 'summary_large_image', site: '@YesPanchi', title: 'YesPanchi | Quantum-Safe Security and AI Governance', description: SITE.description },
+  twitter: { card: 'summary_large_image', site: '@YesPanchiTech', title: 'YesPanchi | Quantum-Safe Security and AI Governance', description: SITE.description },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } },
   formatDetection: { telephone: false }
 };
@@ -59,7 +59,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <main id="main">{children}</main>
           <Footer />
           <WhatsAppButton />
-          <CookieConsent />
         </CommandPaletteProvider>
         <JsonLd
           data={{

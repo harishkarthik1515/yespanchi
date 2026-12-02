@@ -9,13 +9,13 @@ export const SITE = {
   locality: 'Chennai',
   region: 'Tamil Nadu',
   country: 'IN',
-  address: 'IITM Research Park, Kanagam Road, Tharamani, Chennai',
+  address: 'IITMRP – Block C, X6RV+57R, Kanagam, Tharamani, Chennai',
   email: 'hello@yespanchi.com',
   phone: '+91 98401 02079',
-  whatsapp: '917305062079',
+  whatsapp: '919840102079',
   hours: 'Mon - Sat, 9:30 AM – 6:30 PM IST',
   social: {
-    x: 'https://x.com/YesPanchi',
+    x: 'https://x.com/YesPanchiTech',
     linkedin: 'https://www.linkedin.com/company/yespanchi'
   }
 } as const;

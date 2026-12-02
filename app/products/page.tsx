@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
-import { Container, CtaBand, PageHero, SectionHeading, Button } from '@/components/ui';
-import { Icon } from '@/components/Icon';
+import { Container, CtaBand, PageHero, SectionHeading } from '@/components/ui';
 import { ProductExplorer } from '@/components/products/ProductExplorer';
 import { ProductBook } from '@/components/products/ProductBook';
 
@@ -22,31 +21,14 @@ export default function ProductsPage() {
         lead="Three products, one mission: secure, governed and future-ready technology."
       />
 
-      <section aria-labelledby="catalogue" className="py-20 md:py-24">
+      <section aria-labelledby="our-products" className="py-20 md:py-24">
         <Container className="flex flex-col gap-10">
-          <SectionHeading id="catalogue" eyebrow="Catalogue" title="Find the right" accent="product." lead="Next-generation cybersecurity, AI security, and quantum-ready products designed to protect, empower, and future-proof modern enterprises." />
+          <SectionHeading id="our-products" eyebrow="Our Products" title="Find the right" accent="product." lead="Next-generation cybersecurity, AI security, and quantum-ready products designed to protect, empower, and future-proof modern enterprises." />
           <div className="hidden lg:block"><ProductBook /></div>
           <div className="lg:hidden"><ProductExplorer /></div>
         </Container>
       </section>
 
-      <section aria-labelledby="why" className="py-20 md:py-24">
-        <Container className="grid gap-5 md:grid-cols-3">
-          <h2 id="why" className="sr-only">Why YesPanchi products</h2>
-          {[
-            { icon: 'lock' as const, t: 'Built in India, hosted in India', d: 'Data residency aligned with the DPDP Act and sector regulators.' },
-            { icon: 'shield' as const, t: 'Security-first engineering', d: 'Developed at IIT Madras Research Park by a team that also runs VAPT and forensics engagements.' },
-            { icon: 'hands' as const, t: 'Built for integration', d: 'Designed to work alongside your existing infrastructure, not replace it overnight.' }
-          ].map((x) => (
-            <article key={x.t} className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-7">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent/15 text-accent"><Icon name={x.icon} size={22} /></span>
-              <h3 className="text-xl">{x.t}</h3>
-              <p className="text-muted">{x.d}</p>
-            </article>
-          ))}
-          <div className="md:col-span-3"><Button href="/contact?topic=product">Request a Consultation</Button></div>
-        </Container>
-      </section>
       <CtaBand />
     </>
   );

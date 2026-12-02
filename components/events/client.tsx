@@ -110,3 +110,33 @@ export function MasonryGallery({ items }: { items: Tile[] }) {
     </>
   );
 }
+
+/* ---------- MoU photo slider: arrows, counter and thumbnails ---------- */
+export function MouGallery({ photos }: { photos: { src: string; alt: string }[] }) {
+  const [i, setI] = useState(0);
+  const n = photos.length;
+  const go = (d: number) => setI((i + d + n) % n);
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="theme-dark relative aspect-[4/3] overflow-hidden rounded-2xl bg-ink">
+        <Image key={photos[i].src} src={photos[i].src} alt={photos[i].alt} fill unoptimized className="animate-[heroIn_.4s_ease-out] object-contain" />
+        {n > 1 && (
+          <>
+            <button type="button" onClick={() => go(-1)} aria-label="Previous photo" className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white hover:bg-black/80">‹</button>
+            <button type="button" onClick={() => go(1)} aria-label="Next photo" className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white hover:bg-black/80">›</button>
+          </>
+        )}
+        <span aria-live="polite" className="absolute bottom-3 right-3 rounded-full bg-black/60 px-3 py-1 text-xs font-semibold text-white">{i + 1} / {n}</span>
+      </div>
+      <ul className="flex gap-2">
+        {photos.map((p, k) => (
+          <li key={p.src}>
+            <button type="button" onClick={() => setI(k)} aria-label={`Show photo ${k + 1}`} aria-current={k === i} className={`relative block h-16 w-20 overflow-hidden rounded-lg border-2 transition-colors ${k === i ? 'border-accent' : 'border-transparent opacity-70 hover:opacity-100'}`}>
+              <Image src={p.src} alt="" fill unoptimized className="object-cover" />
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}

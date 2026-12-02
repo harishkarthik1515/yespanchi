@@ -18,7 +18,7 @@ const SLIDES = [
     cta: 'Talk to an expert',
     href: '/contact?topic=expert',
     cta2: 'Explore QSecura PQ-SSL',
-    href2: 'https://qsecura.com'
+    href2: '/products/qsecura-pq-ssl'
   },
   {
     media: 'hero-ai',
@@ -34,7 +34,7 @@ const SLIDES = [
 
 const DURATION = 9000;
 
-export function Hero() {
+export function Hero({ blog }: { blog?: { title: string; href: string } }) {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -50,8 +50,8 @@ export function Hero() {
 
   const s = SLIDES[i];
   const highlights = [
-    { label: 'Blog', title: 'Read our next blog', cta: 'Read now', href: '/insights/blogs' },
-    { label: 'Launch', title: 'QSecura PQ-SSL brings quantum-safe security to websites and mobile platforms. Built on NIST post-quantum cryptography. Ready for deployment today.', cta: 'Learn more', href: 'https://qsecura.com' },
+    { label: 'Blog', title: blog?.title ?? 'Read our latest blog', cta: 'Read now', href: blog?.href ?? '/insights/blogs' },
+    { label: 'Launch', title: 'QSecura PQ-SSL brings quantum-safe security to websites and mobile platforms. Built on NIST post-quantum cryptography. Ready for deployment today.', cta: 'Learn more', href: '/products/qsecura-pq-ssl' },
     { label: 'White paper', title: 'Planning a post-quantum migration for payment infrastructure. A step-by-step approach for banks, UPI providers and payment gateways.', cta: 'Download', href: '/insights/white-papers#flipbook' }
   ];
 
@@ -148,7 +148,7 @@ export function Hero() {
                 {h.label}
                 <span aria-hidden="true" className="h-[3px] w-full bg-accent" />
               </p>
-              <h2 className="text-[1.6rem] font-light leading-snug text-cream">{h.title}</h2>
+              <h2 className="text-[1.6rem] font-light leading-snug text-cream"><Link href={h.href} className="hover:text-accent">{h.title}</Link></h2>
               <Link
                 href={h.href}
                 target={h.href.startsWith('http') ? '_blank' : undefined}

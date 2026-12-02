@@ -228,13 +228,6 @@ export const events: EventItem[] = [
   { slug: 'women-in-cyber-meetup-2026', title: 'Women in Cyber Meetup', date: '2026-06-14', city: 'Chennai', venue: 'IITM Research Park', type: 'Workshop', summary: 'Mentoring and career conversations for women in security.', agenda: ['Fireside chat', 'Mentoring circles', 'Networking'] }
 ];
 
-export const mous = [ // SAMPLE
-  { partner: 'Partner University A', area: 'Cybersecurity curriculum & internships', year: '2025' },
-  { partner: 'Partner Institute B', area: 'Post-quantum cryptography research', year: '2025' },
-  { partner: 'Industry Association C', area: 'Skilling programmes for MSMEs', year: '2024' },
-  { partner: 'Partner College D', area: 'AI & blockchain centre of excellence', year: '2024' }
-];
-
 export const gallery = [ // SAMPLE captions
   'Quantum-Safe Summit, keynote', 'VAPT lab session', 'MoU signing', 'Women in Cyber meetup', 'Student hackathon', 'Award ceremony', 'AI governance roundtable', 'Training graduation', 'Team at IITM Research Park'
 ];
@@ -261,7 +254,8 @@ export const clients: { name: string; sector: string; logo: string }[] = [
 
 /* Stats band used further down the home page and on the About page */
 export const stats = [
-  { value: '2021', label: 'Founded at IIT Madras Research Park', note: 'Chennai, India' },
+  // shortcut: year only until the exact founding date is confirmed; then put the date in value
+  { value: '2021', label: 'Founded', note: 'Chennai, India' },
   { value: '3', label: 'Proprietary products', note: 'YP-PRAKAAR, YP-RAKSHA, QSecura PQ-SSL' },
   { value: '14+', label: 'Clients across government & enterprise', note: 'Logos in the clientele strip on the home page' },
   { value: '12', label: 'Industries served', note: 'Government, enterprise & startups' }
@@ -282,7 +276,39 @@ export const groupCompanies = [
   { name: 'PaRiSu Charitable and Educational Trust', logo: '/partners/parisu-trust.png' },
   { name: 'C-Suite Academy', logo: '/partners/c-suite-academy.png' }
 ];
-export const associates = ['DigiAlert', 'CISOGenie', 'Certus Software', 'OS-SCi', 'Odyssey', 'iTuring.ai', 'TeejLab', 'Skitre'];
+/* Signed MoUs, newest first. Add a new entry here and it renders on /events/mous in the same layout. */
+export type Mou = {
+  date: string; partner: string; partnerLogo: string; headline: string; tags: string[];
+  summaryTitle: string; summary: string[]; focus: string[]; collaborators: string[];
+  photos: { src: string; alt: string }[];
+  /** scan of the signed MoU, shown with an "Open full high-res image" link */
+  document?: string;
+  quote: string; source: string; link: string;
+};
+export const mous: Mou[] = [
+  {
+    date: '2026-08-14',
+    partner: 'IITM C-DOT Samgnya Technologies Foundation',
+    partnerLogo: '/mous/iitm-cdot-samgnya-logo.png',
+    headline: 'YesPanchi Tech Services and IITM C-DOT Samgnya Technologies Foundation Sign MoU',
+    tags: ['Quantum Technologies', 'Cybersecurity', 'Research', 'Innovation', 'Technology Collaboration'],
+    summaryTitle: 'A Partnership Built for What Comes Next',
+    summary: [
+      'YesPanchi Tech Services Pvt. Ltd. is pleased to announce its Memorandum of Understanding (MoU) with IITM C-DOT Samgnya Technologies Foundation, marking a collaborative effort to advance Quantum Technologies, Cybersecurity, Research, Innovation, and Capacity Building.',
+      'This partnership reflects a shared commitment to strengthening technological capabilities, fostering research-led innovation, and building a future-ready technology ecosystem.'
+    ],
+    focus: ['Quantum Tech', 'Cybersecurity', 'Research & R&D', 'Tech Innovation', 'Capacity Building', 'Knowledge Sharing'],
+    collaborators: ['Panchi S', 'Sai Srikanth J', 'Kumar M S', 'Ravindra Barlingay', 'Venkata Sudhakar Guduru', 'Ramya Raman', 'Puvaneswaran M'],
+    photos: [
+      { src: '/mous/iitm-cdot-samgnya-1.jpg', alt: 'YesPanchi and IITM C-DOT Samgnya teams at the MoU signing' },
+      { src: '/mous/iitm-cdot-samgnya-2.jpg', alt: 'MoU handover between YesPanchi and IITM C-DOT Samgnya' },
+      { src: '/mous/iitm-cdot-samgnya-3.jpg', alt: 'Handshake after signing the MoU' }
+    ],
+    quote: 'We are excited about the journey ahead and the opportunities this partnership will create for research, innovation, and technological advancement.',
+    source: 'Official YesPanchi Portal & LinkedIn',
+    link: 'https://www.linkedin.com/feed/update/urn:li:activity:7494296705430081536'
+  }
+];
 export const collaborations = [
   { partner: 'CyberFIT', text: 'YesPanchi and CyberFIT join hands to provide secure data erasure services.', image: '/gallery/yespanchi-and-cyberfit-join-hands-to-provide-secure-data-erasure-services.jpg' }
 ];

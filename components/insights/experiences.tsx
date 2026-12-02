@@ -6,18 +6,16 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Icon } from '@/components/Icon';
 import { formatDate } from '@/components/ui';
 import {
-  architecture, architectureLinks, radar, radarQuads, radarRings, story, topics, typeOf,
+  architecture, architectureLinks, story, topics, typeOf,
   type InsightItem, type InsightType, type Topic
 } from '@/lib/mock/insights';
 
 /* React 18 only emits `inert` when given a string, but its types want a boolean. */
 const INERT = { inert: '' } as object;
-/* round SVG coordinates so server and client render identical strings */
-const rd = (v: number) => Math.round(v * 100) / 100;
 const chip = (on: boolean) =>
   `min-h-[40px] whitespace-nowrap rounded-full border px-4 text-sm font-medium transition-colors ${on ? 'border-accent bg-accent text-accent-contrast' : 'border-line2 text-muted hover:border-accent hover:text-accent'}`;
 
-/* ---------------- Reading Desk: saved items, per browser ---------------- */
+/* ---------------- Knowledge Center: saved items, per browser ---------------- */
 const KEY = 'yp-reading-desk';
 const readSaved = (): string[] => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } };
 export function useSaved() {
@@ -40,7 +38,7 @@ export function SaveButton({ slug }: { slug: string }) {
   const { saved, toggle } = useSaved();
   const on = saved.includes(slug);
   return (
-    <button type="button" onClick={() => toggle(slug)} aria-pressed={on} aria-label={on ? 'Remove from Reading Desk' : 'Save to Reading Desk'}
+    <button type="button" onClick={() => toggle(slug)} aria-pressed={on} aria-label={on ? 'Remove from Knowledge Center' : 'Save to Knowledge Center'}
       className={`flex h-9 w-9 flex-none items-center justify-center rounded-full border transition-colors ${on ? 'border-accent bg-accent text-accent-contrast' : 'border-line2 text-muted hover:border-accent hover:text-accent'}`}>
       <svg width="15" height="15" viewBox="0 0 24 24" fill={on ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z" /></svg>
     </button>
@@ -119,13 +117,13 @@ export function Library({ type, items }: { type?: InsightType['slug']; items: In
   );
 }
 
-/* ---------------- Reading Desk ---------------- */
-export function ReadingDesk({ items: all }: { items: InsightItem[] }) {
+/* ---------------- Knowledge Center ---------------- */
+export function KnowledgeCenter({ items: all }: { items: InsightItem[] }) {
   const { saved, toggle } = useSaved();
   const items = all.filter((i) => saved.includes(i.slug));
   return (
     <div className="flex h-full flex-col gap-4 rounded-xl border border-line bg-surface p-7">
-      <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-accent"><Icon name="list" size={16} /> Reading Desk</p>
+      <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-accent"><Icon name="list" size={16} /> Knowledge Center</p>
       <h3 className="text-2xl font-medium">Your saved reading</h3>
       {items.length ? (
         <ul className="flex flex-col divide-y divide-line">
@@ -179,64 +177,6 @@ export function AskInsights({ items }: { items: InsightItem[] }) {
             ))}
           </ul>
         ) : <p className="text-muted">No direct match yet, <Link href="/contact?topic=other" className="text-accent underline">ask our experts</Link>.</p>)}
-      </div>
-    </div>
-  );
-}
-
-/* ---------------- Technology Radar ---------------- */
-export function TechRadar() {
-  const [sel, setSel] = useState<string>('Hybrid PQ-TLS');
-  const R = 200;
-  const ringR = (ring: string) => ((radarRings.indexOf(ring as never) + 0.5) / radarRings.length) * R;
-  const pts = radar.map((b, n) => {
-    const same = radar.filter((x) => x.quad === b.quad && x.ring === b.ring);
-    const k = same.indexOf(b as never);
-    const a = (b.quad * 90 + 18 + ((k + 1) * 54) / (same.length + 1)) * (Math.PI / 180);
-    const r = ringR(b.ring);
-    return { ...b, n, x: rd(R + r * Math.cos(a)), y: rd(R - r * Math.sin(a)) };
-  });
-  const cur = pts.find((p) => p.name === sel)!;
-  return (
-    <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,460px)_1fr]">
-      <svg viewBox={`-10 -10 ${2 * R + 20} ${2 * R + 20}`} className="w-full" role="img" aria-label="Technology radar">
-        {radarRings.map((r, k) => (
-          <circle key={r} cx={R} cy={R} r={((k + 1) / radarRings.length) * R} fill={`rgb(var(--c-accent) / ${0.1 - k * 0.022})`} stroke="rgb(var(--c-line2))" />
-        ))}
-        <line x1={0} y1={R} x2={2 * R} y2={R} stroke="rgb(var(--c-line2))" />
-        <line x1={R} y1={0} x2={R} y2={2 * R} stroke="rgb(var(--c-line2))" />
-        {radarRings.map((r, k) => (
-          <text key={r} x={R + 4} y={R - ((k + 0.5) / radarRings.length) * R + 4} fontSize="9" fill="rgb(var(--c-dim))">{r}</text>
-        ))}
-        {pts.map((p) => (
-          <g key={p.name} role="button" tabIndex={0} aria-label={`${p.name}: ${p.ring}`} onClick={() => setSel(p.name)} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && setSel(p.name)} className="cursor-pointer focus:outline-none">
-            <circle cx={p.x} cy={p.y} r={p.name === sel ? 9 : 6} fill={p.name === sel ? 'rgb(var(--c-accent))' : 'rgb(var(--c-cream))'} stroke="rgb(var(--c-ink))" strokeWidth="2" />
-          </g>
-        ))}
-      </svg>
-      <div className="flex flex-col gap-6">
-        <div className="rounded-xl border border-line bg-surface p-6" aria-live="polite">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">{radarQuads[cur.quad]} · {cur.ring}</p>
-          <p className="mt-2 text-2xl font-medium">{cur.name}</p>
-          <p className="mt-2 text-muted">
-            {cur.ring === 'Adopt' && 'Proven in our client work, we recommend it as the default today.'}
-            {cur.ring === 'Trial' && 'Worth pursuing on a real project with clear success criteria.'}
-            {cur.ring === 'Assess' && 'Promising; explore it to understand the impact on your organisation.'}
-            {cur.ring === 'Hold' && 'Proceed with caution, better options exist or the risk is too high.'}
-          </p>
-        </div>
-        <div className="grid gap-5 sm:grid-cols-2">
-          {radarQuads.map((q, k) => (
-            <div key={q}>
-              <p className="mb-2 text-sm font-semibold text-cream">{q}</p>
-              <ul className="flex flex-wrap gap-1.5">
-                {pts.filter((p) => p.quad === k).map((p) => (
-                  <li key={p.name}><button type="button" onClick={() => setSel(p.name)} className={`rounded-full px-3 py-1 text-xs ${p.name === sel ? 'bg-accent text-accent-contrast' : 'bg-raised text-muted hover:text-accent'}`}>{p.name}</button></li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
       </div>
     </div>
   );
