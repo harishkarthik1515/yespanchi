@@ -18,7 +18,7 @@ export default async function CareersPage() {
       <PageHero
         image="/media/P3-careers.jpg"
         crumbs={[{ name: 'Careers', href: '/careers' }]}
-        eyebrow="Careers · Chennai & Bengaluru"
+        eyebrow="Careers"
         title="Build the future of"
         accent="digital trust with us"
         lead="We recruit engineers, researchers and consultants to work on security, enterprise AI and post-quantum products that protect real organisations."
