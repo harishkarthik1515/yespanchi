@@ -9,7 +9,7 @@ type Item = { title: string; group: string; href: string; icon: IconName; keywor
 
 const INDEX: Item[] = [
   { title: 'Home', group: 'Pages', href: '/', icon: 'arrow' },
-  { title: 'About Us', group: 'Pages', href: '/about', icon: 'eye' },
+  { title: 'About', group: 'Pages', href: '/about', icon: 'eye' },
   { title: 'All products', group: 'Pages', href: '/products', icon: 'ai' },
   { title: 'Events & conferences', group: 'Pages', href: '/events', icon: 'cal' },
   { title: 'MoUs & collaborations', group: 'Pages', href: '/events/mous', icon: 'hands' },

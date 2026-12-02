@@ -601,7 +601,12 @@ function MessagesPanel({ notify }: { notify: Notify }) {
               {open === m.id && (
                 <div className="flex flex-col gap-2 rounded-lg bg-slate-50 p-4 text-sm">
                   {['reference', 'item', 'phone', 'company'].map((k) => m[k] ? <p key={k}><span className="text-slate-500">{k}: </span>{String(m[k])}</p> : null)}
-                  <p className="whitespace-pre-line">{String(m.message)}</p>
+                  <p className="whitespace-pre-line break-words">
+                    {/* links (resume uploads, LinkedIn) open in a new tab; split with a capture group keeps them at odd indexes */}
+                    {String(m.message).split(/(https?:\/\/\S+)/).map((part, i) => i % 2
+                      ? <a key={i} href={part} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline">{/\/resumes\//.test(part) ? 'Open resume' : part}</a>
+                      : part)}
+                  </p>
                   <div className="flex gap-2 pt-2">
                     <a href={`mailto:${String(m.email)}`} className={ghost}>Reply by email</a>
                     <button type="button" onClick={() => remove(m.id)} className={danger}>Delete</button>

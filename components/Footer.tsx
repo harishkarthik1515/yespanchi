@@ -48,7 +48,7 @@ export default function Footer() {
           <nav aria-label="Footer" className="flex flex-wrap gap-x-16 gap-y-10">
             <FooterCol
               title="Company"
-              links={[['About Us', '/about'], ['Events', '/events'], ['MoUs', '/events/mous'], ['Gallery', '/events/gallery'], ['Insights', '/insights'], ['Careers', '/careers'], ['Contact', '/contact']]}
+              links={[['About', '/about'], ['Events', '/events'], ['MoUs', '/events/mous'], ['Gallery', '/events/gallery'], ['Insights', '/insights'], ['Careers', '/careers'], ['Contact', '/contact']]}
             />
             <FooterCol title="Products" links={products.map((p) => [p.name, `/products/${p.slug}`] as [string, string])} />
             <address className="flex flex-col gap-3 not-italic">

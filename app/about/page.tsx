@@ -40,7 +40,7 @@ export default async function AboutPage() {
       <PageHero
         image="/media/about.jpg"
         dim
-        crumbs={[{ name: 'About Us', href: '/about' }]}
+        crumbs={[{ name: 'About', href: '/about' }]}
         eyebrow="Revolution in Cyber Control"
         title="Architecting the future of AI Governance,"
         accent="quantum security & digital trust."

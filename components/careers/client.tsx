@@ -8,6 +8,7 @@ import { Icon } from '@/components/Icon';
 
 const field = 'w-full rounded-2xl border border-line2 bg-ink px-4 py-3.5 text-cream placeholder:text-dim transition-colors focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/15';
 const uniq = (xs: string[]) => Array.from(new Set(xs));
+const RESUME_EXT = /\.(pdf|docx?|jpe?g|png)$/i;
 
 /* ---------- Open roles, filterable by team, location and experience ---------- */
 export function RoleList({ roles }: { roles: Role[] }) {
@@ -101,8 +102,9 @@ function ApplyForm({ roles, role }: { roles: Role[]; role: string }) {
   const [form, setForm] = useState({
     name: '', email: '', phone: '',
     role: roles.find((r) => r.slug === role)?.title ?? '',
-    location: '', experience: '', profile: '', resume: '', note: '', consent: false
+    location: '', experience: '', profile: '', note: '', consent: false
   });
+  const [resume, setResume] = useState<File | null>(null);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [ref, setRef] = useState('');
@@ -115,19 +117,30 @@ function ApplyForm({ roles, role }: { roles: Role[]; role: string }) {
     const e: Errors = {};
     if (form.name.trim().length < 2) e.name = 'Please enter your name.';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) e.email = 'Please enter a valid email.';
-    if (!/^https?:\/\/\S+\.\S+/.test(form.resume)) e.resume = 'Please paste a link to your resume (starting with https://).';
+    if (!resume) e.resume = 'Please attach your resume.';
+    else if (!RESUME_EXT.test(resume.name)) e.resume = 'Please attach a PDF, Word document or JPG/PNG image.';
+    else if (resume.size > 4 * 1024 * 1024) e.resume = 'Please keep the file under 4 MB.';
     if (!form.consent) e.consent = 'Please accept the privacy policy.';
     setErrors(e);
     if (Object.keys(e).length) return;
     setStatus('sending');
     try {
+      const up = new FormData();
+      up.append('file', resume!);
+      const upRes = await fetch('/api/resume', { method: 'POST', body: up });
+      const upData = (await upRes.json()) as { url?: string; error?: string };
+      if (!upRes.ok || !upData.url) {
+        setErrors({ resume: upData.error ?? 'Could not upload your resume. Please try again.' });
+        setStatus('idle');
+        return;
+      }
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: form.name, email: form.email, phone: form.phone, consent: true,
           topic: 'careers', item: form.role || 'Talent pool',
-          message: `Location: ${form.location}\nExperience: ${form.experience}\nLinkedIn/GitHub: ${form.profile}\nResume: ${form.resume}\n\n${form.note}`
+          message: `Location: ${form.location}\nExperience: ${form.experience}\nLinkedIn/GitHub: ${form.profile}\nResume: ${upData.url}\n\n${form.note}`
         })
       });
       const data = await res.json();
@@ -149,7 +162,7 @@ function ApplyForm({ roles, role }: { roles: Role[]; role: string }) {
     );
   }
 
-  const input = (id: keyof Errors | 'phone' | 'location' | 'experience' | 'profile', label: string, props: React.InputHTMLAttributes<HTMLInputElement> = {}) => {
+  const input = (id: Exclude<keyof Errors, 'resume'> | 'phone' | 'location' | 'experience' | 'profile', label: string, props: React.InputHTMLAttributes<HTMLInputElement> = {}) => {
     const err = errors[id as keyof Errors];
     return (
       <div className="flex flex-col gap-2">
@@ -176,8 +189,21 @@ function ApplyForm({ roles, role }: { roles: Role[]; role: string }) {
         {input('location', 'Preferred location', { placeholder: 'Chennai, Bengaluru, hybrid…' })}
         {input('experience', 'Experience', { placeholder: 'e.g. 3 years, or final-year student' })}
         {input('profile', 'LinkedIn or GitHub', { type: 'url', placeholder: 'https://' })}
-        {/* shortcut: resume is a link, not a file upload: the endpoint only accepts JSON and nowhere to store files has been chosen. Switch to a PDF upload once storage is decided. */}
-        {input('resume', 'Resume link (PDF) *', { type: 'url', placeholder: 'https://drive.google.com/…' })}
+        <div className="flex flex-col gap-2">
+          <label htmlFor="ap-resume" className="text-sm font-semibold">Resume *</label>
+          <input
+            id="ap-resume"
+            type="file"
+            accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+            onChange={(e) => setResume(e.target.files?.[0] ?? null)}
+            aria-invalid={!!errors.resume}
+            aria-describedby={errors.resume ? 'ap-resume-err' : 'ap-resume-hint'}
+            className={`${field} py-2.5 file:mr-3 file:rounded-full file:border-0 file:bg-accent file:px-4 file:py-1.5 file:text-sm file:font-semibold file:text-accent-contrast`}
+          />
+          {errors.resume
+            ? <p id="ap-resume-err" className="text-sm text-red-500">{errors.resume}</p>
+            : <p id="ap-resume-hint" className="text-xs text-dim">PDF, Word or JPG/PNG, up to 4 MB.</p>}
+        </div>
       </div>
       <div className="flex flex-col gap-2">
         <label htmlFor="ap-note" className="text-sm font-semibold">Cover note</label>
@@ -192,7 +218,7 @@ function ApplyForm({ roles, role }: { roles: Role[]; role: string }) {
       </div>
       {status === 'error' && <p role="alert" className="text-red-500">Couldn’t send your application. Please try again or email us directly.</p>}
       <button type="submit" disabled={status === 'sending'} className="min-h-[52px] self-start rounded-full bg-accent px-8 font-semibold text-accent-contrast disabled:opacity-60">
-        {status === 'sending' ? 'Sending…' : 'Submit application'}
+        {status === 'sending' ? 'Uploading…' : 'Submit application'}
       </button>
     </form>
   );
