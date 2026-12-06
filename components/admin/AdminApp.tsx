@@ -225,8 +225,9 @@ function SectionManager({ section, user, notify }: { section: Section; user: Use
       const { db } = fb();
       const batch = writeBatch(db);
       seedRows.forEach((r) => {
-        const ref = section.slugFrom ? doc(db, section.collection, String(r.slug)) : doc(collection(db, section.collection));
-        batch.set(ref, { ...r, updatedAt: new Date().toISOString() });
+        const slug = section.slugFrom ? slugify(String(r.slug || r[section.slugFrom] || '')) : '';
+        const ref = slug ? doc(db, section.collection, slug) : doc(collection(db, section.collection));
+        batch.set(ref, { ...r, ...(slug && { slug }), updatedAt: new Date().toISOString() });
       });
       await batch.commit();
       await load();
@@ -254,6 +255,7 @@ function SectionManager({ section, user, notify }: { section: Section; user: Use
       <Editor
         section={section}
         row={editing === 'new' ? null : editing}
+        rows={rows ?? []}
         onClose={() => setEditing(null)}
         onSaved={async () => { setEditing(null); await load(); notify(await publish(user)); }}
         notify={notify}
@@ -316,7 +318,11 @@ function emptyValue(f: Field): unknown {
   return f.type === 'bool' ? false : f.type === 'images' || f.type === 'list' ? [] : '';
 }
 
-function Editor({ section, row, onClose, onSaved, notify }: { section: Section; row: Row | null; onClose: () => void; onSaved: () => void; notify: Notify }) {
+function Editor({ section, row, rows, onClose, onSaved, notify }: { section: Section; row: Row | null; rows: Row[]; onClose: () => void; onSaved: () => void; notify: Notify }) {
+  // Sections sorted by "order" get a Position picker instead of a raw number; saving renumbers everyone 0..n-1.
+  const ordered = section.sort.field === 'order' && section.fields.some((f) => f.key === 'order');
+  const others = rows.filter((r) => r.id !== row?.id);
+  const [pos, setPos] = useState(() => (row ? Math.max(0, rows.findIndex((r) => r.id === row.id)) : others.length));
   const [data, setData] = useState<Record<string, unknown>>(() =>
     Object.fromEntries(section.fields.map((f) => [f.key, row?.[f.key] ?? emptyValue(f)])));
   const [saving, setSaving] = useState(false);
@@ -334,10 +340,13 @@ function Editor({ section, row, onClose, onSaved, notify }: { section: Section; 
     setMissing(gaps.map((f) => f.key));
     if (gaps.length) return notify(`Please fill in: ${gaps.map((f) => f.label).join(', ')}`, 'err');
 
+    if (ordered) out.order = pos;
+
     setSaving(true);
     try {
       const { db } = fb();
       const payload = { ...out, ...section.fixed, updatedAt: new Date().toISOString() };
+      let savedId = row?.id ?? '';
       if (row) {
         await setDoc(doc(db, section.collection, row.id), payload);
       } else if (section.slugFrom) {
@@ -347,8 +356,17 @@ function Editor({ section, row, onClose, onSaved, notify }: { section: Section; 
           return notify('An entry with this URL slug already exists. Change the title or slug.', 'err');
         }
         await setDoc(doc(db, section.collection, id), payload);
+        savedId = id;
       } else {
-        await addDoc(collection(db, section.collection), payload);
+        savedId = (await addDoc(collection(db, section.collection), payload)).id;
+      }
+      if (ordered) {
+        const list = [...others];
+        list.splice(pos, 0, { id: savedId } as Row);
+        const batch = writeBatch(db);
+        let changed = false;
+        list.forEach((r, n) => { if (r.id !== savedId && r.order !== n) { batch.update(doc(db, section.collection, r.id), { order: n }); changed = true; } });
+        if (changed) await batch.commit();
       }
       onSaved();
     } catch {
@@ -370,7 +388,19 @@ function Editor({ section, row, onClose, onSaved, notify }: { section: Section; 
         </div>
       </header>
       <div className="flex flex-col gap-5 rounded-xl border border-slate-200 bg-white p-6">
-        {section.fields.map((f) => (
+        {section.fields.map((f) => ordered && f.key === 'order' ? (
+          <label key={f.key} htmlFor="f-position" className="flex flex-col gap-1.5">
+            <span className="text-sm font-medium">Position</span>
+            <select id="f-position" value={pos} onChange={(e) => setPos(Number(e.target.value))} className={input}>
+              {Array.from({ length: others.length + 1 }, (_, n) => (
+                <option key={n} value={n}>
+                  {n === 0 ? 'First' : `After ${String(others[n - 1][section.titleField] ?? '(untitled)')}`}{n === others.length && n > 0 ? ' (last)' : ''}
+                </option>
+              ))}
+            </select>
+            <span className="text-xs text-slate-500">Where this shows on the website.</span>
+          </label>
+        ) : (
           <FieldInput key={f.key} field={f} value={data[f.key]} invalid={missing.includes(f.key)} folder={section.collection}
             onChange={(v) => setData((d) => ({ ...d, [f.key]: v }))} notify={notify} />
         ))}
