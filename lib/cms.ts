@@ -9,7 +9,7 @@ import { seed } from '@/lib/cms-seed';
 import { clientSectorNames } from '@/lib/data';
 import {
   defaultSettings,
-  type Client, type CmsRole, type CmsTalk, type CollectionId, type GalleryItem, type Insight, type SiteSettings, type UpcomingEvent
+  type Client, type CmsLeader, type CmsRole, type CmsTalk, type CollectionId, type GalleryItem, type Insight, type SiteSettings, type UpcomingEvent
 } from '@/lib/cms-schema';
 
 const db = () => getFirestore(getApps()[0] ?? initializeApp(firebaseConfig));
@@ -50,6 +50,11 @@ export const getEvents = cache(async (): Promise<UpcomingEvent[]> => {
 export const getRoles = cache(async (): Promise<CmsRole[]> =>
   (((await read('roles')) as CmsRole[] | null) ?? seed.roles)
     .map((r) => ({ ...r, slug: r.slug || r.id || '', doing: r.doing ?? [], lookingFor: r.lookingFor ?? [], niceToHave: r.niceToHave ?? [] }))
+    .sort(byOrder));
+
+export const getLeadership = cache(async (): Promise<CmsLeader[]> =>
+  (((await read('leadership')) as CmsLeader[] | null) ?? seed.leadership)
+    .map((l) => ({ ...l, photo: l.photo ?? '', linkedin: l.linkedin ?? '', highlights: l.highlights ?? [] }))
     .sort(byOrder));
 
 export const getGallery = cache(async (): Promise<GalleryItem[]> => (((await read('gallery')) as GalleryItem[] | null) ?? seed.gallery).sort(byOrder));

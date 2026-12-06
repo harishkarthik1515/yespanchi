@@ -5,7 +5,8 @@ import { highlights, talks } from '@/lib/talks';
 import { roles } from '@/lib/mock/careers';
 import { gallery } from '@/lib/gallery';
 import { clients } from '@/lib/data';
-import type { Client, CmsRole, CmsTalk, GalleryItem, Insight, UpcomingEvent } from '@/lib/cms-schema';
+import { leadership } from '@/lib/mock/about';
+import type { Client, CmsLeader, CmsRole, CmsTalk, GalleryItem, Insight, UpcomingEvent } from '@/lib/cms-schema';
 
 const HOME_PICKS = ['technology-outlook-2026', 'dpdp-act-ai-agents', 'pqc-readiness-bfsi'];
 
@@ -15,5 +16,6 @@ export const seed = {
   events: [] as UpcomingEvent[],
   roles: roles.map((r, n): CmsRole => ({ ...r, order: n })),
   gallery: gallery.map((g, n): GalleryItem => ({ ...g, order: n })),
-  clients: clients.map((c, n): Client => ({ ...c, order: n }))
+  clients: clients.map((c, n): Client => ({ ...c, order: n })),
+  leadership: leadership.map((l, n): CmsLeader => ({ ...l, order: n }))
 };

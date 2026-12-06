@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { awards, stats } from '@/lib/data';
-import { getClientSectors } from '@/lib/cms';
-import { certifications, coreExpertise, leadership } from '@/lib/mock/about';
+import { getClientSectors, getLeadership } from '@/lib/cms';
+import { certifications, coreExpertise } from '@/lib/mock/about';
 import { Container, CtaBand, PageHero } from '@/components/ui';
 import { ClientSectors } from '@/components/motion';
 import { PillNav } from '@/components/home/kyndryl';
@@ -30,7 +30,7 @@ const h2 = 'text-[clamp(2rem,3.2vw,3rem)] font-light leading-tight';
 const HIDDEN_EXPERTISE = ['Enterprise AI Platforms', 'Cybersecurity & Digital Trust', 'Corporate Governance Platforms', 'Enterprise Digital Transformation'];
 
 export default async function AboutPage() {
-  const clientSectors = await getClientSectors();
+  const [clientSectors, leadership] = await Promise.all([getClientSectors(), getLeadership()]);
   return (
     <>
       <PageHero

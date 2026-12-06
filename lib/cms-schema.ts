@@ -5,6 +5,7 @@ import { insightTypes, topics } from '@/lib/mock/insights';
 import type { Talk } from '@/lib/talks';
 import { talkKinds } from '@/lib/talks';
 import type { Role } from '@/lib/mock/careers';
+import type { Leader } from '@/lib/mock/about';
 import { clientSectorNames } from '@/lib/data';
 
 /* ---------- Content types ---------- */
@@ -12,6 +13,7 @@ export type Insight = InsightItem & { id?: string; file?: string; featured?: boo
 export type CmsTalk = Talk & { id?: string; highlight?: boolean; order?: number };
 export type UpcomingEvent = { id?: string; title: string; date: string; time?: string; venue: string; summary: string; link?: string; image?: string };
 export type CmsRole = Role & { id?: string; order?: number };
+export type CmsLeader = Leader & { id?: string; order?: number };
 export type GalleryItem = { id?: string; src: string; caption: string; event?: string; order?: number };
 export type Client = { id?: string; name: string; sector: string; logo: string; order?: number };
 export type SiteSettings = { announcementOn: boolean; announcementText: string; announcementLabel: string; announcementLink: string };
@@ -26,7 +28,7 @@ export const defaultSettings: SiteSettings = {
 /* ---------- Form definitions ---------- */
 export type FieldType = 'text' | 'url' | 'textarea' | 'markdown' | 'date' | 'number' | 'select' | 'bool' | 'image' | 'images' | 'file' | 'list';
 export type Field = { key: string; label: string; type: FieldType; options?: readonly string[]; required?: boolean; help?: string };
-export type CollectionId = 'insights' | 'talks' | 'events' | 'roles' | 'gallery' | 'clients';
+export type CollectionId = 'insights' | 'talks' | 'events' | 'roles' | 'gallery' | 'clients' | 'leadership';
 
 export type Section = {
   key: string;
@@ -128,6 +130,19 @@ export const sections: Section[] = [
       { key: 'doing', label: 'What you will do (one per line)', type: 'list' },
       { key: 'lookingFor', label: 'What we look for (one per line)', type: 'list' },
       { key: 'niceToHave', label: 'Nice to have (one per line)', type: 'list' },
+      { key: 'order', label: 'Order (smaller shows first)', type: 'number' }
+    ]
+  },
+  {
+    key: 'leadership', label: 'Leadership', group: 'Website', collection: 'leadership', slugFrom: 'name', titleField: 'name',
+    subtitle: (d) => String(d.role ?? ''), sort: { field: 'order', dir: 'asc' },
+    fields: [
+      { key: 'name', label: 'Name', type: 'text', required: true },
+      { key: 'role', label: 'Role', type: 'text', required: true, help: 'For example CTO – Chief Technical Officer' },
+      { key: 'photo', label: 'Photo', type: 'image', help: 'Portrait, about 4:5. Left empty, the card shows initials.' },
+      { key: 'linkedin', label: 'LinkedIn profile', type: 'url' },
+      { key: 'bio', label: 'Bio', type: 'textarea', required: true },
+      { key: 'highlights', label: 'Highlights (one per line)', type: 'list' },
       { key: 'order', label: 'Order (smaller shows first)', type: 'number' }
     ]
   },
