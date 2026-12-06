@@ -4,6 +4,7 @@ import { products } from '@/lib/data';
 import { SITE } from '@/lib/site';
 import { Container } from './ui';
 import { Icon } from './Icon';
+import { EmailMenu } from './EmailMenu';
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -20,8 +21,11 @@ export default function Footer() {
         <div className="flex flex-wrap justify-between gap-14">
           <div className="flex max-w-sm flex-1 basis-72 flex-col gap-5">
             <Image src="/logo.png" alt="YesPanchi, Group of Companies" width={1107} height={345} className="h-14 w-auto self-start" />
-            <p className="text-muted">
-              {SITE.tagline}. {SITE.legalName}, IIT Madras Research Park, Chennai, India.
+            <p className="flex flex-col leading-relaxed text-muted">
+              <span>{SITE.tagline}</span>
+              <span>{SITE.legalName},</span>
+              <span>IIT Madras Research Park,</span>
+              <span>Chennai, India.</span>
             </p>
             <div className="flex gap-2.5">
               <a
@@ -48,13 +52,13 @@ export default function Footer() {
           <nav aria-label="Footer" className="flex flex-wrap gap-x-16 gap-y-10">
             <FooterCol
               title="Company"
-              links={[['About', '/about'], ['Events', '/events'], ['MoUs', '/events/mous'], ['Gallery', '/events/gallery'], ['Insights', '/insights'], ['Careers', '/careers'], ['Contact', '/contact']]}
+              links={[['About', '/about'], ['Events', '/events'], ['Gallery', '/events/gallery'], ['Insights', '/insights'], ['Careers', '/careers'], ['Contact', '/contact']]}
             />
             <FooterCol title="Products" links={products.map((p) => [p.name, `/products/${p.slug}`] as [string, string])} />
             <address className="flex flex-col gap-3 not-italic">
               <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-dim">Reach us</span>
               <span className="max-w-[220px] text-muted">{SITE.address}</span>
-              <a href={`mailto:${SITE.email}`} className="text-muted hover:text-accent">{SITE.email}</a>
+              <EmailMenu className="text-muted hover:text-accent">{SITE.email}</EmailMenu>
               <a href={`tel:${SITE.phone.replace(/\s/g, '')}`} className="text-muted hover:text-accent">{SITE.phone}</a>
             </address>
           </nav>

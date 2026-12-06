@@ -147,7 +147,7 @@ export function Newsletter() {
   return (
     <form onSubmit={submit} className="flex min-w-0 flex-1 basis-[340px] flex-col gap-3">
       <label htmlFor="nl-email" className="font-medium">Get one practical security insight every month.</label>
-      <div className="flex w-full items-center gap-1.5 rounded-full border border-line2 bg-ink/70 p-1.5 backdrop-blur transition-colors focus-within:border-accent">
+      <div className="flex w-full flex-wrap items-center gap-1.5 rounded-[28px] border border-line2 bg-ink/70 p-1.5 backdrop-blur transition-colors focus-within:border-accent">
         <input
           id="nl-email"
           type="email"
@@ -156,14 +156,14 @@ export function Newsletter() {
           placeholder="you@company.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="w-full min-w-0 flex-1 bg-transparent px-4 py-3 text-cream placeholder:text-dim focus:outline-none"
+          className="min-w-0 flex-[999_1_12rem] bg-transparent px-4 py-3 text-cream placeholder:text-dim focus:outline-none"
         />
         <button
           type="submit"
           disabled={state === 'loading'}
-          className="min-h-[44px] flex-none whitespace-nowrap rounded-full bg-accent px-5 font-semibold text-accent-contrast transition-opacity disabled:opacity-60"
+          className="min-h-[44px] flex-auto whitespace-nowrap rounded-full bg-accent px-5 font-semibold text-accent-contrast transition-opacity disabled:opacity-60"
         >
-          {state === 'loading' ? 'Subscribing…' : 'Subscribe'}
+          {state === 'loading' ? 'Subscribing…' : 'Subscribe to Newsletter'}
         </button>
       </div>
       <span role="status" className={`text-sm ${state === 'error' ? 'text-accent' : 'text-dim'}`}>{msg}</span>

@@ -1,11 +1,10 @@
-import { SITE } from '@/lib/site';
+import { whatsappHref } from '@/lib/site';
 
 export default function WhatsAppButton() {
-  const text = encodeURIComponent('Hi YesPanchi, I would like to know more about your security services.');
   // bottom-24 keeps it clear of the footer's Privacy / Terms / Sitemap row
   return (
     <a
-      href={`https://wa.me/${SITE.whatsapp}?text=${text}`}
+      href={whatsappHref}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with YesPanchi on WhatsApp"

@@ -38,8 +38,7 @@ export default async function EventsPage() {
   return (
     <>
       <PageHero
-        // shortcut: still the old photo; swap in events-banner.png (auditorium session) once it is shared
-        image="/gallery/isaca-conference-2025.jpg"
+        image="/gallery/data-privacy-panel-discussion-skillsda-iapp-launch-ramada-plaza-chennai.jpg"
         dim
         crumbs={[{ name: 'Events', href: '/events' }]}
         eyebrow="Events & appearances"
@@ -61,7 +60,7 @@ export default async function EventsPage() {
         <PillNav items={upcoming.length ? [{ id: 'upcoming', label: 'Upcoming' }, ...SECTIONS] : SECTIONS} />
 
         {upcoming.length > 0 && (
-          <section id="upcoming" aria-labelledby="upcoming-h" className="scroll-mt-32 pb-4 pt-28">
+          <section id="upcoming" aria-labelledby="upcoming-h" className="scroll-mt-32 pb-4 pt-24">
             <Container className="flex flex-col gap-10">
               <div className="flex flex-col gap-5">
                 <p className={eyebrow}>Upcoming{bar}</p>
@@ -91,7 +90,7 @@ export default async function EventsPage() {
           </section>
         )}
 
-        <section id="highlights" aria-labelledby="highlights-h" className="scroll-mt-32 pb-20 pt-28">
+        <section id="highlights" aria-labelledby="highlights-h" className="scroll-mt-32 pb-16 pt-24">
           <Container className="flex flex-col gap-10">
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div className="flex flex-col gap-5">
@@ -104,7 +103,7 @@ export default async function EventsPage() {
           </Container>
         </section>
 
-        <section id="sessions" aria-labelledby="sessions-h" className="scroll-mt-32 bg-surface py-24">
+        <section id="sessions" aria-labelledby="sessions-h" className="scroll-mt-32 bg-surface py-16">
           <Container className="flex flex-col gap-10">
             <div className="flex flex-col gap-5">
               <p className={eyebrow}>All sessions{bar}</p>
@@ -115,8 +114,8 @@ export default async function EventsPage() {
           </Container>
         </section>
 
-        <section id="speak" aria-labelledby="speak-h" className="scroll-mt-32 py-24">
-          <Container className="grid gap-6 lg:grid-cols-[1.4fr_1fr_1fr]">
+        <section id="speak" aria-labelledby="speak-h" className="scroll-mt-32 py-16">
+          <Container className="grid gap-6 lg:grid-cols-[2fr_1fr]">
             <div className="theme-dark relative flex flex-col justify-end gap-5 overflow-hidden rounded-2xl bg-[#0F1F38] p-8 md:p-12">
               <Image src="/gallery/digital-security-emerging-trends-and-increasing-threats-anna-university-6-jan-2024.jpg" alt="" fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover opacity-30" />
               <div className="relative flex flex-col gap-5">
@@ -126,7 +125,6 @@ export default async function EventsPage() {
               </div>
             </div>
             {[
-              { href: '/events/mous', icon: 'hands' as const, t: 'MoUs & collaborations', d: 'Partnerships that move technology forward.', img: '/gallery/yespanchi-and-cyberfit-join-hands-to-provide-secure-data-erasure-services.jpg' },
               { href: '/events/gallery', icon: 'photo' as const, t: 'Photo gallery', d: 'Events, signings, awards and the people behind YesPanchi.', img: '/gallery/isaca-conference-2025-2.jpg' }
             ].map((c) => (
               <Link key={c.href} href={c.href} className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-shadow hover:shadow-xl">

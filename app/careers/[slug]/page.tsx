@@ -57,7 +57,7 @@ export default async function RolePage({ params }: Props) {
         </div>
       </PageHero>
 
-      <section className="py-20 md:py-24">
+      <section className="py-16">
         <Container className="grid gap-14 lg:grid-cols-[1.4fr_.6fr]">
           <div className="flex flex-col gap-12">
             <List title="What you’ll do" items={r.doing} />
@@ -81,7 +81,7 @@ export default async function RolePage({ params }: Props) {
         </Container>
       </section>
 
-      <section aria-labelledby="others" className="theme-light py-20 md:py-24">
+      <section aria-labelledby="others" className="theme-light py-16">
         <Container className="flex flex-col gap-8">
           <h2 id="others" className="text-d3">Other open roles</h2>
           <ul className="grid gap-5 md:grid-cols-3">

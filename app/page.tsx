@@ -18,7 +18,7 @@ const SECTIONS = [
   { id: 'faq', label: 'FAQ' }
 ];
 
-const STORY_IMAGES = ['/media/H2-banking.webp', '/media/H2-government.webp', '/media/H2-manufacturing.webp'];
+const STORY_IMAGES = ['/media/H2-banking.webp', '/media/H2-government.webp'];
 const IDEA_IMAGES = ['/media/H3-pqc.webp', '/media/H3-ai.webp', '/media/H3-security.webp'];
 const AWARD_IMAGES = ['/media/H1-ficci.webp', '/media/H1-visionary-woman-leader.webp', '/media/H1-best-speaker.webp', '/media/H1-professional-of-the-year.webp'];
 
@@ -56,9 +56,9 @@ export default async function HomePage() {
         <PillNav items={SECTIONS} />
 
         {/* About */}
-        <section id="who-we-are" aria-labelledby="who-h" className="scroll-mt-32 pt-28">
+        <section id="who-we-are" aria-labelledby="who-h" className="scroll-mt-32 pt-24">
           <div className="mx-auto grid max-w-[1920px] items-center gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
-            <div className="flex flex-col gap-6 px-6 md:pl-16 lg:pl-[max(4rem,calc((100vw-1480px)/2+1.5rem))]">
+            <div className="flex flex-col gap-6 px-6 lg:pl-[max(1.5rem,calc((100vw-1480px)/2+1.5rem))]">
               <p className={label}>About{bar}</p>
               <h2 id="who-h" className="max-w-[24ch] text-[clamp(1.6rem,2.2vw,2rem)] font-normal leading-snug">Where security-first innovation meets digital trust</h2>
               <p className="max-w-[52ch] text-muted">
@@ -76,14 +76,14 @@ export default async function HomePage() {
         </section>
 
         {/* Industry recognition */}
-        <section aria-label="Industry recognition" className="py-24">
+        <section aria-label="Industry recognition" className="py-16">
           <div className="mx-auto w-full max-w-wide px-6"><Recognition items={awards.slice(0, 4).map((a, n) => ({ ...a, image: AWARD_IMAGES[n] }))} /></div>
         </section>
 
         {/* Customer stories */}
-        <section id="customer-stories" aria-labelledby="stories-h" className="scroll-mt-32 bg-surface pb-24">
+        <section id="customer-stories" aria-labelledby="stories-h" className="scroll-mt-32 bg-surface pb-16">
           <Watermark tone="surface">stories that inspire</Watermark>
-          <div className="mx-auto flex w-full max-w-wide flex-col gap-4 px-6 py-20">
+          <div className="mx-auto flex w-full max-w-wide flex-col gap-4 px-6 py-16">
             <h2 id="stories-h" className="text-[clamp(2rem,3vw,3rem)] font-light">Progress, one customer at a time</h2>
             <p className="max-w-[60ch] text-lg text-muted">Real security improvements, measured in audits passed, gaps closed and risks removed.</p>
           </div>
@@ -93,7 +93,7 @@ export default async function HomePage() {
 
         {/* Trends and insights: three equal cards */}
         <section id="insights" aria-labelledby="insights-h" className="scroll-mt-32">
-          <div className="mx-auto flex w-full max-w-wide flex-col gap-10 px-6 py-24">
+          <div className="mx-auto flex w-full max-w-wide flex-col gap-10 px-6 py-16">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div className="flex flex-col gap-2">
                 <p className={label}>Trends and insights{bar}</p>
@@ -125,7 +125,7 @@ export default async function HomePage() {
               </div>
               <div className="flex flex-wrap gap-3 shrink-0">
                 <Link href="/contact?topic=pqc" className="inline-flex min-h-[44px] items-center border border-accent px-5 text-sm font-semibold text-accent hover:bg-accent hover:text-accent-contrast">Book a PQC readiness call</Link>
-                <Link href="/insights/white-papers#flipbook" className="inline-flex min-h-[44px] items-center border border-line2 px-5 text-sm font-semibold text-muted hover:border-cream hover:text-cream">Download the migration checklist</Link>
+                <Link href="/insights/white-papers" className="inline-flex min-h-[44px] items-center border border-line2 px-5 text-sm font-semibold text-muted hover:border-cream hover:text-cream">Browse our white papers</Link>
               </div>
             </div>
           </div>
@@ -134,7 +134,7 @@ export default async function HomePage() {
         {/* Our expertise */}
         <section id="our-expertise" aria-labelledby="expertise-h" className="scroll-mt-32 bg-surface">
           <Watermark tone="surface">yespanchi expertise</Watermark>
-          <div className="mx-auto flex w-full max-w-wide flex-col gap-3 px-6 py-20">
+          <div className="mx-auto flex w-full max-w-wide flex-col gap-3 px-6 py-16">
             <h2 id="expertise-h" className="text-[clamp(2rem,3vw,3rem)] font-light">Trusted. Experienced. Skilled.</h2>
             <p className="max-w-[60ch] text-lg text-muted">People are YesPanchi’s strength. Our engineers, auditors and researchers bring deep domain knowledge and relentless curiosity to every engagement.</p>
           </div>
@@ -142,7 +142,7 @@ export default async function HomePage() {
         </section>
 
         {/* Trusted by */}
-        <section aria-labelledby="trusted-h" className="theme-dark bg-ink py-20 text-cream">
+        <section aria-labelledby="trusted-h" className="theme-dark bg-ink py-16 text-cream">
           <div className="mx-auto mb-10 flex w-full max-w-wide flex-col gap-3 px-6">
             <p className="text-[13px] font-semibold uppercase tracking-[0.22em] text-bronze">Our clients</p>
             <h2 id="trusted-h" className="text-d2 font-medium">Trusted across sectors</h2>
@@ -152,7 +152,7 @@ export default async function HomePage() {
         </section>
 
         {/* B8 Let’s get there together */}
-        <section aria-labelledby="together-h" className="pb-24">
+        <section aria-labelledby="together-h" className="pb-16">
           <div className="mx-auto flex w-full max-w-wide flex-col gap-3 px-6 py-16">
             <h2 id="together-h" className="text-[clamp(1.75rem,2.6vw,2.5rem)] font-light">
               Whether you are preparing for an audit, planning your quantum migration or building responsible AI, we would like to be part of the journey.
@@ -173,8 +173,8 @@ export default async function HomePage() {
         </section>
 
         {/* FAQ */}
-        <section id="faq" aria-labelledby="faq-h" className="scroll-mt-32 pb-24">
-          <div className="mx-auto grid w-full max-w-site gap-10 border-t border-line px-6 pt-12 lg:grid-cols-[300px_1fr]">
+        <section id="faq" aria-labelledby="faq-h" className="scroll-mt-32 pb-16">
+          <div className="mx-auto grid w-full max-w-wide gap-10 border-t border-line px-6 pt-12 lg:grid-cols-[300px_1fr]">
             <h2 id="faq-h" className="text-xl font-normal">Answers to questions about<br /><span className="text-accent">YesPanchi</span></h2>
             <Faq />
           </div>
@@ -195,7 +195,7 @@ export default async function HomePage() {
             <path key={k} d={`M${k * 26} 120 L${k * 26 + 26} 0 M${k * 26} 120 L${k * 26 + 26} 240`} stroke="rgb(var(--c-accent))" strokeOpacity=".45" strokeWidth="1" fill="none" />
           ))}
         </svg>
-        <div className="relative mx-auto flex w-full max-w-wide flex-col items-start gap-4 px-6 py-20">
+        <div className="relative mx-auto flex w-full max-w-wide flex-col items-start gap-4 px-6 py-16">
           <h2 id="connect-h" className="text-[2rem] font-normal">Connect with us</h2>
           <p className="max-w-[46ch] text-muted">Tell us what you are working on. We usually reply within one business day.</p>
           <Link href="/contact" className="mt-2 inline-flex min-h-[44px] items-center rounded-full border border-cream px-5 text-sm font-semibold hover:border-accent hover:text-accent">Let’s talk</Link>

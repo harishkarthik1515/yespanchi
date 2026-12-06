@@ -2,9 +2,10 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Icon } from '@/components/Icon';
 import { formatDate } from '@/components/ui';
+import { Dropdown } from '@/components/Dropdown';
 import {
   architecture, architectureLinks, story, topics, typeOf,
   type InsightItem, type InsightType, type Topic
@@ -14,36 +15,6 @@ import {
 const INERT = { inert: '' } as object;
 const chip = (on: boolean) =>
   `min-h-[40px] whitespace-nowrap rounded-full border px-4 text-sm font-medium transition-colors ${on ? 'border-accent bg-accent text-accent-contrast' : 'border-line2 text-muted hover:border-accent hover:text-accent'}`;
-
-/* ---------------- Knowledge Center: saved items, per browser ---------------- */
-const KEY = 'yp-reading-desk';
-const readSaved = (): string[] => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } };
-export function useSaved() {
-  const [saved, setSaved] = useState<string[]>([]);
-  useEffect(() => {
-    const sync = () => setSaved(readSaved());
-    sync();
-    window.addEventListener('yp-saved', sync);
-    return () => window.removeEventListener('yp-saved', sync);
-  }, []);
-  const toggle = (slug: string) => {
-    const next = readSaved().includes(slug) ? readSaved().filter((s) => s !== slug) : [...readSaved(), slug];
-    try { localStorage.setItem(KEY, JSON.stringify(next)); } catch {}
-    window.dispatchEvent(new Event('yp-saved'));
-  };
-  return { saved, toggle };
-}
-
-export function SaveButton({ slug }: { slug: string }) {
-  const { saved, toggle } = useSaved();
-  const on = saved.includes(slug);
-  return (
-    <button type="button" onClick={() => toggle(slug)} aria-pressed={on} aria-label={on ? 'Remove from Knowledge Center' : 'Save to Knowledge Center'}
-      className={`flex h-9 w-9 flex-none items-center justify-center rounded-full border transition-colors ${on ? 'border-accent bg-accent text-accent-contrast' : 'border-line2 text-muted hover:border-accent hover:text-accent'}`}>
-      <svg width="15" height="15" viewBox="0 0 24 24" fill={on ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z" /></svg>
-    </button>
-  );
-}
 
 /* ---------------- Card ---------------- */
 export function InsightCard({ item, size = 'md' }: { item: InsightItem; size?: 'md' | 'lg' }) {
@@ -61,7 +32,6 @@ export function InsightCard({ item, size = 'md' }: { item: InsightItem; size?: '
         <p className="text-[15px] text-muted">{item.excerpt}</p>
         <div className="mt-auto flex items-center justify-between gap-3 pt-2 text-xs uppercase tracking-[0.1em] text-dim">
           <span><time dateTime={item.date}>{formatDate(item.date)}</time> · {item.read} min read</span>
-          <SaveButton slug={item.slug} />
         </div>
       </div>
     </article>
@@ -89,13 +59,10 @@ export function Library({ type, items }: { type?: InsightType['slug']; items: In
           <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={type ? `Search ${typeOf(type).title.toLowerCase()}…` : "Search papers, issues, posts and case studies…"} className="min-h-[50px] w-full bg-transparent text-cream placeholder:text-dim focus:outline-none" />
         </label>
         {years.length > 1 && (
-          <label className="flex items-center gap-2 text-sm text-muted">
-            Year
-            <select value={year} onChange={(e) => setYear(e.target.value)} className="min-h-[50px] rounded-full border border-line2 bg-ink px-4 text-cream">
-              <option value="">All</option>
-              {years.map((y) => <option key={y}>{y}</option>)}
-            </select>
-          </label>
+          <div className="flex items-center gap-2 text-sm text-muted">
+            <label htmlFor="lib-year">Year</label>
+            <div className="w-32"><Dropdown id="lib-year" value={year} onChange={setYear} className="min-h-[50px] rounded-full" options={[{ value: '', label: 'All' }, ...years.map((y) => ({ value: y, label: y }))]} /></div>
+          </div>
         )}
       </div>
       <div role="group" aria-label="Filter by topic" className="flex flex-wrap gap-2">
@@ -117,70 +84,6 @@ export function Library({ type, items }: { type?: InsightType['slug']; items: In
   );
 }
 
-/* ---------------- Knowledge Center ---------------- */
-export function KnowledgeCenter({ items: all }: { items: InsightItem[] }) {
-  const { saved, toggle } = useSaved();
-  const items = all.filter((i) => saved.includes(i.slug));
-  return (
-    <div className="flex h-full flex-col gap-4 rounded-xl border border-line bg-surface p-7">
-      <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-accent"><Icon name="list" size={16} /> Knowledge Center</p>
-      <h3 className="text-2xl font-medium">Your saved reading</h3>
-      {items.length ? (
-        <ul className="flex flex-col divide-y divide-line">
-          {items.map((i) => (
-            <li key={i.slug} className="flex items-center justify-between gap-4 py-3">
-              <Link href={`/insights/${i.type}/${i.slug}`} className="min-w-0 text-[15px] text-cream hover:text-accent">
-                <span className="block truncate">{i.title}</span>
-                <span className="text-xs text-dim">{typeOf(i.type).title} · {i.read} min</span>
-              </Link>
-              <button type="button" onClick={() => toggle(i.slug)} className="flex-none text-sm text-dim hover:text-accent">Remove</button>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="text-muted">Tap the bookmark on any article to keep it here. Saved items stay in this browser.</p>
-      )}
-    </div>
-  );
-}
-
-/* ---------------- Ask Insights: keyword search phrased as a question ---------------- */
-const SUGGESTIONS = ['How do I start a PQC migration?', 'What does DPDP mean for AI?', 'How should VAPT findings be reported?'];
-export function AskInsights({ items }: { items: InsightItem[] }) {
-  const [q, setQ] = useState('');
-  const [asked, setAsked] = useState('');
-  const results = useMemo(() => {
-    // shortcut: keyword scoring, not an AI model; swap for a real retrieval endpoint when content is live
-    const words = asked.toLowerCase().split(/\W+/).filter((w) => w.length > 2 && !['how', 'what', 'the', 'does', 'should', 'for', 'and', 'mean'].includes(w));
-    if (!words.length) return [];
-    return items
-      .map((i) => ({ i, score: words.filter((w) => `${i.title} ${i.excerpt} ${i.topic}`.toLowerCase().includes(w)).length }))
-      .filter((r) => r.score > 0).sort((a, b) => b.score - a.score).slice(0, 3).map((r) => r.i);
-  }, [asked, items]);
-  return (
-    <div className="flex h-full flex-col gap-4 rounded-xl border border-line bg-surface p-7">
-      <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-accent"><Icon name="search" size={16} /> Ask Insights</p>
-      <h3 className="text-2xl font-medium">Ask a question, get our best reading</h3>
-      <form onSubmit={(e) => { e.preventDefault(); setAsked(q); }} className="flex gap-2">
-        <label className="sr-only" htmlFor="ask">Your question</label>
-        <input id="ask" value={q} onChange={(e) => setQ(e.target.value)} placeholder="e.g. How do I start a PQC migration?" className="min-h-[48px] min-w-0 flex-1 rounded-full border border-line2 bg-ink px-5 text-cream placeholder:text-dim focus:border-accent focus:outline-none" />
-        <button type="submit" className="min-h-[48px] rounded-full bg-accent px-5 font-semibold text-accent-contrast">Ask</button>
-      </form>
-      <div className="flex flex-wrap gap-2">
-        {SUGGESTIONS.map((s) => <button key={s} type="button" onClick={() => { setQ(s); setAsked(s); }} className="rounded-full bg-raised px-3 py-1.5 text-xs text-muted hover:text-accent">{s}</button>)}
-      </div>
-      <div aria-live="polite">
-        {asked && (results.length ? (
-          <ul className="flex flex-col gap-2">
-            {results.map((i) => (
-              <li key={i.slug}><Link href={`/insights/${i.type}/${i.slug}`} className="flex items-center justify-between gap-3 rounded-lg border border-line p-3 text-[15px] hover:border-accent"><span>{i.title}</span><Icon name="arrow" size={16} className="flex-none text-accent" /></Link></li>
-            ))}
-          </ul>
-        ) : <p className="text-muted">No direct match yet, <Link href="/contact?topic=other" className="text-accent underline">ask our experts</Link>.</p>)}
-      </div>
-    </div>
-  );
-}
 
 /* ---------------- Storytelling (newsletter) ---------------- */
 export function Storytelling() {

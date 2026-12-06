@@ -587,7 +587,7 @@ function MessagesPanel({ notify }: { notify: Notify }) {
         <h1 className="text-2xl font-semibold">Messages &amp; applications</h1>
         {rows && rows.length > 0 && <button type="button" onClick={() => downloadCsv('messages', ['createdAt', 'reference', 'topic', 'item', 'name', 'email', 'phone', 'company', 'message'], rows)} className={ghost}>Download CSV</button>}
       </header>
-      <p className="text-sm text-slate-500">Contact form, job applications and white-paper downloads, newest first.</p>
+      <p className="text-sm text-slate-500">Contact form and job applications, newest first.</p>
       {!rows ? <p className="text-slate-500">Loading…</p> : rows.length === 0 ? <p className="text-slate-500">No messages yet.</p> : (
         <ul className="divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-200 bg-white">
           {rows.map((m) => (

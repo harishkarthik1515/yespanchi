@@ -58,7 +58,6 @@ const MENUS: Menu[] = [
     page: '/events',
     cols: [
       { title: 'Events & conferences', href: '/events', links: [], icon: 'cal', image: '/gallery/isaca-conference-2025.jpg', desc: 'Upcoming sessions, webinars and the conferences where we speak.' },
-      { title: 'MoUs & collaborations', href: '/events/mous', links: [], icon: 'hands', image: '/mous/iitm-cdot-samgnya-banner.jpg', desc: 'Partnerships that move technology forward.' },
       { title: 'Photo gallery', href: '/events/gallery', links: [], icon: 'photo', image: '/gallery/isaca-conference-2025-2.jpg', desc: 'Events, signings, awards and the people behind YesPanchi.' }
     ],
     spots: []
@@ -349,7 +348,6 @@ const PANELS: Record<string, Panel> = {
     all: ['All events', '/events'],
     cards: [
       { href: '/events', image: '/gallery/isaca-conference-2025.jpg', icon: 'cal', tag: 'Events', title: 'Events & conferences', short: 'Talks, conferences and appearances', text: 'Conferences, campus talks, banking forums, webinars and TV appearances by our team.', cta: 'Explore events' },
-      { href: '/events/mous', image: '/mous/iitm-cdot-samgnya-banner.jpg', icon: 'hands', tag: 'Partnerships', title: 'MoUs & collaborations', short: 'Partnerships that move technology forward', text: 'Agreements with institutions and industry partners to build, research and skill together.', cta: 'View MoUs' },
       { href: '/events/gallery', image: '/gallery/isaca-conference-2025-2.jpg', icon: 'photo', tag: 'Gallery', title: 'Photo gallery', short: 'Moments from our journey', text: 'Events, signings, awards and the people behind YesPanchi.', cta: 'Open gallery' }
     ]
   }
@@ -367,7 +365,7 @@ function CardPanel({ p }: { p: Panel }) {
           {p.all[0]} <Icon name="arrow" size={16} className="transition-transform group-hover:translate-x-1" />
         </Link>
       </div>
-      <ul className="grid grid-cols-3 gap-5">
+      <ul className={`grid gap-5 ${p.cards.length === 2 ? "grid-cols-2" : "grid-cols-3"}`}>
         {p.cards.map((c) => (
           <li key={c.title}>
             <Link

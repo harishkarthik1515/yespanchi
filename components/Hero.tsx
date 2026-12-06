@@ -13,7 +13,7 @@ const SLIDES = [
   {
     media: 'hero-quantum',
     eyebrow: 'POST-QUANTUM SECURITY, AI GOVERNANCE AND DIGITAL TRUST',
-    title: 'Quantum-safe, starting today',
+    title: 'Quantum-Safe Enterprise\nStarts TODAY!!',
     text: 'YesPanchi helps banks, governments and enterprises find security gaps, stay audit-ready, and move to quantum-safe infrastructure before the threat arrives.',
     cta: 'Talk to an expert',
     href: '/contact?topic=expert',
@@ -23,12 +23,12 @@ const SLIDES = [
   {
     media: 'hero-ai',
     eyebrow: 'ENTERPRISE AI GOVERNANCE',
-    title: 'Enterprise AI, governed and trusted',
-    text: 'YP-PRAKAAR brings AI agents, models and decisions under one trusted, auditable layer, aligned with DPDP and responsible AI expectations.',
-    cta: 'See YP-PRAKAAR',
-    href: '/products/yp-prakaar',
+    title: 'Enterprise AI\nGoverned and Trusted !!',
+    text: 'YP-RAKSHA brings AI agents, models and decisions under one trusted, auditable layer, aligned with DPDP and responsible AI expectations.',
+    cta: 'See YP-RAKSHA',
+    href: '/products/yp-raksha',
     cta2: 'Learn more',
-    href2: '/products'
+    href2: '/products/yp-raksha'
   }
 ];
 
@@ -52,7 +52,7 @@ export function Hero({ blog }: { blog?: { title: string; href: string } }) {
   const highlights = [
     { label: 'Blog', title: blog?.title ?? 'Read our latest blog', cta: 'Read now', href: blog?.href ?? '/insights/blogs' },
     { label: 'Launch', title: 'QSecura PQ-SSL brings quantum-safe security to websites and mobile platforms. Built on NIST post-quantum cryptography. Ready for deployment today.', cta: 'Learn more', href: '/products/qsecura-pq-ssl' },
-    { label: 'White paper', title: 'Planning a post-quantum migration for payment infrastructure. A step-by-step approach for banks, UPI providers and payment gateways.', cta: 'Download', href: '/insights/white-papers#flipbook' }
+    { label: 'White paper', title: 'Planning a post-quantum migration for payment infrastructure. A step-by-step approach for banks, UPI providers and payment gateways.', cta: 'Read the white paper', href: '/insights/white-papers/pqc-payment-infrastructure' }
   ];
 
   return (
@@ -84,10 +84,10 @@ export function Hero({ blog }: { blog?: { title: string; href: string } }) {
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-black/80 via-black/45 to-transparent" />
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-black/70 to-transparent" />
 
-        <div className="mx-auto w-full max-w-wide px-6 pb-28 md:px-16">
-          <div key={i} aria-live={paused ? 'polite' : 'off'} className="flex max-w-[640px] animate-[heroIn_.9s_ease-out] flex-col gap-6">
+        <div className="mx-auto w-full max-w-wide px-6 pb-28">
+          <div key={i} aria-live={paused ? 'polite' : 'off'} className="flex max-w-[920px] animate-[heroIn_.9s_ease-out] flex-col gap-6">
             {s.eyebrow && <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-accent/90">{s.eyebrow}</p>}
-            <h1 className="text-[clamp(2.5rem,5vw,4.25rem)] font-light leading-[1.05] tracking-[-0.02em] text-white">{s.title}</h1>
+            <h1 className="whitespace-pre-line text-[clamp(1.75rem,5vw,4.25rem)] font-light leading-[1.05] tracking-[-0.02em] text-white">{s.title}</h1>
             <p className="max-w-[52ch] text-lg leading-relaxed text-white/85">{s.text}</p>
             <div className="flex flex-wrap gap-3">
               <Link
@@ -119,7 +119,7 @@ export function Hero({ blog }: { blog?: { title: string; href: string } }) {
               key={sl.media}
               type="button"
               onClick={() => setI(n)}
-              aria-label={`Slide ${n + 1} of ${SLIDES.length}: ${sl.title}`}
+              aria-label={`Slide ${n + 1} of ${SLIDES.length}: ${sl.title.replace(/\s+/g, ' ')}`}
               aria-current={n === i}
               className="flex h-8 w-8 items-center justify-center"
             >
@@ -141,7 +141,7 @@ export function Hero({ blog }: { blog?: { title: string; href: string } }) {
       </section>
 
       <section aria-label="Latest from YesPanchi" className="border-b border-line bg-ink">
-        <ul className="mx-auto grid w-full max-w-wide gap-10 px-6 py-12 md:grid-cols-3 md:px-16">
+        <ul className="mx-auto grid w-full max-w-wide gap-10 px-6 py-12 md:grid-cols-3">
           {highlights.map((h) => (
             <li key={h.label} className="flex flex-col gap-4">
               <p className="flex w-fit flex-col gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-cream">

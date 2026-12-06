@@ -13,7 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     u('/', 1, 'weekly'),
     u('/about', 0.8), u('/products', 0.9),
-    u('/events', 0.7, 'weekly'), u('/events/mous', 0.5), u('/events/gallery', 0.5), u('/contact', 0.8),
+    u('/events', 0.7, 'weekly'), u('/events/gallery', 0.5), u('/contact', 0.8),
     u('/careers', 0.6, 'weekly'), u('/insights', 0.7, 'weekly'),
     ...roles.map((r) => u(`/careers/${r.slug}`, 0.5)),
     ...insightTypes.map((t) => u(`/insights/${t.slug}`, 0.5)),

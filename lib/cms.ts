@@ -9,7 +9,7 @@ import { seed } from '@/lib/cms-seed';
 import { clientSectorNames } from '@/lib/data';
 import {
   defaultSettings,
-  type Client, type CmsRole, type CmsTalk, type Collaboration, type CollectionId, type GalleryItem, type Insight, type SiteSettings, type UpcomingEvent
+  type Client, type CmsRole, type CmsTalk, type CollectionId, type GalleryItem, type Insight, type SiteSettings, type UpcomingEvent
 } from '@/lib/cms-schema';
 
 const db = () => getFirestore(getApps()[0] ?? initializeApp(firebaseConfig));
@@ -53,9 +53,6 @@ export const getRoles = cache(async (): Promise<CmsRole[]> =>
     .sort(byOrder));
 
 export const getGallery = cache(async (): Promise<GalleryItem[]> => (((await read('gallery')) as GalleryItem[] | null) ?? seed.gallery).sort(byOrder));
-
-export const getCollaborations = cache(async (): Promise<Collaboration[]> =>
-  (((await read('collaborations')) as Collaboration[] | null) ?? seed.collaborations).sort(byOrder));
 
 /** Client logos grouped into sector rows, in the console's sector order; empty sectors are left out. */
 export const getClientSectors = cache(async () => {

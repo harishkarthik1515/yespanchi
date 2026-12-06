@@ -44,7 +44,7 @@ export default function EventPage({ params }: Props) {
         </div>
       </PageHero>
 
-      <section aria-labelledby="about-event" className="py-20">
+      <section aria-labelledby="about-event" className="py-16">
         <Container className="grid gap-12 lg:grid-cols-[1fr_380px]">
           <div className="flex min-w-0 flex-col gap-16">
             <div className="flex flex-col gap-5">
@@ -108,7 +108,7 @@ export default function EventPage({ params }: Props) {
         </Container>
       </section>
 
-      <section aria-labelledby="speakers" className="theme-light py-20">
+      <section aria-labelledby="speakers" className="theme-light py-16">
         <Container className="flex flex-col gap-10">
           <SectionHeading id="speakers" eyebrow="Line-up" title="Speakers" />
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -128,7 +128,7 @@ export default function EventPage({ params }: Props) {
       </section>
 
       {more.length > 0 && (
-        <section aria-labelledby="more" className="py-20">
+        <section aria-labelledby="more" className="py-16">
           <Container className="flex flex-col gap-8">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <h2 id="more" className="text-3xl">More upcoming events</h2>

@@ -53,27 +53,32 @@ export function PillNav({ items }: { items: { id: string; label: string }[] }) {
   );
 }
 
-/* "We are YesPanchi" panel: brand colour block that plays the film on Watch. */
+/* "We are YesPanchi" panel: the brand film plays muted on a loop, with a still frame while it loads. */
 export function BrandFilm() {
-  const [playing, setPlaying] = useState(false);
   const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    // React does not put the muted attribute in the server HTML, and iOS only auto-plays muted video, so set it here.
+    v.muted = true;
+    if (prefersReducedMotion()) v.pause();
+    else v.play().catch(() => {});
+  }, []);
   return (
-    <div className="theme-dark relative isolate flex aspect-[16/9] w-full items-center justify-center overflow-hidden bg-[#1F4E79]">
-      {playing ? (
-        // shortcut: the export has a green band in its last rows, so 2% overflows the clipped box; re-export the video cleanly to drop this
-        <video ref={ref} src="/media/brand-film.mp4" autoPlay controls playsInline className="absolute inset-x-0 top-0 h-[102%] w-full object-cover object-top" />
-      ) : (
-        <>
-          <p className="text-[clamp(2.5rem,5.5vw,5rem)] font-light tracking-[-0.02em] text-white">We are YesPanchi</p>
-          <button
-            type="button"
-            onClick={() => setPlaying(true)}
-            className="absolute bottom-8 left-8 min-h-[52px] border-2 border-white px-6 font-semibold text-white transition-colors hover:bg-white hover:text-[#1F4E79]"
-          >
-            Watch
-          </button>
-        </>
-      )}
+    <div className="relative isolate aspect-[16/9] w-full overflow-hidden bg-[#1F4E79]">
+      {/* shortcut: the export has a green band in its last rows, so 2% overflows the clipped box; re-export the video cleanly to drop this */}
+      <video
+        ref={ref}
+        src="/media/brand-film.mp4"
+        poster="/media/brand-film.jpg"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        aria-label="We are YesPanchi, brand film"
+        className="absolute inset-x-0 top-0 h-[102%] w-full object-cover object-top"
+      />
     </div>
   );
 }
@@ -143,7 +148,7 @@ export function Stories({ items }: { items: Story[] }) {
           <Image key={x.title} src={x.image} alt="" fill sizes="100vw" className={`-z-10 object-cover transition-opacity duration-700 ${n === i ? 'opacity-100' : 'opacity-0'}`} />
         ))}
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0b1424]/90 via-[#0b1424]/55 to-transparent" />
-        <div className="mx-auto w-full max-w-wide px-6 md:px-16">
+        <div className="mx-auto w-full max-w-wide px-6">
           {hl ? (
             <div className="flex max-w-xl animate-[heroIn_.5s_ease-out] flex-col gap-6">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white">Highlights</p>
@@ -169,7 +174,7 @@ export function Stories({ items }: { items: Story[] }) {
           )}
         </div>
       </div>
-      <div className="mx-auto flex w-full max-w-wide items-center gap-3 px-6 md:px-16" role="group" aria-label="Choose a story">
+      <div className="mx-auto flex w-full max-w-wide items-center gap-3 px-6" role="group" aria-label="Choose a story">
         {items.map((x, n) => (
           <button key={x.title} type="button" onClick={() => { setI(n); setHl(false); }} aria-label={`Story ${n + 1}: ${x.title}`} aria-current={n === i} className="group flex h-8 w-24 items-center">
             <span className="relative h-[3px] w-full overflow-hidden bg-line2">

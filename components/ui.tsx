@@ -95,7 +95,7 @@ export function PageHero({
         {dim && <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/55" />}
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-black/85 via-black/55 to-black/10" />
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-b from-transparent to-black/60" />
-        <Container className="relative flex w-full flex-col gap-6 pb-16 pt-40 md:pb-20">
+        <Container className="relative flex w-full flex-col gap-6 pb-16 pt-40 md:pb-16">
           <div data-reveal><Breadcrumbs items={crumbs} /></div>
           <div data-reveal style={{ ['--d' as string]: '80ms' }}><Eyebrow>{eyebrow}</Eyebrow></div>
           <h1 data-reveal style={{ ['--d' as string]: '140ms' }} className="max-w-[20ch] text-d1 font-light text-white">
@@ -115,7 +115,7 @@ export function PageHero({
       <div aria-hidden="true" className="dotgrid pointer-events-none absolute inset-0 opacity-40" />
       <div aria-hidden="true" className="pointer-events-none absolute -right-28 -top-24 h-[460px] w-[460px] rounded-full bg-accent/[0.12] blur-[120px]" />
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-ink" />
-      <Container className="relative flex flex-col gap-6 pb-24 pt-28 md:pb-28 md:pt-32">
+      <Container className="relative flex flex-col gap-6 pb-16 pt-24 md:pb-16 md:pt-28">
         <div data-reveal><Breadcrumbs items={crumbs} /></div>
         <div data-reveal style={{ ['--d' as string]: '80ms' }}><Eyebrow>{eyebrow}</Eyebrow></div>
         <h1 data-reveal style={{ ['--d' as string]: '140ms' }} className="max-w-[20ch] text-d1">
@@ -149,7 +149,7 @@ export function NetworkBg() {
 
 export function CtaBand() {
   return (
-    <section aria-labelledby="cta-band" className="py-24">
+    <section aria-labelledby="cta-band" className="py-16">
       <Container>
         <div data-reveal className="theme-dark relative flex flex-wrap items-end justify-between gap-10 overflow-hidden rounded-2xl bg-ink p-8 md:p-16">
           <div aria-hidden="true" className="hatch pointer-events-none absolute inset-0 opacity-60" />

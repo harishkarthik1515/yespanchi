@@ -5,6 +5,7 @@ import { useRef, useState, type ReactNode } from 'react';
 import type { Role } from '@/lib/mock/careers';
 import { btnClass } from '@/components/ui';
 import { Icon } from '@/components/Icon';
+import { Dropdown } from '@/components/Dropdown';
 
 const field = 'w-full rounded-2xl border border-line2 bg-ink px-4 py-3.5 text-cream placeholder:text-dim transition-colors focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/15';
 const uniq = (xs: string[]) => Array.from(new Set(xs));
@@ -18,13 +19,10 @@ export function RoleList({ roles }: { roles: Role[] }) {
   const list = roles.filter((r) => (!team || r.team === team) && (!location || r.location === location) && (!level || r.level === level));
 
   const select = (label: string, value: string, set: (v: string) => void, options: string[]) => (
-    <label className="flex min-w-[180px] flex-1 flex-col gap-2 text-sm font-semibold">
-      {label}
-      <select value={value} onChange={(e) => set(e.target.value)} className={field}>
-        <option value="">All</option>
-        {options.map((o) => <option key={o}>{o}</option>)}
-      </select>
-    </label>
+    <div className="flex min-w-[180px] flex-1 flex-col gap-2">
+      <label htmlFor={`f-${label}`} className="text-sm font-semibold">{label}</label>
+      <Dropdown id={`f-${label}`} value={value} onChange={set} options={[{ value: '', label: 'All' }, ...options.map((o) => ({ value: o, label: o }))]} />
+    </div>
   );
 
   return (
@@ -181,10 +179,7 @@ function ApplyForm({ roles, role }: { roles: Role[]; role: string }) {
         {input('phone', 'Phone', { type: 'tel', autoComplete: 'tel' })}
         <div className="flex flex-col gap-2">
           <label htmlFor="ap-role" className="text-sm font-semibold">Role</label>
-          <select id="ap-role" value={form.role} onChange={set('role')} className={field}>
-            <option value="">Talent pool, no specific role</option>
-            {roles.map((r) => <option key={r.slug}>{r.title}</option>)}
-          </select>
+          <Dropdown id="ap-role" value={form.role} onChange={(v) => setForm((f) => ({ ...f, role: v }))} options={[{ value: '', label: 'Talent pool, no specific role' }, ...roles.map((r) => ({ value: r.title, label: r.title }))]} />
         </div>
         {input('location', 'Preferred location', { placeholder: 'Chennai, Bengaluru, hybrid…' })}
         {input('experience', 'Experience', { placeholder: 'e.g. 3 years, or final-year student' })}

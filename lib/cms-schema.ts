@@ -8,12 +8,11 @@ import type { Role } from '@/lib/mock/careers';
 import { clientSectorNames } from '@/lib/data';
 
 /* ---------- Content types ---------- */
-export type Insight = InsightItem & { id?: string; body?: string; file?: string; featured?: boolean };
+export type Insight = InsightItem & { id?: string; file?: string; featured?: boolean };
 export type CmsTalk = Talk & { id?: string; highlight?: boolean; order?: number };
 export type UpcomingEvent = { id?: string; title: string; date: string; time?: string; venue: string; summary: string; link?: string; image?: string };
 export type CmsRole = Role & { id?: string; order?: number };
 export type GalleryItem = { id?: string; src: string; caption: string; event?: string; order?: number };
-export type Collaboration = { id?: string; partner: string; text: string; image: string; order?: number };
 export type Client = { id?: string; name: string; sector: string; logo: string; order?: number };
 export type SiteSettings = { announcementOn: boolean; announcementText: string; announcementLabel: string; announcementLink: string };
 
@@ -27,7 +26,7 @@ export const defaultSettings: SiteSettings = {
 /* ---------- Form definitions ---------- */
 export type FieldType = 'text' | 'url' | 'textarea' | 'markdown' | 'date' | 'number' | 'select' | 'bool' | 'image' | 'images' | 'file' | 'list';
 export type Field = { key: string; label: string; type: FieldType; options?: readonly string[]; required?: boolean; help?: string };
-export type CollectionId = 'insights' | 'talks' | 'events' | 'roles' | 'gallery' | 'collaborations' | 'clients';
+export type CollectionId = 'insights' | 'talks' | 'events' | 'roles' | 'gallery' | 'clients';
 
 export type Section = {
   key: string;
@@ -53,8 +52,10 @@ const insightFields: Field[] = [
   { key: 'read', label: 'Reading time (minutes)', type: 'number' },
   { key: 'excerpt', label: 'Short summary', type: 'textarea', required: true, help: 'Shown on cards and in search results.' },
   { key: 'image', label: 'Cover image', type: 'image', required: true },
-  { key: 'body', label: 'Article text', type: 'markdown', help: 'Blank line = new paragraph. "## " starts a heading, "- " starts a bullet.' },
-  { key: 'file', label: 'PDF download', type: 'file', help: 'Optional. White papers ask for name and work email before download.' },
+  { key: 'body', label: 'Article text', type: 'markdown', help: 'Blank line = new paragraph. "## " starts a heading, "- " starts a bullet. On a white paper this is the Overview.' },
+  { key: 'takeaways', label: 'Key takeaways (white papers, one per line)', type: 'list' },
+  { key: 'audience', label: 'Who it is for (white papers, one per line)', type: 'list' },
+  { key: 'file', label: 'PDF download', type: 'file', help: 'Optional. Shown as a Download PDF button.' },
   { key: 'featured', label: 'Show on the home page (Trends and insights)', type: 'bool' }
 ];
 
@@ -99,16 +100,6 @@ export const sections: Section[] = [
       { key: 'year', label: 'Year', type: 'text' },
       { key: 'images', label: 'Photos', type: 'images', required: true, help: 'The first photo is the cover.' },
       { key: 'highlight', label: 'Show in Highlights (large cards)', type: 'bool' },
-      { key: 'order', label: 'Order (smaller shows first)', type: 'number' }
-    ]
-  },
-  {
-    key: 'mous', label: 'MoUs & collaborations', group: 'Events', collection: 'collaborations', titleField: 'partner',
-    subtitle: (d) => String(d.text ?? '').slice(0, 80), sort: { field: 'order', dir: 'asc' },
-    fields: [
-      { key: 'partner', label: 'Partner', type: 'text', required: true },
-      { key: 'text', label: 'Description', type: 'textarea', required: true },
-      { key: 'image', label: 'Image', type: 'image', required: true },
       { key: 'order', label: 'Order (smaller shows first)', type: 'number' }
     ]
   },

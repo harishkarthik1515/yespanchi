@@ -7,7 +7,7 @@ import { Container, PageHero, formatDate } from '@/components/ui';
 import { Icon } from '@/components/Icon';
 import { Newsletter } from '@/components/interactive';
 import { PillNav } from '@/components/home/kyndryl';
-import { AskInsights, InsightCard, Library, KnowledgeCenter, SaveButton } from '@/components/insights/experiences';
+import { InsightCard } from '@/components/insights/experiences';
 
 export const metadata: Metadata = {
   title: { absolute: 'Insights and White Papers | YesPanchi' },
@@ -19,13 +19,11 @@ const SECTIONS = [
   { id: 'featured', label: 'Featured research' },
   { id: 'collections', label: 'Collections' },
   { id: 'month', label: 'Insight of the Month' },
-  { id: 'library', label: 'Explore by topic' },
-  { id: 'timeline', label: 'Research timeline' },
-  { id: 'knowledge-center', label: 'Ask & Knowledge Center' }
+  { id: 'newsletter', label: 'Newsletter' }
 ];
 
 const eyebrow = 'text-[13px] font-semibold uppercase tracking-[0.2em] text-accent';
-const band = 'scroll-mt-24 border-b border-line py-20 md:py-24';
+const band = 'scroll-mt-24 border-b border-line py-16';
 
 export default async function InsightsPage() {
   const insightItems = await getInsights();
@@ -33,12 +31,6 @@ export default async function InsightsPage() {
   const secondary = insightItems.filter((i) => i !== featured && i.type !== 'newsletters').slice(0, 2);
   const latest = insightItems.slice(0, 6);
   const month = insightItems.find((i) => i.slug === 'pqc-payment-infrastructure') ?? featured;
-  const byMonth = insightItems.reduce<Record<string, typeof insightItems>>((acc, i) => {
-    const k = i.date.slice(0, 7);
-    (acc[k] ||= []).push(i);
-    return acc;
-  }, {});
-
   return (
     <>
       <PageHero
@@ -82,7 +74,6 @@ export default async function InsightsPage() {
                     <Link href={`/insights/${i.type}/${i.slug}`} className="font-medium leading-snug text-cream hover:text-accent">{i.title}</Link>
                     <span className="text-xs text-dim">{formatDate(i.date)} · {i.read} min</span>
                   </div>
-                  <SaveButton slug={i.slug} />
                 </li>
               ))}
             </ol>
@@ -122,67 +113,24 @@ export default async function InsightsPage() {
       <section id="month" aria-labelledby="month-h" className="theme-dark relative isolate scroll-mt-24 overflow-hidden bg-black">
         <Image src={month.image} alt="" fill sizes="100vw" className="-z-10 object-cover opacity-60" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-black via-black/70 to-transparent" />
-        <Container className="flex min-h-[520px] flex-col justify-center gap-6 py-20">
+        <Container className="flex min-h-[520px] flex-col justify-center gap-6 py-16">
           <p className="text-[13px] font-semibold uppercase tracking-[0.2em] text-[#7DB8E8]">Insight of the Month · {new Date(month.date + 'T00:00:00').toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })}</p>
           <h2 id="month-h" className="max-w-[22ch] text-d2 font-light text-white">{month.title}</h2>
           <p className="max-w-[56ch] text-lead text-white/80">{month.excerpt}</p>
           <div className="flex flex-wrap gap-3">
-            <Link href="/insights/white-papers#flipbook" className="inline-flex min-h-[52px] items-center border border-white px-6 font-semibold text-white transition-colors hover:bg-white hover:text-black">Read the flipbook</Link>
+            <Link href={`/insights/${month.type}/${month.slug}`} className="inline-flex min-h-[52px] items-center border border-white px-6 font-semibold text-white transition-colors hover:bg-white hover:text-black">Read the white paper</Link>
           </div>
         </Container>
       </section>
 
-      {/* Explore by topic + Research Library */}
-      <section id="library" aria-labelledby="library-h" className={band}>
-        <Container className="flex flex-col gap-10">
-          <div className="flex flex-col gap-3">
-            <p className={eyebrow}>Explore by topic · Research Library</p>
-            <h2 id="library-h" className="text-d2 font-light">Everything we have published</h2>
-          </div>
-          <Library items={insightItems} />
-        </Container>
-      </section>
-
-      {/* Research timeline */}
-      <section id="timeline" aria-labelledby="timeline-h" className={band}>
-        <Container className="flex flex-col gap-10">
-          <div className="flex flex-col gap-3">
-            <p className={eyebrow}>Research timeline</p>
-            <h2 id="timeline-h" className="text-d2 font-light">Month by month</h2>
-          </div>
-          <ol className="relative flex flex-col gap-10 border-l border-line2 pl-8 md:pl-12">
-            {Object.entries(byMonth).map(([m, items]) => (
-              <li key={m} className="relative">
-                <span aria-hidden="true" className="absolute -left-[37px] top-1.5 h-3 w-3 rounded-full border-2 border-accent bg-ink md:-left-[53px]" />
-                <p className="mb-4 text-sm font-semibold uppercase tracking-[0.14em] text-accent">{new Date(m + '-01T00:00:00').toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })}</p>
-                <ul className="grid gap-3 md:grid-cols-2">
-                  {items.map((i) => (
-                    <li key={i.slug}>
-                      <Link href={`/insights/${i.type}/${i.slug}`} className="flex items-center gap-4 rounded-lg border border-line p-3 transition-colors hover:border-accent">
-                        <span className="relative h-14 w-20 flex-none overflow-hidden rounded"><Image src={i.image} alt="" fill sizes="80px" className="object-cover" /></span>
-                        <span className="flex min-w-0 flex-col">
-                          <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-dim">{typeOf(i.type).title}</span>
-                          <span className="truncate font-medium text-cream">{i.title}</span>
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ol>
-        </Container>
-      </section>
-
-      {/* Ask Insights + Knowledge Center + newsletter */}
-      <section id="knowledge-center" aria-label="Ask Insights and Knowledge Center" className={`${band} theme-light`}>
-        <Container className="grid gap-6 lg:grid-cols-3">
-          <AskInsights items={insightItems} />
-          <KnowledgeCenter items={insightItems} />
-          <div className="flex flex-col gap-4 rounded-xl border border-line bg-surface p-7">
-            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-accent"><Icon name="mail" size={16} /> Subscribe</p>
+      {/* Newsletter */}
+      <section id="newsletter" aria-label="Newsletter" className={`${band} theme-light`}>
+        <Container>
+          <div className="grid items-center gap-8 rounded-xl border border-line bg-surface p-7 lg:grid-cols-2 lg:p-10">
+            <div className="flex flex-col gap-4">
+              <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-accent"><Icon name="mail" size={16} /> Subscribe to Newsletter</p>
             <h3 className="text-2xl font-medium">Security Briefings, monthly</h3>
-            <p className="text-muted">Threat round-up, regulatory updates, product news and upcoming events.</p>
+            <p className="text-muted">Threat round-up, regulatory updates, product news and upcoming events.</p></div>
             <Newsletter />
           </div>
         </Container>

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/careers' }
 };
 
-const band = 'scroll-mt-20 py-20 md:py-24';
+const band = 'scroll-mt-20 py-16';
 
 export default async function CareersPage() {
   const roles = await getRoles();

@@ -21,12 +21,6 @@ export const caseStudies = [
     title: 'State department moves citizen portal to hybrid PQ-TLS',
     summary: 'Crypto-inventory of 160+ endpoints and a staged rollout of QSecura PQ-SSL without downtime for 2.3M monthly users.',
     metrics: [{ v: '160+', l: 'endpoints mapped' }, { v: '99.98%', l: 'uptime in rollout' }, { v: '<4 ms', l: 'handshake overhead' }]
-  },
-  {
-    sector: 'Manufacturing',
-    title: 'Textile exporter achieves ISO 27001 in one cycle',
-    summary: 'Gap assessment, policy set, staff training in Tamil and English, and internal audit support across three plants.',
-    metrics: [{ v: '1st', l: 'attempt certification' }, { v: '640', l: 'staff trained' }, { v: '−62%', l: 'phishing click rate' }]
   }
 ];
 

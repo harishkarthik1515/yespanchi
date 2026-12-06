@@ -17,9 +17,8 @@ export type InsightType = {
 export const insightTypes: InsightType[] = [
   {
     slug: 'white-papers', title: 'White Papers', icon: 'doc', image: '/media/white-papers.jpg',
-    desc: 'In-depth research on post-quantum security, AI governance and payment infrastructure, readable as a flipbook.',
+    desc: 'In-depth research on post-quantum security, AI governance and payment infrastructure. Free to download as PDF.',
     experiences: [
-      { id: 'flipbook', title: 'Flipbook', desc: 'Turn the pages of the paper right in your browser.' },
       { id: 'all-white-papers', title: 'All white papers', desc: 'Every white paper in one place. Search, or filter by topic and year.' }
     ]
   },
@@ -62,13 +61,27 @@ export type InsightItem = {
   topic: Topic;
   read: number;
   author: string;
+  /** Markdown. On a white paper this is the Overview. */
+  body?: string;
+  /** White papers: shown as Key takeaways and Who it is for on the detail page. */
+  takeaways?: string[];
+  audience?: string[];
 };
 
 // SAMPLE
 export const insightItems: InsightItem[] = ([
   { slug: 'technology-outlook-2026', type: 'white-papers', title: 'Technology Outlook 2026: security, AI and the quantum clock', date: '2026-11-03', excerpt: 'Our yearly view of cybersecurity, AI and quantum trends, and what Indian enterprises should prepare for next.', image: '/media/insights.jpg', topic: 'Post-quantum', read: 18, author: 'YesPanchi Research' },
-  { slug: 'security-briefings-nov-2026', type: 'newsletters', title: 'Security Briefings: November 2026', date: '2026-11-01', excerpt: 'Harvest-now-decrypt-later goes mainstream, CERT-In new reporting window, and YP-PRAKAAR latest release.', image: '/media/viz-lines.jpg', topic: 'Post-quantum', read: 9, author: 'Editorial team' },
-  { slug: 'pqc-payment-infrastructure', type: 'white-papers', title: 'Planning a post-quantum migration for payment infrastructure', date: '2026-10-28', excerpt: 'Inventory, prioritisation and a hybrid rollout path for regulated financial systems.', image: '/media/hero-quantum.jpg', topic: 'Payments security', read: 22, author: 'Post-quantum lab' },
+  { slug: 'security-briefings-nov-2026', type: 'newsletters', title: 'Security Briefings: November 2026', date: '2026-11-01', excerpt: 'Harvest-now-decrypt-later goes mainstream, CERT-In new reporting window, and YP-RAKSHA latest release.', image: '/media/viz-lines.jpg', topic: 'Post-quantum', read: 9, author: 'Editorial team' },
+  { slug: 'pqc-payment-infrastructure', type: 'white-papers', title: 'Planning a post-quantum migration for payment infrastructure', date: '2026-10-28', excerpt: 'Inventory, prioritisation and a hybrid rollout path for regulated financial systems.', image: '/media/hero-quantum.jpg', topic: 'Payments security', read: 22, author: 'Post-quantum lab',
+    body: 'Once a large quantum computer exists, today’s RSA and elliptic-curve key exchanges can be broken. Attackers do not need to wait: traffic recorded now can be stored and decrypted later, "harvest now, decrypt later".\n\nFor payment systems that keep settlement and customer records for ten years or more, the migration window has already opened. NIST finalised ML-KEM and ML-DSA in 2024, and regulators are now asking banks for crypto-inventories and timelines. This paper sets out a three-step path: inventory, prioritise, then go hybrid.',
+    takeaways: [
+      'Inventory first: map every place cryptography lives, including TLS endpoints, HSMs, card tokenisation, signing services, VPNs and partner APIs.',
+      'Prioritise by data lifetime and exposure: long-lived, internet-facing data such as customer PII and settlement records moves first.',
+      'Go hybrid: combining X25519 with ML-KEM keeps every client working and added a median of under 4 ms per handshake on production payment gateways.',
+      '81% of the Indian BFSI organisations we interviewed have no written post-quantum migration plan.'
+    ],
+    audience: ['CISOs and security architects at banks and payment providers', 'UPI providers and payment gateway operators', 'Risk and compliance teams preparing for regulator questions on post-quantum readiness']
+  },
   { slug: 'pqc-migration-checklist-2027', type: 'blogs', title: 'A practical PQC migration checklist for Indian banks in 2027', date: '2026-10-14', excerpt: 'Inventory, prioritise, go hybrid, and the three mistakes we see most often in early pilots.', image: '/media/viz-cube.jpg', topic: 'Post-quantum', read: 8, author: 'Meera Raman' },
   { slug: 'ml-kem-ml-dsa-plain-language', type: 'blogs', title: 'ML-KEM and ML-DSA in plain language', date: '2026-10-07', excerpt: 'What the two NIST post-quantum standards do, and where each one fits in your stack.', image: '/media/data-transfer.jpg', topic: 'Post-quantum', read: 6, author: 'Meera Raman' },
   { slug: 'security-briefings-oct-2026', type: 'newsletters', title: 'Security Briefings: October 2026', date: '2026-10-01', excerpt: 'UPI fraud patterns, DPDP rules in force, and what boards are asking about AI risk.', image: '/media/tablet-shield.jpg', topic: 'Data privacy', read: 8, author: 'Editorial team' },
@@ -104,36 +117,13 @@ export const typeOf = (slug: string) => insightTypes.find((t) => t.slug === slug
 
 /* ---------- Experience content (SAMPLE) ---------- */
 
-/* White paper rendered in the Flipbook: one entry per page (left/right pages pair into spreads). */
-type FlipPage =
-  | { kind: 'cover'; heading: string; body: string; image: string }
-  | { kind: 'text'; heading: string; lede: string; body: string[]; pull?: string }
-  | { kind: 'stat'; heading: string; body: string; image: string }
-  | { kind: 'back'; heading: string; body: string };
-
-export const flipbook: { title: string; pages: FlipPage[] } = {
-  title: 'Planning a post-quantum migration for payment infrastructure',
-  pages: [
-    { kind: 'cover', heading: 'Post-Quantum Payments', body: 'A migration playbook for regulated financial systems · YesPanchi Research · 2026', image: '/media/hero-quantum.jpg' },
-    { kind: 'text', heading: 'Why now', lede: 'Data captured today can be decrypted tomorrow.', body: ['Once a large quantum computer exists, today’s RSA and elliptic-curve key exchanges can be broken. Attackers do not need to wait: traffic recorded now can be stored and decrypted later, "harvest now, decrypt later".', 'For payment systems that keep settlement and customer records for ten years or more, the migration window has already opened. NIST finalised ML-KEM and ML-DSA in 2024, and regulators are now asking banks for crypto-inventories and timelines.'], pull: 'The migration window has already opened.' },
-    { kind: 'stat', heading: '81%', body: 'of the Indian BFSI organisations we interviewed have no written post-quantum migration plan.', image: '/media/data-transfer.jpg' },
-    { kind: 'text', heading: 'Step 1: Inventory', lede: 'You cannot migrate what you cannot see.', body: ['Map every place cryptography lives: TLS endpoints, HSMs, card tokenisation, signing services, VPNs and partner APIs. Record the algorithm, key length, owner and data lifetime for each.', 'Most banks we work with find three to five times more endpoints than their CMDB lists. Automated discovery across network scans, certificate stores and code repositories closes the gap.'] },
-    { kind: 'text', heading: 'Step 2: Prioritise', lede: 'Rank by data lifetime and exposure.', body: ['Long-lived, internet-facing data moves first: customer PII, settlement records and signed documents. Short-lived session data can follow later.', 'Score each system on how long its data must stay confidential, how exposed it is, and how hard it is to change. The result is a sequenced roadmap your board can approve.'], pull: 'Long-lived, internet-facing data moves first.' },
-    { kind: 'text', heading: 'Step 3: Go hybrid', lede: 'Classical and post-quantum, side by side.', body: ['Hybrid TLS combines a classical key exchange (X25519) with ML-KEM. Every client keeps working, and the connection is protected even if one of the two algorithms is later broken.', 'In our production tests on payment gateways, hybrid handshakes added a median of under 4 ms, well inside existing latency budgets.'] },
-    { kind: 'stat', heading: '< 4 ms', body: 'median added handshake latency with hybrid ML-KEM + X25519 on production payment gateways.', image: '/media/viz-chip.jpg' },
-    { kind: 'text', heading: 'What good looks like', lede: 'Crypto-agility is the real goal.', body: ['A living crypto-inventory, crypto-agile libraries that swap algorithms without rewrites, hybrid TLS on all external endpoints, and a board-approved roadmap with dates.', 'QSecura PQ-SSL brings quantum-safe TLS to websites and mobile apps, covering the last mile of the migration. YP-RAKSHA keeps continuous watch over your exposure and audit readiness as you transition.'] },
-    { kind: 'back', heading: 'YesPanchi Research', body: 'IIT Madras Research Park, Chennai · hello@yespanchi.com · Request the full paper and a 30-minute briefing with our post-quantum lab.' }
-  ]
-};
-
-
 export const magazine = {
   issue: 'Issue 12 · November 2026',
   cover: { title: 'The quantum clock is ticking', image: '/media/hero-quantum.jpg' },
   features: [
     { kicker: 'Threat round-up', title: 'Harvest now, decrypt later goes mainstream', text: 'Why attackers are stockpiling encrypted traffic, and which data is worth protecting first.' },
     { kicker: 'Regulation', title: 'CERT-In’s six-hour window, one year on', text: 'What incident reporting looks like in practice and how to stay inside the window.' },
-    { kicker: 'Product news', title: 'YP-PRAKAAR adds MCP connectors', text: 'Bring compatible AI tools into your governed enterprise workspace.' },
+    { kicker: 'Product news', title: 'YP-RAKSHA adds MCP connectors', text: 'Bring compatible AI tools into your governed enterprise workspace.' },
     { kicker: 'Events', title: 'Quantum-Safe India Summit, 4 December', text: 'Leaders from banking and government on preparing for post-quantum security.' }
   ]
 };
@@ -154,7 +144,7 @@ export const journey = {
   title: 'Cooperative bank hardens its UPI stack ahead of an RBI audit',
   steps: [
     { phase: 'Challenge', text: 'Nine microservices, Android and iOS apps and a core-banking bridge, with an RBI audit in five weeks.' },
-    { phase: 'Discover', text: 'A 30-minute call, then scoping workshops with the bank’s IT and compliance teams.' },
+    { phase: 'Discover', text: 'A discovery call, then scoping workshops with the bank’s IT and compliance teams.' },
     { phase: 'Assess', text: 'Black-box and grey-box VAPT across mobile, API gateway and core integration: 47 findings, 6 critical.' },
     { phase: 'Harden', text: 'Fixes paired with developers sprint by sprint; device binding and velocity limits added on the gateway.' },
     { phase: 'Assure', text: 'Re-test with zero criticals and an evidence pack mapped to RBI controls.' }

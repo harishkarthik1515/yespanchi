@@ -12,7 +12,6 @@ const INDEX: Item[] = [
   { title: 'About', group: 'Pages', href: '/about', icon: 'eye' },
   { title: 'All products', group: 'Pages', href: '/products', icon: 'ai' },
   { title: 'Events & conferences', group: 'Pages', href: '/events', icon: 'cal' },
-  { title: 'MoUs & collaborations', group: 'Pages', href: '/events/mous', icon: 'hands' },
   { title: 'Photo gallery', group: 'Pages', href: '/events/gallery', icon: 'photo' },
   { title: 'Insights', group: 'Pages', href: '/insights', icon: 'doc', keywords: 'white papers reports blogs case studies release notes' },
   { title: 'Careers', group: 'Pages', href: '/careers', icon: 'graduation', keywords: 'jobs roles hiring internship' },

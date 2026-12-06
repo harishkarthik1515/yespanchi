@@ -1,14 +1,13 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { awards, stats, values } from '@/lib/data';
+import { awards, stats } from '@/lib/data';
 import { getClientSectors } from '@/lib/cms';
-import { certifications, coreExpertise, industries, leadership } from '@/lib/mock/about';
+import { certifications, coreExpertise, leadership } from '@/lib/mock/about';
 import { Container, CtaBand, PageHero } from '@/components/ui';
 import { ClientSectors } from '@/components/motion';
 import { PillNav } from '@/components/home/kyndryl';
 import { LeaderCards } from '@/components/about/LeaderCards';
-import { Icon, type IconName } from '@/components/Icon';
 
 export const metadata: Metadata = {
   title: { absolute: 'About YesPanchi | Cybersecurity, AI Governance and Post-Quantum Security' },
@@ -20,8 +19,6 @@ const subnav = [
   { id: 'who-we-are', label: 'Who we are' },
   { id: 'expertise', label: 'Expertise' },
   { id: 'team', label: 'Leadership' },
-  { id: 'industries', label: 'Industries' },
-  { id: 'values', label: 'Values' },
   { id: 'awards', label: 'Recognition' }
 ];
 
@@ -31,7 +28,6 @@ const h2 = 'text-[clamp(2rem,3.2vw,3rem)] font-light leading-tight';
 
 // Client asked to drop these four from the About "What we do" list (still shown in the nav's Expertise column).
 const HIDDEN_EXPERTISE = ['Enterprise AI Platforms', 'Cybersecurity & Digital Trust', 'Corporate Governance Platforms', 'Enterprise Digital Transformation'];
-const VALUE_ICONS: Record<string, IconName> = { Integrity: 'shield', Clarity: 'eye', Craftsmanship: 'badge', 'Continuous learning': 'graduation' };
 
 export default async function AboutPage() {
   const clientSectors = await getClientSectors();
@@ -60,12 +56,12 @@ export default async function AboutPage() {
         <PillNav items={subnav} />
 
         {/* Who we are: purpose statement, then vision & mission as plain columns */}
-        <section id="who-we-are" aria-labelledby="who-h" className="pb-24 pt-32">
-          <Container className="flex flex-col gap-16">
-            <div className="grid gap-10 lg:grid-cols-[300px_1fr]">
+        <section id="who-we-are" aria-labelledby="who-h" className="pb-16 pt-24">
+          <Container className="flex flex-col gap-12">
+            <div className="flex flex-col gap-6">
               <p className={eyebrow}>Who we are{bar}</p>
-              <div className="flex max-w-[72ch] flex-col gap-6">
-                <h2 id="who-h" className="max-w-[32ch] text-[clamp(1.75rem,2.8vw,2.6rem)] font-light leading-snug">
+              <div className="flex max-w-[80ch] flex-col gap-6">
+                <h2 id="who-h" className="max-w-[40ch] text-[clamp(1.75rem,2.8vw,2.6rem)] font-light leading-snug">
                   Founded in 2021, YesPanchi is a <span className="text-accent">women-led organisation</span> committed to advancing
                   intelligent security, automated compliance, and governance across enterprise ecosystems.
                 </h2>
@@ -96,7 +92,7 @@ export default async function AboutPage() {
         </section>
 
         {/* Expertise: numbered editorial list, no cards */}
-        <section id="expertise" aria-labelledby="expertise-h" className="bg-surface py-24">
+        <section id="expertise" aria-labelledby="expertise-h" className="bg-surface py-16">
           <Container className="grid gap-12 lg:grid-cols-[300px_1fr]">
             <div className="flex flex-col gap-5 lg:sticky lg:top-40 lg:self-start">
               <p className={eyebrow}>What we do{bar}</p>
@@ -119,61 +115,21 @@ export default async function AboutPage() {
         </section>
 
         {/* Leadership */}
-        <section id="team" aria-labelledby="team-h" className="py-24">
+        <section id="team" aria-labelledby="team-h" className="py-16">
           <Container className="flex flex-col gap-12">
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div className="flex flex-col gap-5">
                 <p className={eyebrow}>Leadership{bar}</p>
-                <h2 id="team-h" className={h2}>Our <span className="text-accent">board</span></h2>
+                <h2 id="team-h" className={h2}>Our <span className="text-accent">leadership</span></h2>
               </div>
               <Link href="/careers" className="text-sm font-semibold text-cream hover:text-accent">We’re hiring, see open roles ›</Link>
             </div>
-            <LeaderCards leaders={leadership.filter((l) => l.role === 'Managing Director' || l.role === 'Director')} />
-          </Container>
-        </section>
-
-        {/* Industries: dark band, plain list */}
-        <section id="industries" aria-labelledby="industries-h" className="theme-dark bg-[#0F1F38] py-24">
-          <Container className="grid gap-12 lg:grid-cols-[300px_1fr]">
-            <div className="flex flex-col gap-5">
-              <p className="flex w-fit flex-col gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-white">Industry expertise<span aria-hidden="true" className="h-[3px] w-full bg-[#7DB8E8]" /></p>
-              <h2 id="industries-h" className={`${h2} text-white`}>Industries we <span className="text-[#7DB8E8]">empower</span></h2>
-              <p className="text-white/70">Secure, intelligent technology for regulated industries, critical infrastructure and enterprises in transformation.</p>
-            </div>
-            <ul className="grid sm:grid-cols-2 lg:grid-cols-3">
-              {industries.slice(0, 6).map((name, i) => (
-                <li key={name} className="flex items-baseline gap-4 border-t border-white/15 py-5 text-lg text-white">
-                  <span aria-hidden="true" className="font-mono text-xs text-[#7DB8E8]">{String(i + 1).padStart(2, '0')}</span>
-                  {name}
-                </li>
-              ))}
-            </ul>
-          </Container>
-        </section>
-
-        {/* Values: outlined numerals */}
-        <section id="values" aria-labelledby="values-h" className="py-24">
-          <Container className="flex flex-col gap-12">
-            <div className="flex flex-col gap-5">
-              <p className={eyebrow}>What Inspires Us{bar}</p>
-              <h2 id="values-h" className={h2}>Our core <span className="text-accent">values</span></h2>
-            </div>
-            <ul className="grid gap-10 border-t border-line pt-10 sm:grid-cols-2 lg:grid-cols-4">
-              {values.map((v) => (
-                <li key={v.title} className="group flex flex-col gap-4">
-                  <span aria-hidden="true" className="flex h-16 w-16 items-center justify-center rounded-2xl bg-accent/10 text-accent transition-colors duration-300 group-hover:bg-accent group-hover:text-accent-contrast">
-                    <Icon name={VALUE_ICONS[v.title] ?? 'check'} size={30} />
-                  </span>
-                  <h3 className="text-2xl font-normal">{v.title}</h3>
-                  <p className="text-muted">{v.text}</p>
-                </li>
-              ))}
-            </ul>
+            <LeaderCards leaders={leadership} />
           </Container>
         </section>
 
         {/* Recognition: real award photos, then certifications */}
-        <section id="awards" aria-labelledby="awards-h" className="bg-surface py-24">
+        <section id="awards" aria-labelledby="awards-h" className="bg-surface py-16">
           <Container className="flex flex-col gap-12">
             <div className="flex flex-col gap-5">
               <p className={eyebrow}>Recognition{bar}</p>
@@ -200,7 +156,7 @@ export default async function AboutPage() {
           </Container>
         </section>
 
-        <section aria-labelledby="clients-h" className="theme-dark bg-ink py-20 text-cream">
+        <section aria-labelledby="clients-h" className="theme-dark bg-ink py-16 text-cream">
           <div className="mx-auto mb-10 flex w-full max-w-wide flex-col gap-3 px-6">
             <p className="text-[13px] font-semibold uppercase tracking-[0.22em] text-bronze">Our clients</p>
             <h2 id="clients-h" className="text-d2 font-medium">Trusted across sectors</h2>

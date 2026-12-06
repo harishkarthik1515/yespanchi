@@ -3,6 +3,7 @@
 import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import { products } from '@/lib/data';
+import { Dropdown } from './Dropdown';
 
 const TOPICS = [
   { value: 'assessment', label: 'Free security assessment' },
@@ -81,17 +82,9 @@ export default function ContactForm() {
         <h2 className="text-2xl">Send us a message</h2>
         <p className="mt-1 text-sm text-muted">Takes about a minute. Fields marked * are required.</p>
       </div>
-      <fieldset>
-        <legend className="mb-3 text-sm font-semibold">What can we help with?</legend>
-        <div className="flex flex-wrap gap-2">
-          {TOPICS.map((t) => (
-            <label key={t.value} className={`cursor-pointer rounded-full border px-4 py-2 text-sm font-medium transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent ${form.topic === t.value ? 'border-accent bg-accent text-accent-contrast' : 'border-line2 text-muted hover:border-accent hover:text-cream'}`}>
-              <input type="radio" name="topic" value={t.value} checked={form.topic === t.value} onChange={() => setForm((f) => ({ ...f, topic: t.value, item: '' }))} className="sr-only" />
-              {t.label}
-            </label>
-          ))}
-        </div>
-      </fieldset>
+      <Field id="topic" label="What can we help with?">
+        <Dropdown id="topic" value={form.topic} options={TOPICS} onChange={(v) => setForm((f) => ({ ...f, topic: v, item: '' }))} />
+      </Field>
       <div className="grid gap-5 sm:grid-cols-2">
         <Field id="name" label="Full name *" error={errors.name}>
           <input id="name" autoComplete="name" value={form.name} onChange={set('name')} className={field} aria-invalid={!!errors.name} aria-describedby={errors.name ? 'name-err' : undefined} />
@@ -107,10 +100,7 @@ export default function ContactForm() {
         </Field>
         {itemOptions.length > 0 ? (
           <Field id="item" label="Solution">
-            <select id="item" value={form.item} onChange={set('item')} className={field}>
-              <option value="">Select…</option>
-              {itemOptions.map((o) => <option key={o}>{o}</option>)}
-            </select>
+            <Dropdown id="item" value={form.item} options={itemOptions.map((o) => ({ value: o, label: o }))} onChange={(v) => setForm((f) => ({ ...f, item: v }))} />
           </Field>
         ) : form.item ? (
           <Field id="item" label="Regarding">

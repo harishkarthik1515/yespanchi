@@ -2,13 +2,12 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { flipbook, insightTypes, journey, magazine, typeOf, type InsightType } from '@/lib/mock/insights';
+import { insightTypes, journey, magazine, typeOf, type InsightType } from '@/lib/mock/insights';
 import { getInsights } from '@/lib/cms';
 import { Button, Container, CtaBand, PageHero } from '@/components/ui';
 import {
   ArchitectureExplorer, InsightCard, Library, Storytelling, TopicDiscovery
 } from '@/components/insights/experiences';
-import { Flipbook } from '@/components/insights/MacFlipbook';
 
 type Props = { params: { type: string } };
 
@@ -27,7 +26,7 @@ const eyebrow = 'text-[13px] font-semibold uppercase tracking-[0.2em] text-accen
 function Experience({ id, t, children, light }: { id: string; t: InsightType; children: React.ReactNode; light?: boolean }) {
   const e = t.experiences.find((x) => x.id === id)!;
   return (
-    <section id={id} aria-labelledby={`${id}-h`} className={`scroll-mt-24 border-b border-line py-20 md:py-24 ${light ? 'theme-light' : ''}`}>
+    <section id={id} aria-labelledby={`${id}-h`} className={`scroll-mt-24 border-b border-line py-16 ${light ? 'theme-light' : ''}`}>
       <Container className="flex flex-col gap-10">
         <div className="flex max-w-3xl flex-col gap-3">
           <p className={eyebrow}>{t.title}</p>
@@ -60,7 +59,6 @@ export default async function InsightTypePage({ params }: Props) {
 
       {t.slug === 'white-papers' && (
         <>
-          <Experience id="flipbook" t={t}><Flipbook /></Experience>
           <Experience id="all-white-papers" t={t}><Library type="white-papers" items={all} /></Experience>
         </>
       )}
@@ -125,7 +123,7 @@ export default async function InsightTypePage({ params }: Props) {
 
       {/* blogs and white papers already list every item above */}
       {t.slug !== "blogs" && t.slug !== "white-papers" && (
-      <section aria-labelledby="more-h" className="py-20 md:py-24">
+      <section aria-labelledby="more-h" className="py-16">
         <Container className="flex flex-col gap-10">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <h2 id="more-h" className="text-d2 font-light">All {t.title.toLowerCase()}</h2>

@@ -1,6 +1,6 @@
 export type Leader = { name: string; role: string; photo: string; linkedin: string; bio: string; highlights: string[] };
 
-/* "Our Board": from the About page and profile pages on yespanchi.com. */
+/* Leadership, in display order. */
 export const leadership: Leader[] = [
   {
     name: 'Panchi S',
@@ -11,27 +11,27 @@ export const leadership: Leader[] = [
     highlights: ['Led the digital transformation of a major PSU bank’s internet, mobile, and payment systems.', 'Certified Information Systems Auditor (CISA) and Cyber Law professional.', 'Qualified Independent Director recognized by the Ministry of Corporate Affairs, India.', 'Writes for leading IT publications and speaks regularly on digital finance, cybersecurity, and innovation.']
   },
   {
-    name: 'Paraman Pachaimuthu',
-    role: 'Director',
-    photo: '/leadership/paraman-pachaimuthu.jpg',
-    linkedin: 'https://www.linkedin.com/in/paraman-pachaimuthu-971aaa237/',
-    bio: 'Mr. Paraman Pachaimuthu is a life-transforming speaker, writer, and founder of Malarchi, an initiative dedicated to uplifting lives within the Tamil-speaking community. Through coaching, programs, and his monthly magazine Valarchi, he has guided countless individuals toward personal growth and purpose.',
-    highlights: ['Founder of Malarchi, focused on community empowerment and growth.', 'Publisher of Valarchi, a monthly magazine for Tamil-speaking audiences.', 'Conducts personal growth coaching and transformative programs.']
-  },
-  {
     name: 'Selvaraj Veerachamy',
-    role: 'Chief Technology Officer',
+    role: 'CTO – Chief Technical Officer',
     photo: '/leadership/selvaraj-veerachamy.jpg',
-    linkedin: '', // [CONFIRM]
-    bio: 'Selvaraj Veerachamy leads technology at YesPanchi Tech Services, guiding the engineering behind our cybersecurity, AI governance and post-quantum products.', // [CONFIRM] full bio
+    linkedin: 'https://www.linkedin.com/in/avselva/',
+    bio: 'Selvaraj Veerachamy is Chief Technical Officer at YesPanchi Tech Services, leading the engineering behind its post-quantum and AI governance products.', // [CONFIRM] replace with LinkedIn bio
     highlights: []
   },
   {
-    name: 'Kumar MS',
-    role: 'Chief Business Officer',
+    name: 'Kumar M S',
+    role: 'CBO – Chief Business Officer',
     photo: '/leadership/kumar-ms.jpg',
-    linkedin: '', // [CONFIRM]
-    bio: 'Kumar MS leads business at YesPanchi Tech Services, building partnerships with banks, government and enterprise customers.', // [CONFIRM] full bio
+    linkedin: 'https://www.linkedin.com/in/kumar-strategic-operations-expert/',
+    bio: 'Kumar M S is Chief Business Officer at YesPanchi Tech Services, leading partnerships with banks, government and enterprise customers.', // [CONFIRM] replace with LinkedIn bio
+    highlights: []
+  },
+  {
+    name: 'Vaidhyanathan Chandramouli',
+    role: 'CISO – Chief Information Security Officer',
+    photo: '/leadership/vaidhyanathan-chandramouli.jpg',
+    linkedin: 'https://www.linkedin.com/in/vaidychandramouli/',
+    bio: 'Vaidhyanathan Chandramouli is Chief Information Security Officer at YesPanchi Tech Services, responsible for information security across the company and its products.', // [CONFIRM] replace with LinkedIn bio
     highlights: []
   }
 ];
@@ -46,14 +46,6 @@ export const coreExpertise = [
   { title: 'Banking & FinTech Solutions', text: 'Modernizing financial technology with secure payment processing, ISO 20022 integration, fraud detection, payment security, and core banking transformation.' },
   { title: 'Enterprise Digital Transformation', text: 'Accelerating business modernization through cloud migration, microservices architecture, legacy system modernization, and intelligent business process automation.' },
   { title: 'Corporate Governance Platforms', text: 'Streamlining corporate governance with board meeting automation, regulatory compliance tracking, audit management, and centralized governance workflows.' }
-];
-
-/* "Industries We Empower": About page */
-export const industries = [
-  'Banking & Financial Services', 'FinTech & Digital Payments', 'Government & Public Sector',
-  'Healthcare & Medical Technology', 'Manufacturing & Industry 4.0', 'Insurance & InsurTech',
-  'Telecommunications & Connectivity', 'Retail & E-Commerce', 'Logistics & Supply Chain',
-  'Enterprise IT & AIOps', 'Energy & Utilities', 'Education & Research'
 ];
 
 export const culture = [ // SAMPLE

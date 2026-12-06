@@ -23,8 +23,8 @@ export const roles: Role[] = [
     niceToHave: ['Exposure to lattice-based cryptography or NIST PQC standards', 'Experience with payment or banking integrations']
   },
   {
-    slug: 'ai-platform-engineer', title: 'AI Platform Engineer', team: 'YP-PRAKAAR', location: 'Chennai / Bengaluru', type: 'Full-time', experience: '2–5 years', level: 'Experienced',
-    about: 'Work on YP-PRAKAAR, the enterprise AI governance product that brings AI agents, models and decisions under one auditable layer.',
+    slug: 'ai-platform-engineer', title: 'AI Platform Engineer', team: 'YP-RAKSHA', location: 'Chennai / Bengaluru', type: 'Full-time', experience: '2–5 years', level: 'Experienced',
+    about: 'Work on YP-RAKSHA, the enterprise AI governance product that brings employees, applications and AI agents under one control layer.',
     doing: ['Build gateway, routing and failover features across LLM providers', 'Add observability with OpenTelemetry and partner integrations', 'Ship agent-recovery workflows and policy controls'],
     lookingFor: ['Backend engineering experience with distributed services', 'Familiarity with LLM APIs and agent frameworks', 'Comfort owning a feature from design to production'],
     niceToHave: ['Experience with Model Context Protocol (MCP)', 'Background in platform or SRE teams']
@@ -70,7 +70,7 @@ export const benefits = ['Health insurance', 'Learning budget', 'Certification s
 
 export const hiringSteps = [
   { title: 'Apply', text: 'Send your profile through the form below.' },
-  { title: '30-minute intro call', text: 'A conversation about your experience and what you want next.' },
+  { title: 'Intro call', text: 'A conversation about your experience and what you want next.' },
   { title: 'Technical or case round', text: 'A practical exercise matched to the role.' },
   { title: 'Final conversation & offer', text: 'Meet the team lead and agree the details.' }
 ];

@@ -8,7 +8,7 @@ export const contactInfo = [
 
 export const nextSteps = [
   { title: 'We read it', text: 'A senior consultant, not a bot, reviews your message within one business day.' },
-  { title: '30-minute call', text: 'We understand your systems, regulators and timelines. No sales script.' },
+  { title: 'Discovery call', text: 'We understand your systems, regulators and timelines. No sales script.' },
   { title: 'Written proposal', text: 'Scope, timeline and a fixed price within 3 working days. No obligation.' }
 ];
 

@@ -41,23 +41,17 @@ function Left({ p, n }: { p: Product; n: number }) {
 function Right({ p }: { p: Product }) {
   return (
     <div className={`${page} rounded-r-2xl bg-surface`}>
-      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-dim">{p.coreTechnologies ? 'Core technology' : 'Built for'}</p>
+      <p className="text-lg font-medium leading-snug text-cream">{p.short}</p>
+      <p className="mt-2 text-xs font-semibold uppercase tracking-[0.16em] text-dim">Core technology</p>
       <ul className="flex flex-col gap-3 text-[15px]">
-        {(p.coreTechnologies ?? p.builtFor).slice(0, 4).map((c) => (
+        {p.tags.map((c) => (
           <li key={c} className="flex items-start gap-3">
             <Icon name="check" size={17} className="mt-1 flex-none text-accent" />
             <span>{c}</span>
           </li>
         ))}
       </ul>
-      {p.coreTechnologies && (
-        <>
-          <p className="mt-3 text-xs font-semibold uppercase tracking-[0.16em] text-dim">Built for</p>
-          <ul className="flex flex-wrap gap-2 text-sm">
-            {p.builtFor.map((b) => <li key={b} className="rounded-full border border-line2 px-3.5 py-1.5 text-muted">{b}</li>)}
-          </ul>
-        </>
-      )}
+      {p.tagline && <p className="mt-auto text-sm font-semibold uppercase tracking-[0.18em] text-accent">{p.tagline}</p>}
     </div>
   );
 }
