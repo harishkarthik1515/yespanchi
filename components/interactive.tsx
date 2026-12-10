@@ -119,7 +119,7 @@ export function Faq({ items = faqs }: { items?: { q: string; a: string }[] }) {
 }
 
 /* ---------- Newsletter ---------- */
-const EMAIL = /^[^s@]+@[^s@]+.[^s@]+$/;
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function Newsletter() {
   const [email, setEmail] = useState('');
@@ -128,14 +128,17 @@ export function Newsletter() {
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!EMAIL.test(email.trim())) return setError('Please enter a valid email address.');
+    // read the field itself: browser autofill can fill it without firing onChange, leaving state empty
+    const value = String(new FormData(e.currentTarget as HTMLFormElement).get('email') ?? '').trim();
+    setEmail(value);
+    if (!EMAIL.test(value)) return setError('Please enter a valid email address.');
     setError('');
     setState('loading');
     try {
       const res = await fetch('/api/newsletter', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email })
+        body: JSON.stringify({ email: value })
       });
       if (res.ok) return setState('done');
       // 409 = already subscribed, 422 = invalid; anything else gets the generic message
@@ -162,6 +165,7 @@ export function Newsletter() {
       <div className={`flex w-full flex-wrap items-center gap-1.5 rounded-[28px] border bg-ink/70 p-1.5 backdrop-blur transition-colors focus-within:border-accent ${error ? 'border-red-500' : 'border-line2'}`}>
         <input
           id="nl-email"
+          name="email"
           type="email"
           autoComplete="email"
           placeholder="you@company.com"
