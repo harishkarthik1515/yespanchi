@@ -8,13 +8,13 @@ import { JsonLd } from '@/components/ui';
 import { Faq } from '@/components/interactive';
 import { Hero } from '@/components/Hero';
 import { ClientSectors } from '@/components/motion';
-import { BrandFilm, PillNav, Recognition, Stories, Voices } from '@/components/home/kyndryl';
+import { BrandFilm, PillNav, Recognition, Stories } from '@/components/home/kyndryl';
+import { Carousel } from '@/components/Carousel';
 
 const SECTIONS = [
   { id: 'who-we-are', label: 'About' },
   { id: 'customer-stories', label: 'Customer stories' },
   { id: 'insights', label: 'Trends and insights' },
-  { id: 'our-expertise', label: 'Our expertise' },
   { id: 'faq', label: 'FAQ' }
 ];
 
@@ -36,17 +36,9 @@ const bar = <span aria-hidden="true" className="h-[3px] w-full bg-accent" />;
 export default async function HomePage() {
   const [insightItems, clientSectors] = await Promise.all([getInsights(), getClientSectors()]);
   // Home picks are the entries ticked "Show on the home page" in the console (latest first), topped up with the newest.
-  const ideas = [...insightItems.filter((i) => i.featured), ...insightItems.filter((i) => !i.featured && i.type !== 'newsletters')].slice(0, 3);
+  const ideas = [...insightItems.filter((i) => i.featured), ...insightItems.filter((i) => !i.featured && i.type !== 'newsletters')].slice(0, 6);
   // shortcut: features the newest blog post until a specific post is chosen for this slide
   const blog = insightItems.filter((i) => i.type === 'blogs').sort((a, b) => b.date.localeCompare(a.date))[0];
-  const voices = [
-    { slug: 'pqc-migration-checklist-2027', role: 'Lead, Post-quantum lab', image: '/media/consultant.jpg' },
-    { slug: 'vapt-reports-boards-read', role: 'Head of offensive security', image: '/media/team-office.jpg' },
-    { slug: 'dpdp-act-ai-agents', role: 'AI governance practice', image: '/media/analyst.jpg' }
-  ].flatMap(({ slug, role, image }) => {
-    const item = insightItems.find((i) => i.slug === slug);
-    return item ? [{ title: item.title, text: item.excerpt, by: item.author, role, image, href: `/insights/${item.type}/${item.slug}` }] : [];
-  });
 
   return (
     <>
@@ -87,11 +79,11 @@ export default async function HomePage() {
             <h2 id="stories-h" className="text-[clamp(2rem,3vw,3rem)] font-light">Progress, one customer at a time</h2>
             <p className="max-w-[60ch] text-lg text-muted">Real security improvements, measured in audits passed, gaps closed and risks removed.</p>
           </div>
-          <Stories items={caseStudies.map((c, n) => ({ ...c, image: STORY_IMAGES[n], href: '/insights/case-studies#solution-journey' }))} />
+          <Stories items={caseStudies.map((c, n) => ({ ...c, image: STORY_IMAGES[n] }))} />
           <p className="mx-auto mt-6 w-full max-w-wide px-6 text-sm text-dim">Client stories are anonymised samples.</p>
         </section>
 
-        {/* Trends and insights: three equal cards */}
+        {/* Trends and insights: carousel, 3 cards on desktop, 2 on tablet, 1 on mobile */}
         <section id="insights" aria-labelledby="insights-h" className="scroll-mt-32">
           <div className="mx-auto flex w-full max-w-wide flex-col gap-10 px-6 py-16">
             <div className="flex flex-wrap items-end justify-between gap-4">
@@ -101,9 +93,9 @@ export default async function HomePage() {
               </div>
               <Link href="/insights" className="text-sm font-semibold text-cream hover:text-accent">View all insights ›</Link>
             </div>
-            <ul className="grid gap-8 md:grid-cols-3">
+            <Carousel label="Trends and insights" interval={6000} gapClass="gap-8" itemClass="flex basis-full md:basis-[calc((100%-2rem)/2)] lg:basis-[calc((100%-4rem)/3)]">
               {ideas.map((i, n) => (
-                <li key={i.slug} className="group flex flex-col gap-4">
+                <div key={i.slug} className="group flex w-full flex-col gap-4">
                   <Link href={`/insights/${i.type}/${i.slug}`} className="relative block aspect-[16/10] overflow-hidden">
                     <Image src={IDEA_IMAGES[n] ?? i.image} alt="" fill sizes="(min-width:768px) 33vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                   </Link>
@@ -111,44 +103,24 @@ export default async function HomePage() {
                   <h3 className="text-xl font-normal leading-snug">{i.title}</h3>
                   <p className="line-clamp-3 text-[15px] text-muted">{i.excerpt}</p>
                   <Link href={`/insights/${i.type}/${i.slug}`} className="mt-auto text-sm font-medium text-cream hover:text-accent">Read the {typeOf(i.type).title.toLowerCase().replace(/s$/, '')} ›</Link>
-                </li>
+                </div>
               ))}
-            </ul>
+            </Carousel>
           </div>
 
-          {/* Callout */}
+          {/* PQC checker call to action */}
           <div className="bg-surface">
             <div className="mx-auto flex w-full max-w-wide flex-col gap-5 px-6 py-16 md:flex-row md:items-center md:gap-16">
               <div className="flex flex-col gap-3 flex-1">
-                <p className="text-2xl font-medium text-accent">Unlock quantum-safe confidence</p>
-                <p className="max-w-[70ch] text-muted">Attackers are already collecting encrypted data to unlock later. Start with a free cryptography readiness conversation and know exactly where you stand.</p>
+                <h2 className="text-2xl font-medium text-accent">Is your website quantum-safe?</h2>
+                <p className="max-w-[70ch] text-muted">Attackers are already collecting encrypted data to unlock later. Run our free PQC checker to see whether your website supports post-quantum key agreement, then talk to us about what to fix first.</p>
               </div>
               <div className="flex flex-wrap gap-3 shrink-0">
-                <Link href="/contact?topic=pqc" className="inline-flex min-h-[44px] items-center border border-accent px-5 text-sm font-semibold text-accent hover:bg-accent hover:text-accent-contrast">Book a PQC readiness call</Link>
-                <Link href="/insights/white-papers" className="inline-flex min-h-[44px] items-center border border-line2 px-5 text-sm font-semibold text-muted hover:border-cream hover:text-cream">Browse our white papers</Link>
+                <a href="https://yespanchi.qsecura.com/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center border border-accent bg-accent px-5 text-sm font-semibold text-accent-contrast hover:brightness-110">Check your website now →</a>
+                <Link href="/contact?topic=assessment#form" className="inline-flex min-h-[44px] items-center border border-accent px-5 text-sm font-semibold text-accent hover:bg-accent hover:text-accent-contrast">Book a PQC readiness call</Link>
               </div>
             </div>
           </div>
-        </section>
-
-        {/* Our expertise */}
-        <section id="our-expertise" aria-labelledby="expertise-h" className="scroll-mt-32 bg-surface">
-          <Watermark tone="surface">yespanchi expertise</Watermark>
-          <div className="mx-auto flex w-full max-w-wide flex-col gap-3 px-6 py-16">
-            <h2 id="expertise-h" className="text-[clamp(2rem,3vw,3rem)] font-light">Trusted. Experienced. Skilled.</h2>
-            <p className="max-w-[60ch] text-lg text-muted">People are YesPanchi’s strength. Our engineers, auditors and researchers bring deep domain knowledge and relentless curiosity to every engagement.</p>
-          </div>
-          <Voices items={voices} />
-        </section>
-
-        {/* Trusted by */}
-        <section aria-labelledby="trusted-h" className="theme-dark bg-ink py-16 text-cream">
-          <div className="mx-auto mb-10 flex w-full max-w-wide flex-col gap-3 px-6">
-            <p className="text-[13px] font-semibold uppercase tracking-[0.22em] text-bronze">Our clients</p>
-            <h2 id="trusted-h" className="text-d2 font-medium">Trusted across sectors</h2>
-            <Link href="/about#awards" className="text-sm text-accent hover:underline">Learn more about our partners ›</Link>
-          </div>
-          <ClientSectors sectors={clientSectors} />
         </section>
 
         {/* B8 Let’s get there together */}
@@ -172,10 +144,19 @@ export default async function HomePage() {
           </div>
         </section>
 
+        {/* Trusted by */}
+        <section aria-labelledby="trusted-h" className="theme-dark bg-ink py-16 text-cream">
+          <div className="mx-auto mb-10 flex w-full max-w-wide flex-col gap-3 px-6">
+            <p className="text-[13px] font-semibold uppercase tracking-[0.22em] text-bronze">Our clients</p>
+            <h2 id="trusted-h" className="text-d2 font-medium">Trusted across sectors</h2>
+          </div>
+          <ClientSectors sectors={clientSectors} />
+        </section>
+
         {/* FAQ */}
         <section id="faq" aria-labelledby="faq-h" className="scroll-mt-32 pb-16">
           <div className="mx-auto grid w-full max-w-wide gap-10 border-t border-line px-6 pt-12 lg:grid-cols-[300px_1fr]">
-            <h2 id="faq-h" className="text-xl font-normal">Answers to questions about<br /><span className="text-accent">YesPanchi</span></h2>
+            <h2 id="faq-h" className="text-xl font-normal">FAQ</h2>
             <Faq />
           </div>
           <JsonLd

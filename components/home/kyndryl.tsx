@@ -1,15 +1,14 @@
 'use client';
 
 import Image from 'next/image';
-import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { prefersReducedMotion } from '@/components/motion';
 import { Icon } from '@/components/Icon';
 
 /* ------------------------------------------------------------------
  * Home-page sections modelled on large enterprise sites: a sticky pill
- * sub-nav, a recognition accordion, a customer-story carousel and an
- * expert-voices carousel.
+ * sub-nav, a recognition accordion and a customer-story
+ * carousel.
  * ------------------------------------------------------------------ */
 
 /* Sticky pill nav that tracks the section in view. Sits under the header (reads --hdr-offset). */
@@ -127,19 +126,18 @@ export function Recognition({ items }: { items: { title: string; by: string; yea
   );
 }
 
-/* Customer stories: full-width image slides with a Highlights overlay and progress bars. */
-type Story = { sector: string; title: string; summary: string; image: string; href: string; metrics: { v: string; l: string }[] };
+/* Customer stories: full-width image slides with progress bars. Label and headline only; stories do not link anywhere. */
+type Story = { sector: string; title: string; image: string };
 const STORY_MS = 8000;
 export function Stories({ items }: { items: Story[] }) {
   const [i, setI] = useState(0);
-  const [hl, setHl] = useState(false);
   const [paused, setPaused] = useState(false);
   useEffect(() => { if (prefersReducedMotion()) setPaused(true); }, []);
   useEffect(() => {
-    if (paused || hl) return;
+    if (paused) return;
     const t = setTimeout(() => setI((n) => (n + 1) % items.length), STORY_MS);
     return () => clearTimeout(t);
-  }, [i, paused, hl, items.length]);
+  }, [i, paused, items.length]);
   const s = items[i];
   return (
     <div className="flex flex-col gap-6" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(prefersReducedMotion())}>
@@ -149,38 +147,19 @@ export function Stories({ items }: { items: Story[] }) {
         ))}
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0b1424]/90 via-[#0b1424]/55 to-transparent" />
         <div className="mx-auto w-full max-w-wide px-6">
-          {hl ? (
-            <div className="flex max-w-xl animate-[heroIn_.5s_ease-out] flex-col gap-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white">Highlights</p>
-              <dl className="grid gap-6 sm:grid-cols-3">
-                {s.metrics.map((m) => (
-                  <div key={m.l} className="border-t-2 border-white/70 pt-3">
-                    <dd className="text-4xl font-light text-white">{m.v}</dd>
-                    <dt className="mt-1 text-sm text-white/75">{m.l}</dt>
-                  </div>
-                ))}
-              </dl>
-              <button type="button" onClick={() => setHl(false)} className="min-h-[48px] self-start border border-white px-5 font-semibold text-white hover:bg-white hover:text-black">Back to story</button>
-            </div>
-          ) : (
-            <div key={i} className="flex max-w-xl animate-[heroIn_.6s_ease-out] flex-col gap-6">
-              <p className="flex w-fit flex-col gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-white">{s.sector}<span aria-hidden="true" className="h-[3px] w-full bg-[#7DB8E8]" /></p>
-              <h3 className="text-[clamp(1.9rem,3vw,2.75rem)] font-light leading-tight text-white">{s.title}</h3>
-              <div className="flex flex-wrap gap-4">
-                <button type="button" onClick={() => setHl(true)} className="min-h-[48px] border border-white px-5 font-semibold text-white transition-colors hover:bg-white hover:text-black">Highlights</button>
-                <Link href={s.href} className="inline-flex min-h-[48px] items-center border border-white px-5 font-semibold text-white transition-colors hover:bg-white hover:text-black">Read full story</Link>
-              </div>
-            </div>
-          )}
+          <div key={i} className="flex max-w-xl animate-[heroIn_.6s_ease-out] flex-col gap-6">
+            <p className="flex w-fit flex-col gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-white">{s.sector}<span aria-hidden="true" className="h-[3px] w-full bg-[#7DB8E8]" /></p>
+            <h3 className="text-[clamp(1.9rem,3vw,2.75rem)] font-light leading-tight text-white">{s.title}</h3>
+          </div>
         </div>
       </div>
       <div className="mx-auto flex w-full max-w-wide items-center gap-3 px-6" role="group" aria-label="Choose a story">
         {items.map((x, n) => (
-          <button key={x.title} type="button" onClick={() => { setI(n); setHl(false); }} aria-label={`Story ${n + 1}: ${x.title}`} aria-current={n === i} className="group flex h-8 w-24 items-center">
+          <button key={x.title} type="button" onClick={() => setI(n)} aria-label={`Story ${n + 1}: ${x.title}`} aria-current={n === i} className="group flex h-8 w-24 items-center">
             <span className="relative h-[3px] w-full overflow-hidden bg-line2">
               <span
                 key={`${i}-${paused}`}
-                className={`absolute inset-y-0 left-0 bg-accent ${n < i ? 'w-full' : n === i ? (paused || hl ? 'w-full' : 'w-0 animate-[grow_8s_linear_forwards]') : 'w-0'}`}
+                className={`absolute inset-y-0 left-0 bg-accent ${n < i ? 'w-full' : n === i ? (paused ? 'w-full' : 'w-0 animate-[grow_8s_linear_forwards]') : 'w-0'}`}
               />
             </span>
           </button>
@@ -195,43 +174,13 @@ export function Stories({ items }: { items: Story[] }) {
           <button
             key={b.d}
             type="button"
-            onClick={() => { setI((i + b.d + items.length) % items.length); setHl(false); }}
+            onClick={() => setI((i + b.d + items.length) % items.length)}
             aria-label={b.label}
             className="flex h-12 w-12 items-center justify-center rounded-full border border-line2 text-cream transition-colors hover:border-accent hover:bg-accent hover:text-accent-contrast"
           >
             <Icon name="arrow" size={18} className={b.icon} />
           </button>
         ))}
-      </div>
-    </div>
-  );
-}
-
-/* Expert voices: big portrait on the left, article on the right. */
-type Voice = { title: string; text: string; by: string; role: string; image: string; href: string };
-export function Voices({ items }: { items: Voice[] }) {
-  const [i, setI] = useState(0);
-  const v = items[i];
-  const go = (d: number) => setI((i + d + items.length) % items.length);
-  return (
-    <div className="grid bg-surface lg:grid-cols-[1.6fr_1fr]">
-      <div className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[620px]">
-        {items.map((x, n) => (
-          <Image key={x.title} src={x.image} alt="" fill sizes="(min-width:1024px) 60vw, 100vw" className={`object-cover transition-opacity duration-700 ${n === i ? 'opacity-100' : 'opacity-0'}`} />
-        ))}
-      </div>
-      <div className="relative flex flex-col gap-5 p-8 md:p-12">
-        <div className="absolute right-6 top-6 flex flex-col gap-1">
-          <button type="button" onClick={() => go(1)} aria-label="Next article" className="flex h-11 w-11 items-center justify-center bg-ink text-xl text-cream hover:text-accent">›</button>
-          <button type="button" onClick={() => go(-1)} aria-label="Previous article" className="flex h-11 w-11 items-center justify-center bg-ink text-xl text-cream hover:text-accent">‹</button>
-        </div>
-        <div key={i} className="flex animate-[heroIn_.6s_ease-out] flex-col gap-5 pr-14">
-          <h3 className="text-[1.75rem] font-light leading-snug">{v.title}</h3>
-          <p className="text-muted">{v.text}</p>
-          <p className="text-sm text-dim">Article by<br /><span className="text-cream">{v.by}</span><br />{v.role}</p>
-          <Link href={v.href} className="inline-flex min-h-[46px] items-center self-start border border-cream px-5 text-sm font-semibold text-cream transition-colors hover:border-accent hover:text-accent">Read article</Link>
-        </div>
-        <p className="mt-auto text-sm text-dim" aria-live="polite">{i + 1} / {items.length}</p>
       </div>
     </div>
   );

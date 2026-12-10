@@ -111,11 +111,8 @@ export default function ContactPage() {
           <div className="flex flex-col gap-6 rounded-2xl border border-line bg-surface p-8">
             <SectionHeading id="visit" eyebrow="Visit us" title="Come say" accent="hello." />
             <p className="flex items-start gap-3 text-lg"><Icon name="pin" size={20} className="mt-1 flex-none text-accent" />{SITE.address}</p>
-            <ul className="flex flex-col gap-3 text-sm text-muted">
-              <li className="flex gap-3"><Icon name="rail" size={16} className="mt-0.5 flex-none text-accent" />Taramani MRTS station, 6 min walk</li>
-              <li className="flex gap-3"><Icon name="pin" size={16} className="mt-0.5 flex-none text-accent" />Visitor parking at Gate 2; collect a pass at reception</li>            </ul>
             <a
-              href="https://www.google.com/maps/dir/?api=1&destination=X6RV%2B57R+Tharamani+Chennai"
+              href={SITE.mapUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-auto inline-flex min-h-[48px] items-center gap-2 self-start rounded-full bg-accent px-6 font-semibold text-accent-contrast hover:bg-accent hover:text-accent-contrast"
@@ -125,9 +122,9 @@ export default function ContactPage() {
           </div>
           <div className="relative min-h-[360px] overflow-hidden rounded-2xl border border-line">
             <iframe
-              title="Map: YesPanchi at IITMRP Block C, Tharamani, Chennai"
-              // shortcut: query embed until the official Google Maps embed code for Block C is shared; swap its src in here
-              src="https://maps.google.com/maps?q=X6RV%2B57R+Tharamani,+Chennai&z=17&output=embed"
+              title="Map: YesPanchi, C Block, IIT Madras Research Park, Tharamani, Chennai"
+              // pins the "YesPanchi Group of Companies" Google listing that the maps.app.goo.gl link opens
+              src="https://maps.google.com/maps?q=YesPanchi+Group+of+Companies,+IITM+Research+Park,+Kanagam,+Tharamani,+Chennai+600113&z=17&output=embed"
               width={600}
               height={450}
               allowFullScreen

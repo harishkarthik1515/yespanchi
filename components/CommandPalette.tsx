@@ -17,7 +17,7 @@ const INDEX: Item[] = [
   { title: 'Careers', group: 'Pages', href: '/careers', icon: 'graduation', keywords: 'jobs roles hiring internship' },
   { title: 'Contact', group: 'Pages', href: '/contact', icon: 'mail' },
   { title: 'Book a free security assessment', group: 'Actions', href: '/contact?topic=assessment', icon: 'shield', keywords: 'audit consult' },
-  { title: 'Request a product demo', group: 'Actions', href: '/contact?topic=product', icon: 'board' },
+  { title: 'Request a product demo', group: 'Actions', href: '/contact?topic=demo#form', icon: 'board' },
   ...products.map((p) => ({ title: p.name, group: 'Products', href: `/products/${p.slug}`, icon: p.icon, keywords: `${p.tag} ${p.description}` })),
   ...events.map((e) => ({ title: e.title, group: 'Events', href: `/events/${e.slug}`, icon: 'cal' as IconName, keywords: `${e.city} ${e.type}` }))
 ];

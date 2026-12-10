@@ -1,12 +1,11 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { insightTypes, journey, magazine, typeOf, type InsightType } from '@/lib/mock/insights';
+import { insightTypes, journey, typeOf, type InsightType } from '@/lib/mock/insights';
 import { getInsights } from '@/lib/cms';
 import { Button, Container, CtaBand, PageHero } from '@/components/ui';
 import {
-  ArchitectureExplorer, InsightCard, Library, Storytelling, TopicDiscovery
+  ArchitectureExplorer, InsightCard, Library, TopicDiscovery
 } from '@/components/insights/experiences';
 
 type Props = { params: { type: string } };
@@ -60,36 +59,6 @@ export default async function InsightTypePage({ params }: Props) {
       {t.slug === 'white-papers' && (
         <>
           <Experience id="all-white-papers" t={t}><Library type="white-papers" items={all} /></Experience>
-        </>
-      )}
-
-      {t.slug === 'newsletters' && (
-        <>
-          <Experience id="digital-magazine" t={t}>
-            <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr]">
-              <div className="theme-dark relative isolate flex aspect-[3/4] flex-col justify-between overflow-hidden rounded-xl bg-black p-8 shadow-2xl">
-                <Image src={magazine.cover.image} alt="" fill sizes="(min-width:1024px) 40vw, 100vw" className="-z-10 object-cover opacity-70" />
-                <div className="flex items-center justify-between text-white">
-                  <span className="text-2xl font-semibold tracking-tight">Security Briefings</span>
-                  <span className="text-xs uppercase tracking-[0.14em] text-white/70">{magazine.issue}</span>
-                </div>
-                <h3 className="max-w-[12ch] text-5xl font-light leading-[1.05] text-white">{magazine.cover.title}</h3>
-              </div>
-              <ol className="flex flex-col divide-y divide-line">
-                {magazine.features.map((f, n) => (
-                  <li key={f.title} className="grid grid-cols-[48px_1fr] gap-4 py-6">
-                    <span className="font-mono text-3xl font-light text-line3">{n + 1}</span>
-                    <div className="flex flex-col gap-1.5">
-                      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">{f.kicker}</p>
-                      <p className="text-2xl font-medium leading-snug">{f.title}</p>
-                      <p className="text-muted">{f.text}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </Experience>
-          <Experience id="storytelling" t={t} light><Storytelling /></Experience>
         </>
       )}
 

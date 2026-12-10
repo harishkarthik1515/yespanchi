@@ -16,19 +16,15 @@ export type CmsRole = Role & { id?: string; order?: number };
 export type CmsLeader = Leader & { id?: string; order?: number };
 export type GalleryItem = { id?: string; src: string; caption: string; event?: string; order?: number };
 export type Client = { id?: string; name: string; sector: string; logo: string; order?: number };
-export type SiteSettings = { announcementOn: boolean; announcementText: string; announcementLabel: string; announcementLink: string };
-
-export const defaultSettings: SiteSettings = {
-  announcementOn: true,
-  announcementText: 'QSecura PQ-SSL is live. Quantum-safe security for websites, web apps and mobile platforms.',
-  announcementLabel: 'Explore QSecura PQ-SSL',
-  announcementLink: '/products/qsecura-pq-ssl'
+export type Announcement = {
+  id?: string; badge: string; message: string; linkText?: string; link?: string;
+  newTab?: boolean; hidden?: boolean; start?: string; end?: string; order?: number;
 };
 
 /* ---------- Form definitions ---------- */
 export type FieldType = 'text' | 'url' | 'textarea' | 'markdown' | 'date' | 'number' | 'select' | 'bool' | 'image' | 'images' | 'file' | 'list';
 export type Field = { key: string; label: string; type: FieldType; options?: readonly string[]; required?: boolean; help?: string };
-export type CollectionId = 'insights' | 'talks' | 'events' | 'roles' | 'gallery' | 'clients' | 'leadership';
+export type CollectionId = 'insights' | 'talks' | 'events' | 'roles' | 'gallery' | 'clients' | 'leadership' | 'announcements';
 
 export type Section = {
   key: string;
@@ -134,6 +130,22 @@ export const sections: Section[] = [
     ]
   },
   {
+    key: 'announcements', label: 'Announcement bar', group: 'Website', collection: 'announcements', titleField: 'message',
+    subtitle: (d) => [d.hidden ? 'Hidden' : 'Shown', d.start && `from ${d.start}`, d.end && `until ${d.end}`].filter(Boolean).join(' · '),
+    sort: { field: 'order', dir: 'asc' },
+    fields: [
+      { key: 'badge', label: 'Badge text', type: 'text', required: true, help: 'A short word, for example New.' },
+      { key: 'message', label: 'Message', type: 'text', required: true },
+      { key: 'linkText', label: 'Link text', type: 'text', help: 'For example Explore QSecura PQ-SSL. Leave empty for no link.' },
+      { key: 'link', label: 'Link URL', type: 'text', help: 'A page on this site such as /products/qsecura-pq-ssl, or a full https:// address.' },
+      { key: 'newTab', label: 'Open the link in a new tab', type: 'bool' },
+      { key: 'hidden', label: 'Hide from the website', type: 'bool' },
+      { key: 'start', label: 'Show from (optional)', type: 'date' },
+      { key: 'end', label: 'Show until (optional)', type: 'date', help: 'Shown through the end of this day.' },
+      { key: 'order', label: 'Order (smaller shows first)', type: 'number' }
+    ]
+  },
+  {
     key: 'leadership', label: 'Leadership', group: 'Website', collection: 'leadership', slugFrom: 'name', titleField: 'name',
     subtitle: (d) => String(d.role ?? ''), sort: { field: 'order', dir: 'asc' },
     fields: [
@@ -156,13 +168,6 @@ export const sections: Section[] = [
       { key: 'order', label: 'Order (smaller shows first)', type: 'number' }
     ]
   }
-];
-
-export const settingsFields: Field[] = [
-  { key: 'announcementOn', label: 'Show the announcement bar', type: 'bool' },
-  { key: 'announcementText', label: 'Announcement text', type: 'text' },
-  { key: 'announcementLabel', label: 'Link label', type: 'text' },
-  { key: 'announcementLink', label: 'Link', type: 'url' }
 ];
 
 export const slugify = (s: string) =>

@@ -10,7 +10,7 @@ import { CommandPaletteProvider } from '@/components/CommandPalette';
 import { SiteEffects } from '@/components/effects';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import { SITE } from '@/lib/site';
-import { getSettings } from '@/lib/cms';
+import { getAnnouncements } from '@/lib/cms';
 
 // Content comes from the admin console; pages refresh at most every 60 s (or instantly on publish).
 export const revalidate = 60;
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: '#0F1F38', width: 'device-width', initialScale: 1 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const settings = await getSettings();
+  const announcements = await getAnnouncements();
   return (
     <html lang="en-IN" suppressHydrationWarning>
       <head>
@@ -54,7 +54,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-contrast">Skip to content</a>
         <CommandPaletteProvider>
           <SiteEffects />
-          <AnnouncementBar s={settings} />
+          <AnnouncementBar items={announcements} />
           <Header />
           <main id="main">{children}</main>
           <Footer />

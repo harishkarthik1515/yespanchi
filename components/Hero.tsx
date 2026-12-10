@@ -15,10 +15,8 @@ const SLIDES = [
     eyebrow: 'POST-QUANTUM SECURITY, AI GOVERNANCE AND DIGITAL TRUST',
     title: 'Quantum-Safe Enterprise\nStarts TODAY!!',
     text: 'YesPanchi helps banks, governments and enterprises find security gaps, stay audit-ready, and move to quantum-safe infrastructure before the threat arrives.',
-    cta: 'Talk to an expert',
-    href: '/contact?topic=expert',
-    cta2: 'Explore QSecura PQ-SSL',
-    href2: '/products/qsecura-pq-ssl'
+    cta: 'Explore QSecura PQ-SSL',
+    href: '/products/qsecura-pq-ssl'
   },
   {
     media: 'hero-ai',
@@ -26,9 +24,7 @@ const SLIDES = [
     title: 'Enterprise AI\nGoverned and Trusted !!',
     text: 'YP-RAKSHA brings AI agents, models and decisions under one trusted, auditable layer, aligned with DPDP and responsible AI expectations.',
     cta: 'See YP-RAKSHA',
-    href: '/products/yp-raksha',
-    cta2: 'Learn more',
-    href2: '/products/yp-raksha'
+    href: '/products/yp-raksha'
   }
 ];
 
@@ -52,7 +48,7 @@ export function Hero({ blog }: { blog?: { title: string; href: string } }) {
   const highlights = [
     { label: 'Blog', title: blog?.title ?? 'Read our latest blog', cta: 'Read now', href: blog?.href ?? '/insights/blogs' },
     { label: 'Launch', title: 'QSecura PQ-SSL brings quantum-safe security to websites and mobile platforms. Built on NIST post-quantum cryptography. Ready for deployment today.', cta: 'Learn more', href: '/products/qsecura-pq-ssl' },
-    { label: 'White paper', title: 'Planning a post-quantum migration for payment infrastructure. A step-by-step approach for banks, UPI providers and payment gateways.', cta: 'Read the white paper', href: '/insights/white-papers/pqc-payment-infrastructure' }
+    { label: 'White paper', title: 'Planning a post-quantum migration for payment infrastructure. A step-by-step approach for banks, UPI providers and payment gateways.', cta: 'Read the white paper', href: '/insights/white-papers' }
   ];
 
   return (
@@ -96,16 +92,6 @@ export function Hero({ blog }: { blog?: { title: string; href: string } }) {
               >
                 {s.cta}
               </Link>
-              {s.cta2 && (
-                <Link
-                  href={s.href2!}
-                  target={s.href2!.startsWith('http') ? '_blank' : undefined}
-                  rel={s.href2!.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  className="inline-flex min-h-[52px] items-center border border-white/50 px-6 font-semibold text-white/85 transition-colors hover:border-white hover:text-white"
-                >
-                  {s.cta2}
-                </Link>
-              )}
             </div>
             {i === 0 && (
               <p className="text-[13px] text-white/60 tracking-wide">Harvest now, decrypt later is already happening.</p>

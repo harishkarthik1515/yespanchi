@@ -9,6 +9,8 @@ export type InsightType = {
   title: string;
   icon: IconName;
   desc: string;
+  /** One-line description for the Collections cards. */
+  line: string;
   image: string;
   experiences: { id: string; title: string; desc: string }[];
 };
@@ -16,14 +18,14 @@ export type InsightType = {
 // Per content doc: Insights has White Papers and Blogs only. Newsletters + Case Studies kept for type compat.
 export const insightTypes: InsightType[] = [
   {
-    slug: 'white-papers', title: 'White Papers', icon: 'doc', image: '/media/white-papers.jpg',
+    slug: 'white-papers', title: 'White Papers', icon: 'doc', image: '/media/white-papers.jpg', line: 'In-depth research, free to download as PDF.',
     desc: 'In-depth research on post-quantum security, AI governance and payment infrastructure. Free to download as PDF.',
     experiences: [
       { id: 'all-white-papers', title: 'All white papers', desc: 'Every white paper in one place. Search, or filter by topic and year.' }
     ]
   },
   {
-    slug: 'blogs', title: 'Blogs', icon: 'list', image: '/media/analyst.jpg',
+    slug: 'blogs', title: 'Blogs', icon: 'list', image: '/media/analyst.jpg', line: 'Plain-language posts from our engineers and researchers.',
     desc: 'Practical, plain-language posts from our engineers, auditors and researchers.',
     experiences: [
       { id: 'all-blogs', title: 'All blogs', desc: 'Every post in one place. Filter by the topics you care about.' }
@@ -31,15 +33,12 @@ export const insightTypes: InsightType[] = [
   },
   // kept for routing/type compat:not shown in Insights nav
   {
-    slug: 'newsletters', title: 'Newsletters', icon: 'mail', image: '/media/viz-lines.jpg',
-    desc: 'Security Briefings, our monthly digital magazine on threats, regulation and product news.',
-    experiences: [
-      { id: 'digital-magazine', title: 'Digital Magazine', desc: 'Each issue laid out like a magazine.' },
-      { id: 'storytelling', title: 'Storytelling', desc: 'The months big story, told in chapters.' }
-    ]
+    slug: 'newsletters', title: 'Newsletters', icon: 'mail', image: '/media/viz-lines.jpg', line: 'Security Briefings, our monthly round-up.',
+    desc: 'Security Briefings, our monthly briefing on threats, regulation and product news.',
+    experiences: []
   },
   {
-    slug: 'case-studies', title: 'Case Studies', icon: 'target', image: '/media/team-meeting.jpg',
+    slug: 'case-studies', title: 'Case Studies', icon: 'target', image: '/media/team-meeting.jpg', line: 'Client stories, from problem to results.',
     desc: 'Client stories from banking, government and manufacturing, the problem, the build and the results.',
     experiences: [
       { id: 'solution-journey', title: 'Solution Journey', desc: 'Follow an engagement from first call to results.' },
@@ -116,27 +115,6 @@ export const insightItems: InsightItem[] = ([
 export const typeOf = (slug: string) => insightTypes.find((t) => t.slug === slug)!;
 
 /* ---------- Experience content (SAMPLE) ---------- */
-
-export const magazine = {
-  issue: 'Issue 12 · November 2026',
-  cover: { title: 'The quantum clock is ticking', image: '/media/hero-quantum.jpg' },
-  features: [
-    { kicker: 'Threat round-up', title: 'Harvest now, decrypt later goes mainstream', text: 'Why attackers are stockpiling encrypted traffic, and which data is worth protecting first.' },
-    { kicker: 'Regulation', title: 'CERT-In’s six-hour window, one year on', text: 'What incident reporting looks like in practice and how to stay inside the window.' },
-    { kicker: 'Product news', title: 'YP-RAKSHA adds MCP connectors', text: 'Bring compatible AI tools into your governed enterprise workspace.' },
-    { kicker: 'Events', title: 'Quantum-Safe India Summit, 4 December', text: 'Leaders from banking and government on preparing for post-quantum security.' }
-  ]
-};
-
-export const story = {
-  title: 'Anatomy of a UPI fraud, and how it was stopped',
-  chapters: [
-    { title: '02:14 · The first signal', text: 'A spike of small collect requests from newly registered handles hits a co-operative bank’s gateway.', image: '/media/hero-defence.jpg' },
-    { title: '02:31 · Pattern found', text: 'Behavioural rules link 38 handles to the same device fingerprints. The SOC escalates.', image: '/media/analyst.jpg' },
-    { title: '03:05 · Contained', text: 'Handles are frozen and the gateway tightens velocity limits. Customer loss: zero.', image: '/media/data-transfer.jpg' },
-    { title: 'Next day · Lessons', text: 'The bank adds device binding and runs a targeted awareness drive in Tamil and English.', image: '/media/team-meeting.jpg' }
-  ]
-};
 
 
 /* Solution Journey: one engagement, step by step. */

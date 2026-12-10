@@ -9,7 +9,9 @@ export const SITE = {
   locality: 'Chennai',
   region: 'Tamil Nadu',
   country: 'IN',
-  address: 'IITMRP – Block C, X6RV+57R, Kanagam, Tharamani, Chennai',
+  address: 'C-504, 5th Floor, C Block, IIT Madras Research Park, Kanagam, Tharamani, Chennai',
+  /** Google Maps listing for the office (Get directions / Open in Maps). */
+  mapUrl: 'https://maps.app.goo.gl/9gY92jqcYrxFSVM86',
   email: 'hello@yespanchi.com',
   phone: '+91 98401 02079',
   whatsapp: '919840102079',

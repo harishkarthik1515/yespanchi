@@ -30,11 +30,13 @@ export type Product = {
   pillars: { title: string; subtitle?: string; items: Item[] };
   features: Item[];
   value: Item[];
-  comparison?: { subtitle: string; headers: [string, string, string]; rows: [string, string, string][] };
+  /** title defaults to "Why Choose {name}?" */
+  comparison?: { title?: string; subtitle?: string; headers: [string, string, string]; rows: [string, string, string][] };
   roadmap?: { title: string; subtitle?: string; items: { label: string; text: string; now?: boolean }[]; note?: Item };
-  useCases: Item[];
+  useCases?: Item[];
   scenarios?: Item[];
-  tech: { label: string; text: string };
+  tech?: { label: string; text: string };
+  faqs: { q: string; a: string }[];
 };
 
 export const products: Product[] = [
@@ -42,74 +44,65 @@ export const products: Product[] = [
     slug: 'yp-prakaar',
     name: 'YP-PRAKAAR',
     tag: 'Post-Quantum Security',
-    short: 'Quantum-Secure Payment Gateway & Post-Quantum Cryptography (PQC)',
+    short: 'Quantum-Safe Payment Security Platform',
     description:
-      'Quantum-secure payment layer and cryptographic agility engine utilizing post-quantum cryptography (PQC) to shield financial transactions, payment gateways, and enterprise ledgers against quantum decryption threats today and in the quantum era.',
+      'A security and intelligence layer that adds standards-based post-quantum cryptography to existing payment infrastructure through APIs, with cryptographic agility built in. It protects financial transactions, payment gateways and enterprise payment workflows against quantum decryption threats, without rebuilding the systems you already run.',
     icon: 'shield',
     image: '/media/M1-yp-prakaar.webp',
-    tags: ['NIST FIPS 204 (ML-DSA-65)', 'NIST FIPS 203 (ML-KEM)', 'Module Learning With Errors (MLWE)', 'C++ / Rust Cryptographic Core'],
+    tags: ['NIST FIPS 203 (ML-KEM)', 'NIST FIPS 204 (ML-DSA)', 'Module-lattice cryptography', 'C++ / Rust cryptographic core', 'OpenSSL PQC engine'],
     overview: [
-      'YP-PRAKAAR is the quantum-secure payment gateway wrapper and cryptographic agility engine engineered to protect enterprise payment channels, digital banking, and financial transactions. Operating on lattice-based mathematics (Module Learning With Errors), YP-PRAKAAR replaces vulnerable RSA-2048 and ECDSA-256 signatures with NIST-standardized FIPS 204 (ML-DSA-65) post-quantum signatures.'
+      'YP-PRAKAAR is an API-first middleware platform for BFSI payment infrastructure. It introduces quantum-resistant key establishment (ML-KEM) and digital signatures (ML-DSA-65) alongside your existing cryptography, so institutions can migrate in stages and retire vulnerable mechanisms as their ecosystem becomes ready. Financial institutions should not have to rebuild their payment infrastructure to become quantum safe.'
     ],
     highlight: {
-      title: 'The $7.4 Trillion Quantum Threat',
-      body: 'Quantum computers utilizing Shor’s Algorithm can break RSA-2048 in under 8 hours and ECDSA-256 in under 1 hour. Adversaries actively conduct "Harvest Now, Decrypt Later" (HNDL) attacks—recording encrypted financial transactions today to decrypt them once quantum hardware reaches scale.'
+      title: 'The Threat',
+      body: 'A cryptographically relevant quantum computer is expected to break widely used public-key algorithms such as RSA and ECC. Adversaries can already capture encrypted data today and hold it for decryption later ("harvest now, decrypt later"). Financial data that must stay confidential for years is already exposed to this risk.'
     },
     pillars: {
-      title: 'Operating Layer Pillars',
-      subtitle: 'Connect · Control · Govern · Recover',
+      title: 'Core Capabilities',
       items: [
-        { title: 'Key Manager', text: 'FIPS 204 ML-DSA-65 key generation, 90-day TTL, and zero-downtime rotation with automatic deactivation' },
-        { title: 'Payload Signer', text: 'Constructs canonical JSON payloads and applies ML-DSA sign(sk, msg) for unforgeable transaction integrity' },
-        { title: 'Signature Verifier', text: 'Validates 3,309-byte post-quantum signatures before gateway dispatch, instantly dropping tampered transactions' },
-        { title: 'Immutable Audit Trail', text: 'Cryptographically stamps every transaction (amount, txn_id, key_id, sig_hex, quantum_signed: true)' }
+        { title: 'Key Manager', text: 'Generates ML-DSA-65 keys with a 90-day lifetime. Rotation is zero-downtime, with an overlap window and automatic deactivation of retired keys.' },
+        { title: 'Payload Signer', text: 'Converts each transaction to a canonical form and signs it with ML-DSA. The signature binds the transaction ID, merchant, amount, currency, timestamp, routing information and encrypted payload.' },
+        { title: 'Signature Verifier', text: 'Validates the 3,309-byte post-quantum signature before gateway dispatch and rejects any transaction whose protected fields were modified.' },
+        { title: 'Tamper-Evident Audit Trail', text: 'Records a cryptographic reference for each transaction (transaction ID, key reference, signature, quantum-signed status) in a permissioned, tamper-evident trust layer.' }
       ]
     },
     features: [
-      { title: 'NIST FIPS 204 (ML-DSA-65) Post-Quantum Digital Signatures', text: 'Lattice-based Module Learning With Errors math' },
-      { title: 'NIST FIPS 203 (ML-KEM) Quantum-Resistant Key Exchange', text: 'Resistant against Shor’s Algorithm attacks' },
-      { title: 'Transparent Payment Gateway Wrapper', text: 'Seamless drop-in integration over Stripe, Razorpay, PayPal & Square' },
-      { title: 'Zero-Downtime Key Manager & Rotation Engine', text: 'Automated FIPS 204 key generation, 90-day TTL & overlap window' },
-      { title: 'Immutable Cryptographic Audit Stamping', text: 'Generates 3,309-byte signed payload stamps for 100% ledger integrity' },
-      { title: 'Regulatory Compliance Readiness', text: 'PCI-DSS 4.x PQC, NIST SP 800-208, EU NIS2 & CBDC integration roadmap' }
+      { title: 'Post-quantum key establishment (ML-KEM, FIPS 203) and digital signatures (ML-DSA, FIPS 204)' },
+      { title: 'Hybrid architecture: classical and post-quantum mechanisms combined through key derivation, for incremental migration and compatibility with legacy systems' },
+      { title: 'Transaction-level encryption with AES-256-GCM, plus separate signing for integrity and authenticity' },
+      { title: 'API-first integration with no rewrite of business logic, including wrappers for Stripe, Razorpay, PayPal and Square' },
+      { title: 'Cryptographic agility: change algorithms, parameters, certificates and policies without redesigning the payment system' },
+      { title: 'Governed AI orchestration for risk assessment, fraud signal correlation, AML and sanctions evaluation, and anomaly detection' },
+      { title: 'Mobile payment security with device binding, app integrity validation and step-up authentication' },
+      { title: 'Deployment on cloud, private cloud, on-premises or hybrid infrastructure' }
     ],
     value: [
-      { title: 'Shields $7.4 Trillion in daily payment volume from immediate Harvest Now, Decrypt Later attacks' },
-      { title: 'Transparent drop-in wrapper over existing gateways (Stripe, Razorpay, PayPal, Square) with zero API rewrite' },
-      { title: 'Pre-built compliance readiness for PCI-DSS 4.x PQC guidance, NIST SP 800-208 & EU NIS2 mandates' },
-      { title: 'Continuous operational security with automated background zero-downtime key rotation' }
+      { title: 'Lets you introduce post-quantum protection now, alongside existing infrastructure' },
+      { title: 'Reduces migration risk by letting you test hybrid operation before full cutover' },
+      { title: 'Lowers redesign cost and extends the life of your infrastructure' },
+      { title: 'Uses NIST-standardized algorithms, giving a standards-based base for interoperability and security validation' },
+      { title: 'Provides compliance and forensic evidence through a tamper-evident audit layer' }
     ],
     comparison: {
-      subtitle: 'See how we compare to conventional solutions',
-      headers: ['Criteria', 'Classical Encryption (TLS / SWIFT / VISA)', 'YP-PRAKAAR Post-Quantum Gateway'],
+      title: 'Why YP-PRAKAAR?',
+      headers: ['Criteria', 'Classical-only security', 'YP-PRAKAAR'],
       rows: [
-        ['Key Exchange Algorithm', 'RSA-2048 (Integer Factoring)', 'ML-KEM / FIPS 203 (Module LWE)'],
-        ['Digital Signature Algorithm', 'ECDSA-256 (Discrete Log)', 'ML-DSA-65 / FIPS 204 (Module LWE)'],
-        ['Harvest Now, Decrypt Later', 'Vulnerable to retrospective payload decryption', 'Immune: Payloads signed with 3,309-byte lattice signatures'],
-        ['Key Lifecycle Management', 'Manual or static SSL/TLS rotation', 'Automated zero-downtime key rotation with 90-day TTL'],
-        ['Compliance Mandates', 'Fails upcoming PCI-DSS 4.x PQC rules', 'Compliant with NIST SP 800-208, EU NIS2 & CBDC ready']
+        ['Key establishment', 'Relies on classical public-key mechanisms vulnerable to future quantum attacks', 'Hybrid classical + ML-KEM (FIPS 203)'],
+        ['Digital signatures', 'RSA / ECDSA', 'ML-DSA-65 (FIPS 204)'],
+        ['Long-lived data exposure', 'Captured traffic may be decryptable later', 'Encrypted with keys established using ML-KEM, which limits exposure to harvest-now-decrypt-later'],
+        ['Transaction integrity', 'Depends on classical signatures', 'Signed with ML-DSA across protected fields'],
+        ['Key lifecycle', 'Often manual or static rotation', 'Automated zero-downtime rotation, 90-day lifetime'],
+        ['Algorithm change', 'Often requires redesign', 'Cryptographic agility: introduce, test, validate, expand, rotate, retire'],
+        ['Migration', 'Infrastructure replacement', 'Incremental, through an API layer']
       ]
     },
-    roadmap: {
-      title: 'Industry Roadmap',
-      items: [
-        { label: '2024', text: 'NIST officially publishes FIPS 204 (ML-DSA) standard for post-quantum digital signatures.' },
-        { label: '2026 (NOW)', text: 'PCI-DSS 4.x guidance on Post-Quantum Cryptography expected, driving mandatory updates.', now: true },
-        { label: '2029', text: 'Early quantum threat window opens based on IBM, Google & NIST industry estimates.' },
-        { label: '2035', text: 'Full cryptographic harvest risk materializes, compromising all legacy RSA & ECDSA secure communications.' }
-      ]
-    },
-    useCases: [
-      { title: 'Digital Payment Gateways & FinTech Platforms (Stripe, Razorpay, PayPal, Square)' },
-      { title: 'Banking, SWIFT & Cross-Border Payment Channels' },
-      { title: 'Central Bank Digital Currencies (CBDC) & Enterprise Blockchain Ledgers' },
-      { title: 'E-Commerce & High-Value Merchant Checkout Portals' },
-      { title: 'Financial Services & Treasury Transaction Authorization Engines' }
-    ],
-    tech: {
-      label: 'Technologies Utilized',
-      text: 'NIST FIPS 204 (ML-DSA-65) · NIST FIPS 203 (ML-KEM) · Module Learning With Errors (MLWE) · C++ / Rust Cryptographic Core · Stripe / Razorpay / PayPal API Wrappers · OpenSSL PQC Engine'
-    }
+    faqs: [
+      { q: 'What is YP-PRAKAAR?', a: 'YP-PRAKAAR is a quantum-safe payment security platform from YesPanchi Tech Services. It adds NIST-standardized post-quantum cryptography to existing banking and payment systems through APIs. Banks, payment gateways and fintechs can protect transactions against future quantum attacks without replacing their current infrastructure.' },
+      { q: 'What is "harvest now, decrypt later," and why does it matter for payments?', a: '"Harvest now, decrypt later" is an attack where adversaries capture encrypted data today and store it until a quantum computer can break it. Payment data often stays sensitive for years, so information protected with today’s RSA or ECC encryption may be exposed later. Migration needs to start before quantum computers arrive.' },
+      { q: 'Does YP-PRAKAAR protect mobile payments?', a: 'Yes. YP-PRAKAAR extends security to the mobile endpoint with device identity binding, app integrity validation, secure sessions, risk-based step-up authentication, and detection of session hijacking and credential misuse. A quantum-safe backend is not enough if the device starting the transaction is compromised.' },
+      { q: 'What is cryptographic agility, and why does it matter?', a: 'Cryptographic agility is the ability to change algorithms, key parameters, certificates and policies without redesigning your payment system. Standards and threats will keep evolving, so YP-PRAKAAR separates cryptography from business logic. Institutions can introduce, test, validate, expand, rotate and retire mechanisms with less disruption and lower redesign cost.' },
+      { q: 'Do we need to replace our payment gateway or core banking system to use YP-PRAKAAR?', a: 'No. YP-PRAKAAR works as a security layer around existing payment workflows and does not replace gateways or banking systems. Existing applications adopt quantum-safe security through APIs, without rewriting their business logic.' }
+    ]
   },
   {
     slug: 'yp-raksha',
@@ -127,35 +120,34 @@ export const products: Product[] = [
     ],
     highlight: {
       title: 'The problem',
-      body: 'Enterprises are adopting AI in silos. Employees paste data into public AI tools, applications call models with unmanaged keys, and agents reach internal tools with broad authority. Three paths (browser, application and agent) run with no shared identity, policy or log. IBM’s Cost of a Data Breach Report 2025 found that 20% of organisations reported a breach tied to shadow AI, adding about $670,000 to the average breach cost where shadow AI was high.'
+      body: 'Enterprises are adopting AI in silos. Employees paste data into public AI tools, applications call models with unmanaged keys, and agents reach internal tools with broad authority. Three paths (browser, application and agent) run with no shared identity, policy or log. IBM’s Cost of a Data Breach Report 2025 found that 20% of organisations reported a breach tied to shadow AI, and that high shadow AI added about $670,000 to the average breach cost.'
     },
     pillars: {
       title: 'Five Components, One Platform',
-      subtitle: 'Connect · Control · Govern · Recover',
       items: [
-        { title: 'Enterprise AI Gateway', text: 'OpenAI-compatible access to configured model providers, with Virtual Keys, budgets, routing, caching and guardrails' },
-        { title: 'Browser AI Guard', text: 'Screens prompts, pasted text and files sent to monitored AI websites (ChatGPT, Claude, Gemini, Copilot, Perplexity, DeepSeek and more) from enrolled laptops' },
-        { title: 'MCP Gateway', text: 'Catalog of approved tool servers, Tool Groups and per-user OAuth for model and agent tool use' },
-        { title: 'Prompt and Skills Repositories', text: 'Managed, versioned prompts and reusable instructions for employees' },
-        { title: 'Governance and Observability', text: 'Roles, audit logs, LLM, MCP and Prompt logs, dashboards and alert channels' }
+        { title: 'Enterprise AI Gateway', text: 'OpenAI-compatible access to configured model providers, with Virtual Keys, budgets, routing, caching and guardrails.' },
+        { title: 'Browser AI Guard', text: 'Screens prompts, pasted text and files sent to monitored AI websites (ChatGPT, Claude, Gemini, Copilot, Perplexity, DeepSeek and more) from enrolled Windows and macOS laptops.' },
+        { title: 'MCP Gateway', text: 'Catalog of approved tool servers, Tool Groups and per-user OAuth for model and agent tool use.' },
+        { title: 'Prompt and Skills Repositories', text: 'Managed, versioned prompts and reusable instructions for employees.' },
+        { title: 'Governance and Observability', text: 'Roles, audit logs, LLM, MCP and Prompt logs, dashboards and alert channels.' }
       ]
     },
     features: [
-      { title: 'Centrally held provider keys; applications use Virtual Keys with expiry and IP allow-lists' },
-      { title: 'Guard Rules (regex, keywords, AI Bot, file scan) with four actions: Allow, Warn, Redact or Block' },
-      { title: 'Four-stage file inspection covering PDF, Word, Excel, PowerPoint, source code, images (OCR) and archives' },
-      { title: 'Browser controls: corporate-account enforcement, and blocking of paste, drag-and-drop, file upload and screenshots on selected AI sites' },
-      { title: 'Gateway guardrails on both input and output, including streamed responses' },
-      { title: 'Smart routing with fallbacks, circuit breaker and caching for resilience and lower cost' },
-      { title: 'Budgets and rate limits by provider, model, team and user, checked on every request' },
-      { title: 'Separate, searchable Audit, LLM, MCP and Prompt logs, with risk scores, dashboards and exportable compliance packs' }
+      { title: 'Centrally held provider keys; applications use Virtual Keys with expiry and optional IP allow-lists.' },
+      { title: 'Guard Rules (regex, keywords, AI Bot, file scan) with four actions: Block, Warn, Redact or Audit.' },
+      { title: 'Four-stage file inspection covering PDF, Word, Excel, PowerPoint, source code, archives, and images (OCR where an OCR model is available).' },
+      { title: 'Browser controls: corporate-account enforcement, and blocking of paste, drag-and-drop, file upload and screenshots on selected AI sites.' },
+      { title: 'Gateway guardrails on both input and output, including streamed responses.' },
+      { title: 'Smart routing with fallbacks, circuit breaker and caching for resilience and lower cost.' },
+      { title: 'Budgets and rate limits by provider, model, Virtual Key, team and user, checked on every request.' },
+      { title: 'Separate, searchable Audit, LLM, MCP and Prompt logs, with risk scores, dashboards and exportable compliance packs.' }
     ],
     value: [
-      { title: 'One control layer for all three AI paths: browser, application API and AI agents' },
-      { title: 'Moves keys, spend, tool access and evidence from ad hoc to centrally controlled' },
-      { title: 'Rules are tuned on real traffic (Warn and Audit first) before they block anyone' },
-      { title: 'Gives security teams records, not assertions, when auditors ask who sent what to which model' },
-      { title: 'Supports DPDP Act, GDPR, EU AI Act, ISO/IEC 42001 and NIST AI RMF programmes with controls and evidence (support, not certification)' }
+      { title: 'One control layer for all three AI paths: browser, application API and AI agents.' },
+      { title: 'Moves keys, spend, tool access and evidence from ad hoc to centrally controlled.' },
+      { title: 'Rules are tuned on real traffic (Warn and Audit first) before they block anyone.' },
+      { title: 'Gives security teams records, not assertions, when auditors ask who sent what to which model.' },
+      { title: 'Supports DPDP Act, GDPR, EU AI Act, ISO/IEC 42001 and NIST AI RMF programmes with controls and evidence (support, not certification).' }
     ],
     comparison: {
       subtitle: 'Traditional AI setup vs. YP-RAKSHA',
@@ -178,15 +170,16 @@ export const products: Product[] = [
         { label: 'Phase 4 – Extend', text: 'Add MCP tools, budgets by team and reporting to management.' }
       ],
       // In-development features live only here, never in the feature list.
-      note: { title: 'On our roadmap (In development)', text: 'Runtime governance that checks each agent action at execution time; self-healing agent recovery that detects a failed agent and deploys a replacement with the same permissions; autonomy tiers with human approval for critical actions.' }
+      note: { title: 'In development', text: 'Runtime governance that checks each agent action against current policy at execution time. Self-healing agent recovery that detects a failed agent and moves its interrupted work to a compatible, healthy and permitted agent, with the governance check applied before work resumes, so a replacement never gains permissions the original lacked. Recovery runs through a controlled, audited workflow open to human review. Autonomy tiers, with human approval for critical actions.' }
     },
     useCases: [
-      { title: 'Banking and financial services', text: 'Block card data, account and ID numbers in prompts; budgeted API access for internal tools' },
-      { title: 'FinTech', text: 'Rules for credentials, OTPs and payment PINs; key-level spend caps' },
-      { title: 'Insurance', text: 'Redact personal and health declaration fields; log model use by team' },
-      { title: 'Healthcare', text: 'Block uploads of clinical files to public AI tools; approved prompts only' },
-      { title: 'Technology and R&D', text: 'Protect source code, API keys and design documents; block personal AI accounts' },
-      { title: 'Manufacturing and automobile', text: 'Protect designs, process parameters and supplier pricing; approved models and tools per plant or team' }
+      { title: 'Banking and financial services', text: 'Block card data, account and ID numbers in prompts; budgeted API access for internal tools.' },
+      { title: 'FinTech', text: 'Rules for credentials, OTPs and payment PINs; key-level spend caps.' },
+      { title: 'Insurance', text: 'Redact personal and health declaration fields; log model use by team.' },
+      { title: 'Healthcare', text: 'Block uploads of clinical files to public AI tools; approved prompts only.' },
+      { title: 'Technology and R&D', text: 'Protect source code, API keys and design documents; block personal AI accounts.' },
+      { title: 'Automobile', text: 'Protect vehicle designs, component drawings and supplier pricing; rules for part numbers and project codenames; budgets and access per engineering team.' },
+      { title: 'Manufacturing', text: 'Protect process parameters, quality records and customer specifications; approved models and tools per plant.' }
     ],
     scenarios: [
       { title: 'Stopping a leak', text: 'A user pastes a customer list into a public chat. Browser AI Guard recognises the pattern, applies the rule and records it with a risk score.' },
@@ -196,61 +189,74 @@ export const products: Product[] = [
     tech: {
       label: 'Standards and technologies',
       text: 'OpenAI-compatible API · Model Context Protocol (MCP) · OAuth (PKCE) · OWASP Top 10 for LLM Applications 2025 · NIST AI RMF · ISO/IEC 42001 · Docker and Kubernetes deployment'
-    }
+    },
+    faqs: [
+      { q: 'What is YP-RAKSHA?', a: 'YP-RAKSHA is an enterprise AI gateway and governance platform from YesPanchi Tech Services. It puts employees, applications and AI agents under one control layer, with identity, policy, inline data protection, spend limits and audit logging managed from a single console and one OpenAI-compatible API.' },
+      { q: 'Which AI websites does YP-RAKSHA monitor?', a: 'YP-RAKSHA monitors public AI sites including ChatGPT, Claude, Gemini, Copilot, Perplexity and DeepSeek, among others. It runs on enrolled Windows and macOS laptops through a desktop agent and browser extension. Coverage applies to monitored sites and enrolled devices only.' },
+      { q: 'What actions can YP-RAKSHA take when it detects sensitive data?', a: 'YP-RAKSHA Guard Rules support four actions: Block, Warn, Redact and Audit. Block stops the submission, Warn alerts the user, Redact removes the sensitive value before sending, and Audit records the event without interrupting the user. Rules can use regex, keywords, AI Bot detection or file scanning.' },
+      { q: 'What types of files can YP-RAKSHA inspect?', a: 'YP-RAKSHA inspects PDF, Word, Excel and PowerPoint files, source code, images and archives through a four-stage file inspection process. Image text is read with OCR where an OCR model is available. Browser controls can also block file uploads, paste, drag-and-drop and screenshots on selected AI sites.' },
+      { q: 'Does YP-RAKSHA help with compliance?', a: 'Yes. YP-RAKSHA supports programmes aligned to the DPDP Act, GDPR, the EU AI Act, ISO/IEC 42001 and the NIST AI RMF by providing controls and evidence such as logs and exportable packs. It supports compliance work but does not certify an organization as compliant.' }
+    ]
   },
   {
     slug: 'qsecura-pq-ssl',
     name: 'QSecura PQ-SSL',
     tag: 'Post-Quantum Security',
-    short: 'Quantum-safe security for websites, web apps and mobile platforms',
+    short: 'Post-quantum security for your web traffic, inside your own trust boundary.',
     description:
-      'QSecura PQ-SSL protects your connections with post-quantum cryptography built on NIST standards, so data sent today stays private tomorrow.',
+      'QSecura adds NIST-standard post-quantum cryptography alongside the classical protection your systems already use, so data sent today stays protected once quantum computers arrive.',
     icon: 'shield',
     image: '/media/M1-qsecura.webp',
     logo: '/qsecura-shield.png',
     website: 'https://qsecura.com',
-    // SAMPLE: detail copy below is drafted from the product summary; confirm with the QSecura team before launch.
-    tags: ['NIST post-quantum cryptography (ML-KEM, ML-DSA)', 'Hybrid classical + post-quantum TLS', 'Quantum-safe certificates', 'Web, API and mobile app support'],
+    tags: ['Built on NIST FIPS 203 (ML-KEM) key agreement', 'Hybrid classical + post-quantum TLS 1.3', 'Runs on your own servers, operated by your team', 'Your certificate, CA and PKI stay as they are'],
     overview: [
-      'QSecura PQ-SSL brings post-quantum cryptography to the connections your customers use every day: websites, web apps, APIs and mobile apps.',
-      'It pairs today’s trusted encryption with NIST-standard post-quantum algorithms, so traffic stays protected against current attackers and against the quantum computers of tomorrow.'
+      'QSecura PQ-SSL brings post-quantum key agreement to the web servers you already run. It adds one layer to your existing stack. Your web servers, applications, network design, certificate and classical encryption all stay as they are.'
     ],
     highlight: {
-      title: 'Data stolen today can be decrypted tomorrow.',
-      body: 'Attackers are already recording encrypted traffic to break later with quantum computers ("harvest now, decrypt later"). Anything with a long shelf life, such as financial, health, identity or government data, is at risk now, not in ten years.'
+      title: 'Data recorded today can be read later',
+      body: 'Attackers can record encrypted traffic now and decrypt it once a cryptographically relevant quantum computer exists ("harvest now, decrypt later"). Data that must stay confidential for years, such as account histories, health records, identity data and contracts, needs post-quantum protection now.'
     },
     pillars: {
       title: 'How it works',
       items: [
-        { title: 'Quantum-safe key exchange', text: 'Session keys are agreed with NIST post-quantum algorithms, so recorded traffic cannot be decrypted later.' },
-        { title: 'Hybrid by design', text: 'Classical and post-quantum cryptography run together, keeping compatibility with today’s browsers and devices.' },
-        { title: 'Quantum-safe certificates', text: 'Certificates and signatures built to resist quantum attacks, for websites and APIs.' },
-        { title: 'Simple deployment', text: 'Rolls out across websites, web apps and mobile platforms without rebuilding your applications.' }
+        { title: 'Hybrid key agreement', text: 'ML-KEM (FIPS 203) runs next to the classical exchange and both feed one key, so the session stays protected against a quantum computer.' },
+        { title: 'Only key agreement changes', text: 'Identity stays as it is, with the same certificate. AES encryption stays as it is. Key agreement is the step that harvest-now attacks target.' },
+        { title: 'Inside your trust boundary', text: 'The QSecura gateway runs on your own server, so your traffic is decrypted on hardware you control and no external service sits in your traffic path.' },
+        { title: 'Incremental rollout', text: 'Add it to your web servers one at a time, without rebuilding your applications or replacing your PKI.' }
       ]
     },
     features: [
-      { title: 'NIST-standard algorithms', text: 'Built on the post-quantum standards published by NIST.' },
-      { title: 'Websites and web apps', text: 'Quantum-safe HTTPS for public sites and customer portals.' },
-      { title: 'Mobile platforms', text: 'Protects the traffic between mobile apps and your back end.' },
-      { title: 'APIs and integrations', text: 'Secures service-to-service and partner API connections.' },
-      { title: 'Crypto agility', text: 'Swap algorithms as standards evolve without re-engineering.' },
-      { title: 'Expert support', text: 'Guidance from the YesPanchi post-quantum team through rollout.' }
+      { title: 'NIST-standard cryptography', text: 'Built on FIPS 203 (ML-KEM) and the IETF specification for hybrid key agreement in TLS 1.3.' },
+      { title: 'Two ways to run it', text: 'A standalone gateway with no agent and no outbound connection, or a portal-based deployment where a small agent checks in periodically with the YesPanchi control plane and carries none of your traffic.' },
+      { title: 'Keep your certificate and PKI', text: 'Your website keeps the certificate it uses today, from Let’s Encrypt or one you upload. YesPanchi does not issue it.' },
+      { title: 'Coverage across your servers', text: 'Protects the edge, the origin and internal services on every server where you run it.' },
+      { title: 'Updates as standards change', text: 'In portal mode, your team chooses the key-agreement method and the agent puts it in place with no downtime for your web servers. A standalone gateway changes when your team installs an update.' },
+      { title: 'Assessment and roadmap', text: 'The YesPanchi team maps the TLS settings on every endpoint and builds a migration roadmap with you, longest-lived data first.' }
     ],
     value: [
-      { title: 'Protect long-lived data', text: 'Keep customer and business data confidential for years, not just today.' },
-      { title: 'Get ahead of regulation', text: 'Prepare for post-quantum requirements from regulators and auditors early.' },
-      { title: 'Keep customer trust', text: 'Show customers their data is protected with next-generation security.' },
-      { title: 'Low-friction rollout', text: 'Adopt quantum-safe security without disrupting existing systems.' }
+      { title: 'Protect long-lived data', text: 'Keep sensitive data confidential for years, not just today.' },
+      { title: 'Know what is exposed', text: 'The assessment lists every endpoint, its TLS settings and the data it carries, so you know what to fix first.' },
+      { title: 'Stay in control', text: 'Your team operates it on servers you own and patch.' },
+      { title: 'Low-friction rollout', text: 'Pilot on a few connections, check performance on your own traffic, then migrate the rest.' },
+      { title: 'Small, published cost', text: 'Published third-party measurements from a large cloud provider show about 80–150 µs more compute and about 1,600 bytes more data per new connection. These are not QSecura’s own measurements, and we recommend measuring on your own traffic during the pilot.' }
     ],
     useCases: [
-      { title: 'Banking & Payments', text: 'Quantum-safe connections for internet banking, UPI and payment gateways.' },
-      { title: 'Government & Public Sector', text: 'Protect citizen portals and the long-lived records behind them.' },
-      { title: 'Healthcare', text: 'Keep patient data private across portals and mobile apps.' },
-      { title: 'E-commerce', text: 'Secure checkout and customer accounts against future decryption.' },
-      { title: 'Enterprise IT', text: 'Protect internal apps, APIs and partner integrations.' },
-      { title: 'Telecom & SaaS', text: 'Quantum-safe transport for high-volume customer traffic.' }
+      { title: 'Banking', text: 'Account histories, statements and net-banking sessions.' },
+      { title: 'Payments and fintech', text: 'Card and payment data moving between partners.' },
+      { title: 'Insurance', text: 'Policy, claims and underwriting files.' },
+      { title: 'Government', text: 'Citizen records and identity data.' },
+      { title: 'Healthcare', text: 'Patient records, lab results and prescriptions.' },
+      { title: 'Enterprise SaaS and APIs', text: 'Customer data behind portals and partner APIs.' }
     ],
-    tech: { label: 'Technology stack', text: 'NIST post-quantum cryptography (ML-KEM, ML-DSA) · Hybrid TLS · Quantum-safe certificates · Web, API and mobile support' }
+    tech: { label: 'Technology', text: 'NIST FIPS 203 (ML-KEM) · Hybrid post-quantum TLS 1.3 · Standalone or portal-based deployment' },
+    faqs: [
+      { q: 'What is QSecura PQ-SSL?', a: 'QSecura PQ-SSL is a post-quantum security product from YesPanchi that protects web traffic against future quantum computers. It adds NIST-standard post-quantum key agreement (ML-KEM) alongside the classical encryption your servers already use. It runs on your own servers, inside your own trust boundary.' },
+      { q: 'What is hybrid post-quantum TLS?', a: 'Hybrid post-quantum TLS runs a classical key exchange and a post-quantum key exchange together, and both feed one shared secret. With QSecura PQ-SSL, ML-KEM runs next to the classical elliptic-curve exchange, so the session stays protected against a quantum computer. The approach follows the IETF specification for hybrid key agreement in TLS 1.3.' },
+      { q: 'Why does my website need post-quantum protection today?', a: 'If your data must stay secret for years, traffic sent today may already be at risk. A simple test: if the time your data must stay confidential, plus the time you need to migrate, is longer than the time until a quantum computer arrives, your traffic today is exposed. Account histories, health records, identity data and contracts often meet that test.' },
+      { q: 'Which industries need QSecura PQ-SSL most?', a: 'Industries whose data must stay secret for years: banking, payments and fintech, insurance, government, healthcare, and enterprise SaaS and APIs. In each, records such as statements, claims files, citizen identity data and patient records stay sensitive long after they are sent.' },
+      { q: 'How does QSecura PQ-SSL protect against HNDL attacks?', a: 'QSecura PQ-SSL protects against HNDL by running hybrid post-quantum key agreement on your web servers. The session key comes from both a classical exchange and ML-KEM, so recorded traffic stays protected against a quantum computer. The gateway runs on your own server, and you can add it one server at a time without replacing your PKI or rebuilding your applications.' }
+    ]
   }
 ];
 

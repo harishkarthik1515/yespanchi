@@ -2,12 +2,12 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { Icon } from '@/components/Icon';
 import { formatDate } from '@/components/ui';
 import { Dropdown } from '@/components/Dropdown';
 import {
-  architecture, architectureLinks, story, topics, typeOf,
+  architecture, architectureLinks, topics, typeOf,
   type InsightItem, type InsightType, type Topic
 } from '@/lib/mock/insights';
 
@@ -84,37 +84,6 @@ export function Library({ type, items }: { type?: InsightType['slug']; items: In
   );
 }
 
-
-/* ---------------- Storytelling (newsletter) ---------------- */
-export function Storytelling() {
-  const [active, setActive] = useState(0);
-  const refs = useRef<(HTMLLIElement | null)[]>([]);
-  useEffect(() => {
-    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setActive(refs.current.indexOf(e.target as HTMLLIElement))), { rootMargin: '-45% 0px -45% 0px' });
-    refs.current.forEach((r) => r && io.observe(r));
-    return () => io.disconnect();
-  }, []);
-  return (
-    <div className="grid gap-10 lg:grid-cols-2">
-      <div className="relative hidden lg:block">
-        <div className="sticky top-28 aspect-[4/3] overflow-hidden rounded-xl">
-          {story.chapters.map((c, n) => (
-            <Image key={c.title} src={c.image} alt="" fill sizes="50vw" className={`object-cover transition-opacity duration-700 ${n === active ? 'opacity-100' : 'opacity-0'}`} />
-          ))}
-          <span className="absolute bottom-4 left-4 rounded-full bg-black/60 px-3 py-1 text-xs font-semibold text-white">Chapter {active + 1} / {story.chapters.length}</span>
-        </div>
-      </div>
-      <ol className="flex flex-col">
-        {story.chapters.map((c, n) => (
-          <li key={c.title} ref={(el) => { refs.current[n] = el; }} className={`flex min-h-[46vh] flex-col justify-center gap-3 border-l-2 pl-8 transition-colors ${n === active ? 'border-accent' : 'border-line'}`}>
-            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-accent">{c.title}</p>
-            <p className={`text-2xl leading-snug transition-colors ${n === active ? 'text-cream' : 'text-dim'}`}>{c.text}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  );
-}
 
 /* ---------------- Topic Discovery (blogs) ---------------- */
 /* All blogs in one grid, filterable by topic (defaults to every post). */

@@ -16,9 +16,9 @@ export const metadata: Metadata = {
 };
 
 const SECTIONS = [
+  { id: 'month', label: 'Insight of the Month' },
   { id: 'featured', label: 'Featured research' },
   { id: 'collections', label: 'Collections' },
-  { id: 'month', label: 'Insight of the Month' },
   { id: 'newsletter', label: 'Newsletter' }
 ];
 
@@ -41,10 +41,10 @@ export default async function InsightsPage() {
         lead="White papers and blogs on post-quantum security, AI governance, payments security and compliance."
       >
         <ul className="mt-2 flex flex-wrap gap-2">
-          {insightTypes.filter((t) => t.slug === 'white-papers' || t.slug === 'blogs').map((t) => (
+          {insightTypes.filter((t) => t.slug !== 'case-studies').map((t) => (
             <li key={t.slug}>
               <Link href={`/insights/${t.slug}`} className="inline-flex min-h-[44px] items-center gap-2 border border-white/60 px-4 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-black">
-                <Icon name={t.icon} size={16} /> {t.title}
+                <Icon name={t.icon} size={16} /> {t.slug === 'newsletters' ? 'Newsletter' : t.title}
               </Link>
             </li>
           ))}
@@ -52,6 +52,20 @@ export default async function InsightsPage() {
       </PageHero>
 
       <PillNav items={SECTIONS} />
+
+      {/* Insight of the Month */}
+      <section id="month" aria-labelledby="month-h" className="theme-dark relative isolate scroll-mt-24 overflow-hidden bg-black">
+        <Image src={month.image} alt="" fill sizes="100vw" className="-z-10 object-cover opacity-60" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-black via-black/70 to-transparent" />
+        <Container className="flex min-h-[520px] flex-col justify-center gap-6 py-16">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.2em] text-[#7DB8E8]">Insight of the Month · {new Date(month.date + 'T00:00:00').toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })}</p>
+          <h2 id="month-h" className="max-w-[22ch] text-d2 font-light text-white">{month.title}</h2>
+          <p className="max-w-[56ch] text-lead text-white/80">{month.excerpt}</p>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/insights/white-papers" className="inline-flex min-h-[52px] items-center border border-white px-6 font-semibold text-white transition-colors hover:bg-white hover:text-black">Read the white paper →</Link>
+          </div>
+        </Container>
+      </section>
 
       {/* Featured research + latest publications (editorial lead grid with a right rail) */}
       <section id="featured" aria-labelledby="featured-h" className={band}>
@@ -88,38 +102,17 @@ export default async function InsightsPage() {
             <p className={eyebrow}>Collections</p>
             <h2 id="collections-h" className="text-d2 font-light">Four ways to go deeper</h2>
           </div>
-          <ul className="grid gap-6 md:grid-cols-2">
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {insightTypes.map((t) => (
               <li key={t.slug}>
-                <Link href={`/insights/${t.slug}`} className="group grid h-full overflow-hidden rounded-xl border border-line bg-ink transition-colors hover:border-accent sm:grid-cols-[200px_1fr]">
-                  <span className="relative block aspect-[16/9] sm:aspect-auto">
-                    <Image src={t.image} alt="" fill sizes="300px" className="object-cover transition-transform duration-700 group-hover:scale-105" />
-                  </span>
-                  <span className="flex flex-col gap-3 p-6">
-                    <span className="flex items-center gap-2 text-xl font-medium text-cream"><Icon name={t.icon} size={20} className="text-accent" />{t.title}</span>
-                    <span className="text-[15px] text-muted">{t.desc}</span>
-                    <span className="mt-auto flex flex-wrap gap-1.5 pt-2">
-                      {t.experiences.map((e) => <span key={e.id} className="rounded-full bg-raised px-3 py-1 text-xs font-medium text-muted">{e.title}</span>)}
-                    </span>
-                  </span>
+                <Link href={`/insights/${t.slug}`} className="group flex h-full flex-col gap-3 rounded-xl border border-line bg-ink p-6 transition-colors hover:border-accent">
+                  <Icon name={t.icon} size={24} className="text-accent" />
+                  <span className="text-lg font-medium text-cream group-hover:text-accent">{t.title}</span>
+                  <span className="text-[15px] text-muted">{t.line}</span>
                 </Link>
               </li>
             ))}
           </ul>
-        </Container>
-      </section>
-
-      {/* Insight of the Month */}
-      <section id="month" aria-labelledby="month-h" className="theme-dark relative isolate scroll-mt-24 overflow-hidden bg-black">
-        <Image src={month.image} alt="" fill sizes="100vw" className="-z-10 object-cover opacity-60" />
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-black via-black/70 to-transparent" />
-        <Container className="flex min-h-[520px] flex-col justify-center gap-6 py-16">
-          <p className="text-[13px] font-semibold uppercase tracking-[0.2em] text-[#7DB8E8]">Insight of the Month · {new Date(month.date + 'T00:00:00').toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })}</p>
-          <h2 id="month-h" className="max-w-[22ch] text-d2 font-light text-white">{month.title}</h2>
-          <p className="max-w-[56ch] text-lead text-white/80">{month.excerpt}</p>
-          <div className="flex flex-wrap gap-3">
-            <Link href={`/insights/${month.type}/${month.slug}`} className="inline-flex min-h-[52px] items-center border border-white px-6 font-semibold text-white transition-colors hover:bg-white hover:text-black">Read the white paper</Link>
-          </div>
         </Container>
       </section>
 

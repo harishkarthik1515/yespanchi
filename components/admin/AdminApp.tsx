@@ -17,7 +17,7 @@ import {
 import { getDownloadURL, ref, uploadBytes } from 'firebase/storage';
 import { fb } from '@/lib/firebase/client';
 import { firebaseConfigured } from '@/lib/firebase/config';
-import { defaultSettings, sections, settingsFields, slugify, type Field, type Section } from '@/lib/cms-schema';
+import { sections, slugify, type Field, type Section } from '@/lib/cms-schema';
 import { seed } from '@/lib/cms-seed';
 
 type Row = Record<string, unknown> & { id: string };
@@ -130,7 +130,6 @@ function Login({ error, setError }: { error: string; setError: (s: string) => vo
 
 /* ---------------- Shell ---------------- */
 const EXTRA = [
-  { key: 'settings', label: 'Announcement bar', group: 'Website' },
   { key: 'messages', label: 'Messages & applications', group: 'Inbox' },
   { key: 'subscribers', label: 'Newsletter subscribers', group: 'Inbox' }
 ];
@@ -171,7 +170,6 @@ function Dashboard({ user }: { user: User }) {
       </aside>
       <main className="min-w-0 p-6 md:p-10">
         {section && <SectionManager key={section.key} section={section} user={user} notify={notify} />}
-        {active === 'settings' && <SettingsPanel user={user} notify={notify} />}
         {active === 'messages' && <MessagesPanel notify={notify} />}
         {active === 'subscribers' && <SubscribersPanel notify={notify} />}
       </main>
@@ -546,35 +544,6 @@ function UploadMany({ id, value, onChange, folder, notify }: { id: string; value
         <input id={id} type="file" accept="image/*" multiple onChange={pick} disabled={busy} className="sr-only" />
       </span>
     </span>
-  );
-}
-
-/* ---------------- Settings ---------------- */
-function SettingsPanel({ user, notify }: { user: User; notify: Notify }) {
-  const [data, setData] = useState<Record<string, unknown> | null>(null);
-  useEffect(() => {
-    getDoc(doc(fb().db, 'settings', 'site')).then((s) => setData({ ...defaultSettings, ...s.data() })).catch(() => notify('Could not load settings.', 'err'));
-  }, [notify]);
-  if (!data) return <p className="text-slate-500">Loading…</p>;
-  async function save(e: React.FormEvent) {
-    e.preventDefault();
-    try {
-      await setDoc(doc(fb().db, 'settings', 'site'), data!, { merge: true });
-      notify(await publish(user));
-    } catch {
-      notify('Save failed.', 'err');
-    }
-  }
-  return (
-    <form onSubmit={save} className="flex max-w-3xl flex-col gap-6">
-      <header className="flex items-center justify-between gap-4">
-        <h1 className="text-2xl font-semibold">Announcement bar</h1>
-        <button type="submit" className={primary}>Save and publish</button>
-      </header>
-      <div className="flex flex-col gap-5 rounded-xl border border-slate-200 bg-white p-6">
-        {settingsFields.map((f) => <FieldInput key={f.key} field={f} value={data[f.key]} folder="settings" notify={notify} onChange={(v) => setData((d) => ({ ...d!, [f.key]: v }))} />)}
-      </div>
-    </form>
   );
 }
 

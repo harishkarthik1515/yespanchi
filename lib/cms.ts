@@ -3,13 +3,12 @@
 // a read fails, or a collection is still empty.
 import { cache } from 'react';
 import { getApps, initializeApp } from 'firebase/app';
-import { collection, doc, getDoc, getDocs, getFirestore } from 'firebase/firestore/lite';
+import { collection, getDocs, getFirestore } from 'firebase/firestore/lite';
 import { firebaseConfig, firebaseConfigured } from '@/lib/firebase/config';
 import { seed } from '@/lib/cms-seed';
 import { clientSectorNames } from '@/lib/data';
 import {
-  defaultSettings,
-  type Client, type CmsLeader, type CmsRole, type CmsTalk, type CollectionId, type GalleryItem, type Insight, type SiteSettings, type UpcomingEvent
+  type Announcement, type Client, type CmsLeader, type CmsRole, type CmsTalk, type CollectionId, type GalleryItem, type Insight, type UpcomingEvent
 } from '@/lib/cms-schema';
 
 const db = () => getFirestore(getApps()[0] ?? initializeApp(firebaseConfig));
@@ -66,12 +65,10 @@ export const getClientSectors = cache(async () => {
   return names.map((sector) => ({ sector, clients: list.filter((c) => c.sector === sector) })).filter((s) => s.clients.length);
 });
 
-export const getSettings = cache(async (): Promise<SiteSettings> => {
-  if (!firebaseConfigured) return defaultSettings;
-  try {
-    const snap = await getDoc(doc(db(), 'settings', 'site'));
-    return { ...defaultSettings, ...(snap.data() as Partial<SiteSettings> | undefined) };
-  } catch {
-    return defaultSettings;
-  }
+/** Announcement-bar messages that are not hidden and inside their optional date window (India time), in order. */
+export const getAnnouncements = cache(async (): Promise<Announcement[]> => {
+  const today = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
+  return (((await read('announcements')) as Announcement[] | null) ?? seed.announcements)
+    .filter((a) => a.message && !a.hidden && (!a.start || a.start <= today) && (!a.end || a.end >= today))
+    .sort(byOrder);
 });

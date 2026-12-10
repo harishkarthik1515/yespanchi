@@ -7,6 +7,7 @@ import { products } from '@/lib/data';
 import { absoluteUrl } from '@/lib/site';
 import { Button, Container, CtaBand, Eyebrow, JsonLd, PageHero } from '@/components/ui';
 import { Icon, IconTile } from '@/components/Icon';
+import { Faq } from '@/components/interactive';
 
 type Props = { params: { slug: string } };
 
@@ -47,7 +48,7 @@ export default function ProductPage({ params }: Props) {
   const p = products.find((x) => x.slug === params.slug);
   if (!p) notFound();
   const related = products.filter((x) => x.slug !== p.slug).slice(0, 2);
-  const demo = `/contact?topic=product&item=${encodeURIComponent(p.name)}`;
+  const demo = `/contact?topic=demo&item=${encodeURIComponent(p.name)}#form`;
   let n = 0;
   const next = () => ++n;
 
@@ -55,7 +56,7 @@ export default function ProductPage({ params }: Props) {
     <>
       <PageHero image={HERO[p.slug] ?? '/media/hero-quantum.jpg'} crumbs={[{ name: 'Products', href: '/products' }, { name: p.name, href: `/products/${p.slug}` }]} eyebrow={p.tag} title={p.name} lead={p.short}>
         <div className="mt-2 flex flex-wrap gap-3">
-          {!p.website && <Button href={demo}>Request a Consultation</Button>}
+          <Button href={demo}>Request Product Demo</Button>
           {p.website && (
             <a href={p.website} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[48px] items-center gap-2 border border-cream px-5 font-semibold text-cream transition-colors hover:border-accent hover:text-accent">
               Visit {new URL(p.website).hostname} <span aria-hidden="true">↗</span>
@@ -131,7 +132,7 @@ export default function ProductPage({ params }: Props) {
       </Numbered>
 
       {p.comparison && (
-        <Numbered n={next()} id="compare" label="Comparison" title={`Why Choose ${p.name}?`} subtitle={p.comparison.subtitle}>
+        <Numbered n={next()} id="compare" label="Comparison" title={p.comparison.title ?? `Why Choose ${p.name}?`} subtitle={p.comparison.subtitle}>
           <div className="overflow-x-auto rounded-2xl border border-line bg-surface">
             <table className="w-full min-w-[640px] text-left text-sm">
               <thead className="bg-raised text-xs uppercase tracking-[0.12em] text-dim">
@@ -173,6 +174,7 @@ export default function ProductPage({ params }: Props) {
         </Numbered>
       )}
 
+      {p.useCases && (
       <Numbered n={next()} id="use-cases" label="Use Cases" title="Target Use Cases">
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {p.useCases.map((u) => (
@@ -195,8 +197,9 @@ export default function ProductPage({ params }: Props) {
             </ul>
           </div>
         )}
-        <p className="max-w-4xl text-sm text-dim"><span className="font-semibold text-muted">{p.tech.label}:</span> {p.tech.text}</p>
+        {p.tech && <p className="max-w-4xl text-sm text-dim"><span className="font-semibold text-muted">{p.tech.label}:</span> {p.tech.text}</p>}
       </Numbered>
+      )}
 
       {related.length > 0 && (
         <section aria-labelledby="more" className="border-t border-line py-16">
@@ -221,6 +224,15 @@ export default function ProductPage({ params }: Props) {
       )}
 
       <CtaBand />
+
+      {/* FAQ: last section above the footer, same accordion as the home page */}
+      <section id="faq" aria-labelledby="faq-h" className="pb-16">
+        <Container className="grid gap-10 border-t border-line pt-12 lg:grid-cols-[300px_1fr]">
+          <h2 id="faq-h" className="text-xl font-normal">FAQ</h2>
+          <Faq items={p.faqs} />
+        </Container>
+      </section>
+      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }} />
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: p.name, applicationCategory: 'SecurityApplication', operatingSystem: 'Web', description: p.description, url: absoluteUrl(`/products/${p.slug}`), publisher: { '@type': 'Organization', name: 'YesPanchi Tech Services Pvt. Ltd.' } }} />
     </>
   );

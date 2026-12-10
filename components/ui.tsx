@@ -167,7 +167,7 @@ export function CtaBand() {
           </div>
           <div className="relative flex flex-wrap gap-3">
             <Button href="/contact?topic=assessment">Schedule a free assessment</Button>
-            <Button href="/products" variant="outline">Explore our solutions</Button>
+            <Button href="/about" variant="outline">Explore YesPanchi</Button>
           </div>
         </div>
       </Container>

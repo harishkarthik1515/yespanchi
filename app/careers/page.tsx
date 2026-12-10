@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { getRoles } from '@/lib/cms';
-import { Button, Container, PageHero, SectionHeading } from '@/components/ui';
+import { Container, PageHero, SectionHeading } from '@/components/ui';
 import { ApplyButton, RoleList } from '@/components/careers/client';
 
 export const metadata: Metadata = {
@@ -24,7 +24,6 @@ export default async function CareersPage() {
         lead="We recruit engineers, researchers and consultants to work on security, enterprise AI and post-quantum products that protect real organisations."
       >
         <div className="mt-2 flex flex-wrap gap-3">
-          <Button href="#roles">View open roles</Button>
           <ApplyButton roles={roles} variant="outline">Join our talent pool</ApplyButton>
         </div>
       </PageHero>

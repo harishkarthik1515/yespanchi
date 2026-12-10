@@ -57,6 +57,6 @@ export const culture = [ // SAMPLE
 
 /* Only what the supplied certificates and photos evidence. */
 export const certifications = [
-  'Govt. of India DPIIT Recognised Startup (June 2021)', 'Member, Women Entrepreneurship Platform', 'IIT Madras Research Park'
+  'Govt. of India DPIIT Recognised Startup (June 2021)', 'Member, Women Entrepreneurship Platform'
 ];
 

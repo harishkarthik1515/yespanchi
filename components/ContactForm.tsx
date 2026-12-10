@@ -7,7 +7,7 @@ import { Dropdown } from './Dropdown';
 
 const TOPICS = [
   { value: 'assessment', label: 'Free security assessment' },
-  { value: 'product', label: 'Product demo' },
+  { value: 'demo', label: 'Product demo' },
   { value: 'event', label: 'Event registration' },
   { value: 'other', label: 'Something else' }
 ];
@@ -35,7 +35,7 @@ export default function ContactForm() {
     setForm((f) => ({ ...f, [k]: e.target.type === 'checkbox' ? (e.target as HTMLInputElement).checked : e.target.value }));
 
   const itemOptions =
-    form.topic === 'product' ? products.map((p) => p.name)
+    form.topic === 'demo' ? products.map((p) => p.name)
     : [];
 
   function validate(): Errors {

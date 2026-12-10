@@ -119,13 +119,17 @@ export function Faq({ items = faqs }: { items?: { q: string; a: string }[] }) {
 }
 
 /* ---------- Newsletter ---------- */
+const EMAIL = /^[^s@]+@[^s@]+.[^s@]+$/;
+
 export function Newsletter() {
   const [email, setEmail] = useState('');
-  const [state, setState] = useState<'idle' | 'loading' | 'done' | 'error'>('idle');
-  const [msg, setMsg] = useState('No spam. Unsubscribe anytime.');
+  const [state, setState] = useState<'idle' | 'loading' | 'done'>('idle');
+  const [error, setError] = useState('');
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    if (!EMAIL.test(email.trim())) return setError('Please enter a valid email address.');
+    setError('');
     setState('loading');
     try {
       const res = await fetch('/api/newsletter', {
@@ -133,29 +137,38 @@ export function Newsletter() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email })
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Something went wrong');
-      setState('done');
-      setMsg('Thanks, you are on the list.');
-      setEmail('');
-    } catch (err) {
-      setState('error');
-      setMsg(err instanceof Error ? err.message : 'Something went wrong');
+      if (res.ok) return setState('done');
+      // 409 = already subscribed, 422 = invalid; anything else gets the generic message
+      const data = await res.json().catch(() => ({}));
+      setError(res.status === 409 || res.status === 422 ? data.error : 'Something went wrong. Please try again.');
+    } catch {
+      setError('Something went wrong. Please try again.');
     }
+    setState('idle');
+  }
+
+  if (state === 'done') {
+    return (
+      <p role="status" className="flex min-w-0 flex-1 basis-[340px] items-start gap-3 rounded-2xl border border-accent/50 bg-accent/[0.07] p-5 font-medium">
+        <Icon name="check" size={20} className="mt-0.5 flex-none text-accent" />
+        <span>Thank you for subscribing! You’ll receive the next YesPanchi newsletter at <strong className="break-all">{email.trim()}</strong>.</span>
+      </p>
+    );
   }
 
   return (
-    <form onSubmit={submit} className="flex min-w-0 flex-1 basis-[340px] flex-col gap-3">
+    <form onSubmit={submit} noValidate className="flex min-w-0 flex-1 basis-[340px] flex-col gap-3">
       <label htmlFor="nl-email" className="font-medium">Get one practical security insight every month.</label>
-      <div className="flex w-full flex-wrap items-center gap-1.5 rounded-[28px] border border-line2 bg-ink/70 p-1.5 backdrop-blur transition-colors focus-within:border-accent">
+      <div className={`flex w-full flex-wrap items-center gap-1.5 rounded-[28px] border bg-ink/70 p-1.5 backdrop-blur transition-colors focus-within:border-accent ${error ? 'border-red-500' : 'border-line2'}`}>
         <input
           id="nl-email"
           type="email"
-          required
           autoComplete="email"
           placeholder="you@company.com"
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          onChange={(e) => { setEmail(e.target.value); setError(''); }}
+          aria-invalid={!!error}
+          aria-describedby="nl-msg"
           className="min-w-0 flex-[999_1_12rem] bg-transparent px-4 py-3 text-cream placeholder:text-dim focus:outline-none"
         />
         <button
@@ -166,7 +179,7 @@ export function Newsletter() {
           {state === 'loading' ? 'Subscribing…' : 'Subscribe to Newsletter'}
         </button>
       </div>
-      <span role="status" className={`text-sm ${state === 'error' ? 'text-accent' : 'text-dim'}`}>{msg}</span>
+      <span id="nl-msg" role={error ? 'alert' : undefined} className={`text-sm ${error ? 'text-red-500' : 'text-dim'}`}>{error || 'No spam. Unsubscribe anytime.'}</span>
     </form>
   );
 }

@@ -40,7 +40,7 @@ export default async function AboutPage() {
         eyebrow="Revolution in Cyber Control"
         title="Architecting the future of AI Governance,"
         accent="quantum security & digital trust."
-        lead="YesPanchi Group of Companies, an India-based technology and innovation-driven organization focused on cybersecurity, digital forensics, AI, fintech, governance products, and emerging quantum-safe solutions. It works closely with BFSI & Fintech industry, and government ecosystems to build future-ready platforms, Centers of Excellence, and digital transformation initiatives across sectors."
+        lead="YesPanchi Group of Companies, an India-based technology and innovation-driven organization focused on cybersecurity, digital forensics, AI, fintech, governance products, and emerging quantum-safe solutions."
       >
         <dl className="mt-6 grid max-w-3xl grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-4">
           {stats.map((s) => (
