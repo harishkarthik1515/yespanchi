@@ -228,7 +228,7 @@ export default function ProductPage({ params }: Props) {
       {/* FAQ: last section above the footer, same accordion as the home page */}
       <section id="faq" aria-labelledby="faq-h" className="pb-16">
         <Container className="grid gap-10 border-t border-line pt-12 lg:grid-cols-[300px_1fr]">
-          <h2 id="faq-h" className="text-xl font-normal">FAQ</h2>
+          <h2 id="faq-h" className="text-3xl font-normal">FAQ</h2>
           <Faq items={p.faqs} />
         </Container>
       </section>

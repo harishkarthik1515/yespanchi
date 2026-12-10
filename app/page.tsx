@@ -156,7 +156,7 @@ export default async function HomePage() {
         {/* FAQ */}
         <section id="faq" aria-labelledby="faq-h" className="scroll-mt-32 pb-16">
           <div className="mx-auto grid w-full max-w-wide gap-10 border-t border-line px-6 pt-12 lg:grid-cols-[300px_1fr]">
-            <h2 id="faq-h" className="text-xl font-normal">FAQ</h2>
+            <h2 id="faq-h" className="text-3xl font-normal">FAQ</h2>
             <Faq />
           </div>
           <JsonLd
